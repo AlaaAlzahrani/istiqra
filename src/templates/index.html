@@ -94,8 +94,6 @@ section p,.intro{max-width:44em}
 .stage{position:relative;aspect-ratio:6/5;width:100%}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
 .stage canvas.hit{cursor:pointer}
-.glyph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 300px/1 "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;color:var(--accent-soft);transition:opacity .8s ease}
-.stage.ready .glyph{opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
 #dadtoggle:not(.on){visibility:hidden}
 #dadtip{position:absolute;z-index:3;width:max-content;max-width:min(270px,80%);background:var(--ink);color:#fff;font-size:14px;line-height:1.4;padding:9px 12px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s}
 #dadtip.on{opacity:1}#dadtip.touch{pointer-events:auto}
@@ -116,7 +114,7 @@ section p,.intro{max-width:44em}
 [data-enter]>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
 [data-enter]>*:nth-child(2){animation-delay:.12s}
 [data-enter]>.letter{animation:none}   /* the dots gathering is its entrance */
-@media (prefers-reduced-motion:reduce){[data-enter]>*{animation:none}.glyph,.area-card,.button,#dadtoggle{transition:none}}
+@media (prefers-reduced-motion:reduce){[data-enter]>*{animation:none}.area-card,.button,#dadtoggle{transition:none}}
 
 /* hover layer: buttons step and press, list links draw their underline, linked cards lift */
 .button{transition:transform .15s ease,background .15s ease}
@@ -136,7 +134,7 @@ ul.areas li{padding:0;border:0}
 .area-card .bar{display:block}
 
 @media (max-width:860px){.hero{grid-template-columns:1fr;min-height:0;padding-top:32px}.letter{max-width:480px}.hero h1{font-size:38px}}
-@media (max-width:600px){.hero h1{font-size:31px}.glyph{font-size:220px}}
+@media (max-width:600px){.hero h1{font-size:31px}}
 
 /* the header stays in reach; on phones it tucks away while you scroll down and returns when you scroll up */
 header.top{position:sticky;top:0;z-index:20;background:var(--paper);transition:transform .22s ease}
@@ -239,8 +237,8 @@ ul.areas{gap:0 40px}
       <ol class="steps">
         <li>Search <a href="https://openalex.org">OpenAlex</a>, an open index of scholarly papers, for articles and reviews from __FIRST_YEAR__ onward that mention Arabic in the title or abstract.</li>
         <li>Keep a paper only if its journal is on Clarivate's Master Journal List of Web of Science journals, or on a hand-built list: the SCImago (Scopus) Linguistics and Language category and Google Scholar's top venues. Journals are matched by ISSN. The list was then reviewed by hand and journals that did not fit were removed.</li>
-        <li>Keyword rules decide whether a paper studies Arabic as a language and which area it belongs to. Papers about literature, politics, history or health are left out.</li>
-        <li>__EXTRACT_MODEL__ reads each title and abstract and writes the paper's main question, method, findings, a two-sentence summary and a version for a five-year-old (__AI__ papers so far).</li>
+        <li>Keyword rules decide whether a paper studies Arabic as a language and which area it belongs to.</li>
+        <li>__EXTRACT_MODEL__ reads each title and abstract and writes the paper's main question, method, findings, a two-sentence summary and a version for a five-year-old.</li>
         <li>Papers whose questions are worded alike are grouped. __WRITE_MODEL__ writes an answer from the grouped papers' findings, and a different model, __VERIFY_MODEL__, checks each claim against them.</li>
       </ol>
     </div>
@@ -251,7 +249,7 @@ ul.areas{gap:0 40px}
       <div class="caution">
         <h2>Before you rely on it</h2>
         <p>AI wrote the summaries and answers from the abstracts alone, so they can be wrong or too simple. "Verified" means a second model found every claim in the papers; no person checked it.</p>
-        <p>Journals are judged as a whole. The Master Journal List does not say which Web of Science index a journal is in, so a few may be indexed only in the Emerging Sources Citation Index. Journals from the hand-built list are marked on the map; they are not checked against Web of Science. Keyword rules assign the areas and have not been tested against human coders, so a few papers sit in the wrong area.</p>
+        <p>Indexing is checked per journal, so a few journals may be in the Emerging Sources Citation Index only. Keyword rules assign the areas, so some papers sit in the wrong one.</p>
         <p>Every entry links to the original article. Read it before you cite anything, and cite the paper, not this site.</p>
       </div>
     </div>
@@ -365,7 +363,7 @@ ul.areas{gap:0 40px}
     if(!W||Math.abs(stage.getBoundingClientRect().width-W)<1)return;layout();cancelAnimationFrame(raf);
     cur=(mode==="letter"?letter:home).map(function(p){return p.slice()});hideTip();draw()},120)});
   function start(){
-    shape=sample();if(!shape)return;   /* no Arabic font: the plain letter stays */
+    shape=sample();if(!shape){stage.closest(".letter").hidden=true;return}   /* no Arabic font: no figure */
     layout();btn.classList.add("on");stage.classList.add("ready");
     if(still){mode="letter";cur=letter.map(function(p){return p.slice()});btn.textContent="Spread them by topic";draw();return}
     cur=home.map(function(p){return p.slice()});draw();

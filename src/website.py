@@ -112,7 +112,6 @@ def letter_card(papers, map_papers):
     count = ('<a class=pulse-line href="new.html#m=%s"><span class=key aria-hidden=true></span><b>%d</b> papers published in %s</a>'
              % (month, months[month], month_name(month))) if month else ""
     return ('<figure class=letter><div class=stage>'
-            '<span class=glyph lang=ar aria-hidden=true>\u0636</span>'
             '<canvas id=dad role=img aria-label="The Arabic letter ḍād drawn with %d dots, one for each paper%s."></canvas>'
             '<div id=dadtip></div></div>'
             '<div class=letter-foot>%s<button type=button id=dadtoggle aria-pressed=false>Spread them by topic</button></div>'

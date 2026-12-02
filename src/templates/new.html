@@ -48,8 +48,10 @@ h2{font-size:23px;margin:0 0 6px}
 .filters button{font-size:13.5px;border:1px solid #c9c5bb;background:#fff;border-radius:16px;padding:5px 12px;min-height:32px;cursor:pointer;color:var(--ink)}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 
-h3{font-size:16px;margin:26px 0 4px;padding-bottom:5px;border-bottom:2px solid var(--accent-soft);display:flex;justify-content:space-between;gap:12px}
-h3 .count{font-weight:400;color:var(--muted)}
+/* area headings lead their papers: larger than a paper title, a teal rule, and pinned under the header while you read the area */
+h3{font-size:22px;line-height:1.25;margin:36px 0 4px;padding:12px 0 8px;border-bottom:2px solid var(--accent);display:flex;justify-content:space-between;align-items:baseline;gap:12px;position:sticky;top:57px;z-index:5;background:var(--paper)}
+@media (max-width:600px){h3{font-size:19px;top:0}}
+h3 .count{font-size:15px;font-weight:400;color:var(--muted);white-space:nowrap}
 .paper{padding:12px 0;border-bottom:1px solid var(--line)}
 .paper:last-child{border-bottom:0}
 .paper .h{font-size:17.5px;font-weight:600;line-height:1.35;margin:0}
@@ -99,7 +101,7 @@ html{scroll-behavior:smooth}
 
 <main id="content" tabindex="-1" class="wrap">
   <h1>What's new</h1>
-  <p class="lead">New papers on the Arabic language, grouped by area. Each one leads with the question it asks. Updated __DATE__.</p>
+  <p class="lead">Papers on the Arabic language by month and area. Updated __DATE__.</p>
 
   <section id="added" aria-labelledby="added-h">
     <h2 id="added-h">Added in recent updates</h2>
@@ -129,21 +131,21 @@ const dayLabel=d=>(+d.slice(8,10))+" "+FULL[+d.slice(5,7)-1]+" "+d.slice(0,4);
 function card(p,showMonth){
   const doi=p.doi&&p.doi.indexOf("10.")===0?"https://doi.org/"+p.doi:"";
   return `<article class="paper"><p class="h">${esc(p.q||p.t)}</p>${p.q?`<p class="orig">${esc(p.t)}</p>`:""}
-  <div class="meta">${esc(p.j)}${showMonth&&p.pd?" · "+monthLabel(p.pd.slice(0,7)):""}${p.br.map(b=>`<span class="tag">${esc(b)}</span>`).join("")}</div>
+  <div class="meta">${esc(p.j)}${showMonth&&p.pd?" · "+monthLabel(p.pd.slice(0,7)):""}</div>
   ${p.s?`<p class="s">${esc(p.s)}</p>`:""}
   <div class="links">${doi?`<a href="${doi}" target="_blank" rel="noopener">Open article ↗</a>`:""}<a href="map.html#doi=${encodeURIComponent(p.doi)}">Show on map</a>${p.qi>=0?`<a href="explorer.html#q=${encodeURIComponent(Q[p.qi])}">Shared question: ${esc(Q[p.qi])}</a>`:""}</div></article>`}
 
 function byArea(list,showMonth){
   const g={};list.forEach(p=>(g[p.area]=g[p.area]||[]).push(p));
   return Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b))
-    .map(a=>`<h3>${esc(a)} <span class="count">${g[a].length}</span></h3>`+g[a].map(p=>card(p,showMonth)).join("")).join("")}
+    .map(a=>`<h3>${esc(a)} <span class="count">${g[a].length} paper${g[a].length===1?"":"s"}</span></h3>`+g[a].map(p=>card(p,showMonth)).join("")).join("")}
 
 // Added in recent updates: papers first seen after the baseline build, published in about the last six months.
 (function(){
   const fresh=P.filter(p=>p.add>D.baseline);
   const recent=fresh.filter(p=>p.pd>=D.recent);
   if(!recent.length){
-    $("updates").innerHTML=`<div class="empty">Tracking started on ${dayLabel(D.baseline)}. Papers found by later updates will appear here, newest update first.${fresh.length?` The updates so far added ${fresh.length} older papers to the archive; they are on the map and in the monthly view.`:""}</div>`;return}
+    $("added").hidden=true;return}
   const dates=[...new Set(recent.map(p=>p.add))].sort().reverse().slice(0,6);
   $("updates").innerHTML=dates.map((d,i)=>{const l=recent.filter(p=>p.add===d);
     return `<details class="update"${i===0?" open":""}><summary class="ui"><b>${dayLabel(d)}</b> · ${l.length} new paper${l.length===1?"":"s"}</summary>${byArea(l,true)}</details>`}).join("")

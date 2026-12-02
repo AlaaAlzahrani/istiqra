@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="loading"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabic language research map</title>
-<meta name="description" content="Every paper on the Arabic language in the collection as a dot, placed near papers on similar topics. Filter by field, method or year and click a dot to read its summary.">
+<meta name="description" content="Every paper on the Arabic language in the collection as a dot, placed near papers on similar topics. Filter by research area, method or year and click a dot to read its summary.">
 __HEADMETA__
 <style>
 :root{--bg:#fbfaf7;--ink:#1b1f24;--mute:#545e69;--line:#e3e0d8;--card:#ffffff;--accent:#0f6b63}
@@ -55,7 +55,7 @@ canvas{touch-action:none}
 @media (max-width:760px){
   html,body{height:auto}
   #app{display:block;height:auto}
-  #app>header{gap:8px 12px;padding:8px 12px}
+  #app>header{gap:8px 12px;padding:8px 16px}
   body{display:block}
   input[type=search]{width:100%}
   #mapwrap{height:58vh;height:58dvh;min-height:300px}
@@ -70,7 +70,7 @@ canvas{touch-action:none}
   #chips,#schips{gap:8px}
 }
 
-/* field and scope chips sit behind Filters at every width, so the header stays one row */
+/* area and scope chips sit behind Filters at every width, so the header stays one row */
 #ctltoggle{display:inline-flex;align-items:center;margin-left:auto;min-height:44px;padding:0 14px;font-weight:600}
 @media (min-width:1101px){#app>header:not(.open) #chips,#app>header:not(.open) #schips,#app>header:not(.open) #csv{display:none}}
 .chip{min-height:44px;padding:0 14px}#chips,#schips{gap:8px}
@@ -87,15 +87,15 @@ select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/s
 </style></head>
 <body><a class="skip" href="#list">Skip to the paper list</a>__HOME__<main id="app">
 <header>
- <div><h1>Arabic language research map</h1><div class="sub" id="sub"></div></div>
+ <div><h1>Arabic language research map</h1></div>
  <button type="button" id="ctltoggle" aria-expanded="false" aria-controls="ctl">Filters</button>
  <div class="ctl" id="ctl">
  <div class="grp"><label>Layout</label><select id="layout">
-   <option value="map">Topic similarity (map)</option><option value="domain">By field</option>
+   <option value="map">Topic similarity (map)</option><option value="area">By research area</option>
    <option value="method">By method</option><option value="population">By population</option><option value="year">By year</option><option value="cluster">By topic cluster</option></select></div>
  <div class="grp" id="headgrp" style="display:none"><label>Headline</label><select id="head"><option value="q">Question</option><option value="t">Original title</option></select></div>
  <div class="grp"><label>Color</label><select id="colorby">
-   <option value="domain">Field</option><option value="area">Research area</option><option value="cluster">Topic cluster</option><option value="scope">Scope</option><option value="method">Method</option><option value="year">Year</option><option value="wos">WoS source</option></select></div>
+   <option value="area">Research area</option><option value="cluster">Topic cluster</option><option value="scope">Scope</option><option value="method">Method</option><option value="year">Year</option><option value="wos">WoS source</option></select></div>
  <input id="q" type="search" placeholder="Search title, abstract, journal…">
  <div class="grp" id="chips"></div><div class="grp" id="schips"></div>
  <button id="csv">Download list (CSV)</button>
@@ -110,16 +110,15 @@ select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/s
 const DATA=__DATA__;
 const P=DATA.papers, CL=DATA.clusters;
 const BR=DATA.branches,OTHER=BR[BR.length-1];
-/* one colour per field, made for the cream ground: every colour clears 3:1, the largest fields get the most distinct ones.
-   Fourteen colours cannot all stay apart for colour-blind readers, so every chip, tag and tooltip also names the field. */
-const FIELDCOL={"Language Acquisition":"#0f8a7e","Translation":"#2f62b8","Sociolinguistics":"#8f1e1e","Dialectology":"#204e6f","Semantics":"#c25c29","NLP":"#6b7a2a","Discourse Analysis":"#276852","Morphology":"#a8457a","Phonology":"#4c8fb0","Pragmatics":"#8f5a1e","Syntax":"#b8862f","Phonetics":"#c06a9e","Psycholinguistics":"#d0344f","Historical Linguistics":"#5c6b8a"};
-const BPAL=Object.values(FIELDCOL);
-const BCOL={};BR.forEach((b,i)=>BCOL[b]=b===OTHER?"#8a8f98":(FIELDCOL[b]||BPAL[i%BPAL.length]));
-const PAL=BPAL;
+/* one colour per research area, largest area first, made for the cream ground: every colour clears 3:1.
+   Chips, tooltips and group labels also name the area, so colour is never the only cue. */
+const PAL=["#0f8a7e","#c25c29","#2f62b8","#8f1e1e","#204e6f","#b8862f","#276852","#6b7a2a","#a8457a","#d0344f","#4c8fb0","#5c6b8a","#c06a9e","#8f5a1e"];
 const WCOL={mjl:"#2f62b8",manual:"#b8862f"};
 const HASQ=P.some(p=>p.q);
-const AREAS=[...new Set(P.map(p=>p.ar))].sort((a,b)=>P.filter(p=>p.ar===b).length-P.filter(p=>p.ar===a).length);
-const state={head:HASQ?"q":"t",layout:"map",colorby:"domain",q:"",off:new Set(),scopeOff:new Set(["out"]),sel:null,hover:null};
+P.forEach(p=>p.ar=(p.ar||"Unclassified").replace(/ \(.*/,""));   // short area names: "Translation & interpreting"
+const AREAS=[...new Set(P.map(p=>p.ar))].sort((a,b)=>(a==="Unclassified")-(b==="Unclassified")||P.filter(p=>p.ar===b).length-P.filter(p=>p.ar===a).length);
+const ACOL={};AREAS.forEach((a,i)=>ACOL[a]=a==="Unclassified"?"#8a8f98":PAL[i%PAL.length]);
+const state={head:HASQ?"q":"t",layout:"map",colorby:"area",q:"",off:new Set(),scopeOff:new Set(["out"]),sel:null,hover:null};
 const SCOPES=["core","adjacent","out"].filter(s=>P.some(p=>p.sc===s)),SCOL={core:"#0f6b63",adjacent:"#b8862f",out:"#8a8f98"};
 const SDESC={core:"Arabic language research proper",adjacent:"language-related but not core (NLP, literature, translation, politics…)",out:"Arabic only as a population/place/label"};
 const METHS=[...new Set(P.map(p=>p.m[0]||"not stated"))].sort();
@@ -128,8 +127,9 @@ let W=0,H=0,DPR=window.devicePixelRatio||1,view={k:1,tx:0,ty:0};
 if(P.filter(p=>p.new).length>0.5*P.length)P.forEach(p=>p.new=false); // first run: everything is new, so the marker carries no information
 const years=[...new Set(P.map(p=>p.y).filter(y=>y))].sort();
 function yearColor(y){if(!y)return"#8a8f98";const t=years.length>1?(y-years[0])/(years[years.length-1]-years[0]):1;const a=[127,179,171],b=[11,63,58];return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")})`}
-function colorOf(p){const c=state.colorby;if(c==="area")return PAL[AREAS.indexOf(p.ar)%PAL.length];if(c==="domain")return BCOL[p.pdom];if(c==="cluster")return PAL[p.c%PAL.length];if(c==="year")return yearColor(p.y);if(c==="scope")return SCOL[p.sc];if(c==="method")return PAL[METHS.indexOf(p.m[0]||"not stated")%PAL.length];return WCOL[p.wos]}
-P.forEach(p=>{p.px=p.x;p.py=p.y2;p.tx=p.x;p.ty=p.y2;p.pdom=p.p||OTHER});
+function areaTag(p){return `<span class="tag"><i style="background:${ACOL[p.ar]}"></i>${esc(p.ar)}</span>`}
+function colorOf(p){const c=state.colorby;if(c==="area")return ACOL[p.ar];if(c==="cluster")return PAL[p.c%PAL.length];if(c==="year")return yearColor(p.y);if(c==="scope")return SCOL[p.sc];if(c==="method")return PAL[METHS.indexOf(p.m[0]||"not stated")%PAL.length];return WCOL[p.wos]}
+P.forEach(p=>{p.px=p.x;p.py=p.y2;p.tx=p.x;p.ty=p.y2});
 // Layouts work in unit space (0..1); toScreen() maps to pixels.
 let groupLabels=[];
 function groupLayout(keyFn,order){
@@ -150,8 +150,7 @@ function applyLayout(){
   if(L==="map"){P.forEach(p=>{p.tx=p.x;p.ty=p.y2});
     CL.forEach((t,c)=>{const m=P.filter(p=>p.c===c);if(!m.length||!t)return;
       groupLabels.push({text:t,x:m.reduce((s,p)=>s+p.x,0)/m.length,y:m.reduce((s,p)=>s+p.y2,0)/m.length,small:true})})}
-  else if(L==="area")groupLayout(p=>[p.ar],(k)=>AREAS);
-  else if(L==="domain")groupLayout(p=>p.pdom,(k)=>BR.filter(d=>k.includes(d)));
+  else if(L==="area")groupLayout(p=>p.ar,(k)=>AREAS.filter(a=>k.includes(a)));
   else if(L==="journal")groupLayout(p=>{const top=topJournals();return top.has(p.j)?p.j:"Other journals"},(k,g)=>k.sort((a,b)=>(a==="Other journals")-(b==="Other journals")||g.get(b).length-g.get(a).length));
   else if(L==="method")groupLayout(p=>p.m[0]||"not stated",(k,g)=>k.sort((a,b)=>(a==="not stated")-(b==="not stated")||g.get(b).length-g.get(a).length));
   else if(L==="population")groupLayout(p=>p.pop[0]||"not stated",(k,g)=>k.sort((a,b)=>(a==="not stated")-(b==="not stated")||g.get(b).length-g.get(a).length));
@@ -164,7 +163,7 @@ let _tj=null;function topJournals(){if(_tj)return _tj;const c={};P.forEach(p=>c[
 let animT=1;function animate(){animT=Math.min(1,animT+.07);const e=1-Math.pow(1-animT,3);
   P.forEach(p=>{if(p.sx===undefined){p.sx=p.px;p.sy=p.py}p.cx=p.sx+(p.tx-p.sx)*e;p.cy=p.sy+(p.ty-p.sy)*e});
   draw();if(animT<1)requestAnimationFrame(animate);else P.forEach(p=>{p.sx=p.tx;p.sy=p.ty;p.px=p.tx;p.py=p.ty})}
-function visible(p){if(state.off.has(p.pdom)||state.scopeOff.has(p.sc))return false;if(!state.q)return true;
+function visible(p){if(state.off.has(p.ar)||state.scopeOff.has(p.sc))return false;if(!state.q)return true;
   const s=state.q;return (p.t+" "+p.q+" "+p.e5+" "+p.j+" "+p.a).toLowerCase().includes(s)}
 function toScreen(p){const m=36;return[(m+p.cx*(W-2*m))*view.k+view.tx,(m+p.cy*(H-2*m))*view.k+view.ty]}
 function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
@@ -211,7 +210,6 @@ tgl.onclick=()=>{const open=hdr.classList.toggle("open");tgl.setAttribute("aria-
 const narrow=matchMedia("(max-width:760px)");
 function head(p){return state.head==="q"&&p.q?p.q:p.t}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function chipHTML(p){return (p.d.length?p.d:[OTHER]).map(d=>`<span class="tag"><i style="background:${BCOL[d]}"></i>${esc(d)}</span>`).join("")}
 function select(id,center){state.sel=id;const p=P[id];
   if(center){const m=36;view.k=Math.max(view.k,3);view.tx=W/2-(m+p.cx*(W-2*m))*view.k;view.ty=H/2-(m+p.cy*(H-2*m))*view.k}
   const d=document.getElementById("detail");d.style.display="block";
@@ -219,7 +217,7 @@ function select(id,center){state.sel=id;const p=P[id];
   const sec=(h,x)=>x?`<h3>${h}</h3><p>${esc(x)}</p>`:"";const qn=p.qi!=null?DATA.questions[p.qi]:null;
   d.innerHTML=`<h2>${esc(head(p))}</h2>${state.head==="q"&&p.q?`<div class="meta">Original title: ${esc(p.t)}</div>`:""}<div class="meta" style="margin-top:3px">${esc(p.j)} · ${p.y||""}${p.wos==="manual"?'<span class="manual">hand-built journal list · not on the WoS list</span>':""}${p.new?'<span class="new">new</span>':""}</div>
   <div class="links">${doiUrl?`<a href="${doiUrl}" target="_blank" rel="noopener">Open article ↗</a>`:""}${p.oa?`<a href="${esc(p.oa)}" target="_blank" rel="noopener">Open-access copy ↗</a>`:""}</div>
-  <dl class="crumbs"><dt>Field</dt><dd>${chipHTML(p)}</dd><dt>Area</dt><dd>${esc(p.ar.replace(/ \(.*/,""))}</dd><dt>Topic</dt><dd>${esc(CL[p.c])}</dd></dl>
+  <dl class="crumbs"><dt>Area</dt><dd>${areaTag(p)}</dd><dt>Topic</dt><dd>${esc(CL[p.c])}</dd></dl>
   ${p.s?`<p class="sum">${esc(p.s)}</p>`:""}
   ${p.e5?`<div class="e5"><b>Explain like I’m 5</b><br>${esc(p.e5)}${p.ef?'<div class="meta" style="margin-top:4px">The automatic check flagged this summary, so read the original.</div>':""}</div>`:""}
   ${p.pr||p.me||p.re?`<details><summary>Problem, method and results</summary>${sec("Problem",p.pr)}${sec("Method",p.me)}${sec("Results",p.re)}</details>`:""}
@@ -231,7 +229,7 @@ function select(id,center){state.sel=id;const p=P[id];
 function renderList(keepScroll){const vis=P.filter(visible).sort((a,b)=>b.y-a.y||a.t.localeCompare(b.t));
   document.getElementById("count").innerHTML=`<span><b>${vis.length}</b> of ${P.length} papers shown</span><span>${P.filter(p=>p.new&&visible(p)).length} new</span>`;
   const sc=document.getElementById("list").scrollTop;
-  document.getElementById("list").innerHTML=vis.slice(0,400).map(p=>`<button type="button" class="item ${state.sel===p.id?"sel":""}" data-id="${p.id}"><span class="t">${esc(head(p))}${p.new?'<span class="new">new</span>':""}${p.wos==="manual"?'<span class="manual">hand-built list</span>':""}</span><span class="m">${esc(p.j)} · ${p.y||""}</span><span class="tags">${chipHTML(p)}</span></button>`).join("")+(vis.length>400?`<div class="item m">…and ${vis.length-400} more (refine the search)</div>`:"");
+  document.getElementById("list").innerHTML=vis.slice(0,400).map(p=>`<button type="button" class="item ${state.sel===p.id?"sel":""}" data-id="${p.id}"><span class="t">${esc(head(p))}${p.new?'<span class="new">new</span>':""}${p.wos==="manual"?'<span class="manual">hand-built list</span>':""}</span><span class="m">${esc(p.j)} · ${p.y||""}</span><span class="tags">${areaTag(p)}</span></button>`).join("")+(vis.length>400?`<div class="item m">…and ${vis.length-400} more (refine the search)</div>`:"");
   if(keepScroll)document.getElementById("list").scrollTop=sc}
 document.getElementById("list").addEventListener("click",e=>{const it=e.target.closest(".item[data-id]");if(it)select(+it.dataset.id,true)});
 document.getElementById("layout").onchange=e=>{state.layout=e.target.value;view={k:1,tx:0,ty:0};applyLayout()};
@@ -239,17 +237,16 @@ if(HASQ){document.getElementById("headgrp").style.display="flex";document.getEle
 document.getElementById("colorby").onchange=e=>{state.colorby=e.target.value;draw()};
 document.getElementById("q").oninput=e=>{state.q=e.target.value.trim().toLowerCase();renderList();draw()};
 const chips=document.getElementById("chips");
-BR.forEach(d=>{const n=P.filter(p=>p.pdom===d).length;if(!n)return;
-  const c=document.createElement("button");c.type="button";c.className="chip";c.setAttribute("aria-pressed","true");c.innerHTML=`<span class="dot" style="background:${BCOL[d]}"></span>${esc(d)} <span class="meta">${n}</span>`;
+AREAS.forEach(d=>{const n=P.filter(p=>p.ar===d).length;if(!n)return;
+  const c=document.createElement("button");c.type="button";c.className="chip";c.setAttribute("aria-pressed","true");c.innerHTML=`<span class="dot" style="background:${ACOL[d]}"></span>${esc(d)} <span class="meta">${n}</span>`;
   c.onclick=()=>{state.off.has(d)?state.off.delete(d):state.off.add(d);c.classList.toggle("off");c.setAttribute("aria-pressed",String(!state.off.has(d)));renderList();draw()};chips.appendChild(c)});
 const sch=document.getElementById("schips");
 SCOPES.forEach(s=>{const n=P.filter(p=>p.sc===s).length;if(!n)return;const c=document.createElement("button");c.type="button";c.className="chip"+(state.scopeOff.has(s)?" off":"");c.title=SDESC[s];c.setAttribute("aria-pressed",String(!state.scopeOff.has(s)));
   c.innerHTML=`<span class="dot" style="background:${SCOL[s]};border-radius:2px"></span>${s} <span class="meta">${n}</span>`;
   c.onclick=()=>{state.scopeOff.has(s)?state.scopeOff.delete(s):state.scopeOff.add(s);c.classList.toggle("off");c.setAttribute("aria-pressed",String(!state.scopeOff.has(s)));renderList();draw()};sch.appendChild(c)});
 document.getElementById("csv").onclick=()=>{const rows=P.filter(visible);const q=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"';
-  const out=["doi,title,journal,year,fields,scope,new"].concat(rows.map(p=>[q(p.doi),q(p.t),q(p.j),p.y,q(p.d.join("|")),p.sc,p.new?"Y":""].join(",")));
+  const out=["doi,title,journal,year,area,scope,new"].concat(rows.map(p=>[q(p.doi),q(p.t),q(p.j),p.y,q(p.ar),p.sc,p.new?"Y":""].join(",")));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+out.join("\n")],{type:"text/csv"}));a.download="arabic_reading_list.csv";a.click()};
-document.getElementById("sub").textContent=`${P.length} papers · ${new Set(P.map(p=>p.j)).size} journals · layout: ${DATA.layout} + K-means topics · each dot is one paper`;
 document.documentElement.classList.remove("loading");resize();applyLayout();renderList();
 function fromHash(){const d=new URLSearchParams(location.hash.slice(1)).get("doi");const p=d&&P.find(p=>p.doi===d);if(p)select(p.id,true)}
 window.addEventListener("hashchange",fromHash);requestAnimationFrame(fromHash);

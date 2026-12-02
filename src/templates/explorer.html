@@ -33,44 +33,60 @@ select:hover,input:hover{border-color:var(--b)}
 summary:hover{text-decoration:underline;text-underline-offset:3px}
 a{text-underline-offset:3px}a:hover{color:#0b4f49;text-decoration-thickness:2px}
 /* reading measure: answers and summaries stop at about 70 characters a line */
-.ans,.p>div:not(.t):not(.mut):not(.k),.e5,.how ul{max-width:70ch}.card h2{max-width:60ch}
+/* one column of boxes sized to a reading line (about 660px of text), aligned with the site header */
+.ans,.p>div:not(.t):not(.mut):not(.k),.e5,.how ul{max-width:none}.card h2{max-width:none;font-size:18px;line-height:1.35}
+.card{padding:20px 24px}.ans{font-size:16.5px}
+.phead{max-width:1004px;padding:22px 20px 0}#top{scroll-margin-top:80px}
+@media(min-width:801px){.wrap{grid-template-columns:220px minmax(0,710px);gap:32px;max-width:1004px;padding:0 20px;justify-content:center}}
+.tools input{flex:1 1 100%}.tools select{flex:1 1 0;min-width:0}.tabs{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+@media(max-width:800px){.wrap{padding:0 20px}.phead{padding:18px 20px 0}.card{padding:16px}}
+/* back to top: appears once you are a screen down; a plain link, so it works without the script too */
+html{scroll-behavior:smooth}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:15;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#1b1f24;color:#fff;text-decoration:none;font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 14px rgba(20,25,30,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.totop:hover{color:#fff;background:#0b4f49;transform:translateY(-2px);text-decoration:none}.totop:active{transform:translateY(1px)}
+.totop:focus-visible{outline:3px solid #0f6b63;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.totop,.totop.on{transition:none;transform:none}}
 details{margin-top:0}.ans{margin:10px 0 4px}
 select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23545e69' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px!important;border:1px solid #c9c5bb;border-radius:6px;color:#1b1f24}select:hover{border-color:#0f6b63}
 @media (prefers-reduced-motion:reduce){.tabs button,#nav button,input,select,summary{transition:none}}
 </style>
 <a class="skip" href="#out">Skip to the questions</a>
-<div style="--sw:1258px">__SITEHEADER__</div>
-<div class=phead style="--sw:1250px"><h1>Arabic language research explorer</h1><div class=sub id=sub></div><div class=sub id=nav2></div></div>
-<div class=wrap><nav id=nav aria-label="Research areas"></nav><main><div class=tools><input id=q type=search placeholder="Search questions, answers, titles, keywords…"><select id=st><option value="">All answers</option><option>verified</option><option>partly verified</option><option>no consensus</option></select><select id=sc><option value="">Core + adjacent</option><option value=core>Core only</option></select><select id=br aria-label="Field of linguistics"><option value="">All fields</option></select>
+<div style="--sw:1004px">__SITEHEADER__</div>
+<div class=phead id=top tabindex="-1"><h1>Arabic language research explorer</h1><div class=sub id=nav2></div></div>
+<div class=wrap><nav id=nav aria-label="Research areas"></nav><main><div class=tools><input id=q type=search placeholder="Search questions, answers, titles, keywords…"><select id=st><option value="">All answers</option><option>verified</option><option>partly verified</option><option>no consensus</option></select><select id=sc><option value="">Core + adjacent</option><option value=core>Core only</option></select>
 <span class=tabs><button id=tq class=on>Questions</button> <button id=tp>Papers</button> <button id=th>How this was made</button></span></div><div id=out tabindex="-1"></div></main></div>
 <script>const D=__DATA__,P=D.papers,Q=D.questions,M=D.meta;let area="",tab="q";const $=i=>document.getElementById(i);const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-if(M.public)$("nav2").innerHTML='<a href="papers.csv">Download the data (CSV)</a>';$("sub").textContent=`${M.n} papers from Web of Science and Scopus journals · ${M.nq} questions · ${M.ai?M.ai+" with plain-language summaries":"AI summaries not generated yet (run --enrich)"}`;
-$("br").innerHTML+=M.branches.filter(b=>P.some(p=>p.br.includes(b))).map(b=>`<option value="${esc(b)}">${esc(b)} (${P.filter(p=>p.br.includes(b)).length})</option>`).join("");
+if(M.public)$("nav2").innerHTML='<a href="papers.csv">Download the data (CSV)</a>';
 const areas=[...new Set(P.map(p=>p.area))].sort((a,b)=>P.filter(p=>p.area===b).length-P.filter(p=>p.area===a).length);
 function nav(){const tip=(n,q)=>`${n} papers, ${q} shared question${q===1?"":"s"}`;$("nav").innerHTML=`<button class="${area?"":"on"}" data-a="" title="${tip(P.length,Q.length)}">All areas</button>`+areas.map(a=>`<button class="${area===a?"on":""}" data-a="${esc(a)}" title="${tip(P.filter(p=>p.area===a).length,Q.filter(q=>q.area===a).length)}">${esc(a.replace(/ \(.*/,""))}</button>`).join("")}
 $("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;area=b.dataset.a;nav();draw()};
 const cls=s=>s==="verified"?"verified":s==="partly verified"?"partly":s==="no consensus"?"noc":"plain";
 function paper(p){return `<div class=p><div class=t>${esc(p.q||p.t)}</div><div class=mut>${esc(p.q?p.t+" · ":"")}${esc(p.j)} · ${p.y} · ${esc(p.area.replace(/ \(.*/,""))} · ${esc(p.br.join(", "))} · ${p.sc==="core"?"core":"adjacent"} ${p.doi?` · <a href="https://doi.org/${esc(p.doi)}" target=_blank>DOI</a>`:""}${p.oa?` · <a href="${esc(p.oa)}" target=_blank>open access</a>`:""}${p.doi?` · <a href="map.html#doi=${encodeURIComponent(p.doi)}">Show on map</a>`:""}</div>
 ${p.s?`<div>${esc(p.s)}</div>`:""}${p.r?`<div class=mut><b>Found:</b> ${esc(p.r)}</div>`:""}${p.e5?`<details><summary>Explain like I'm 5</summary><div class=e5>${esc(p.e5)}</div></details>`:""}${!p.s&&p.ab?`<details><summary>Abstract</summary><div class=mut>${esc(p.ab)}</div></details>`:""}<div class=k>${(p.k||[]).map(k=>`<span>${esc(k)}</span>`).join("")}</div></div>`}
-const inBr=p=>!$("br").value||p.br.includes($("br").value);
-function ok(p){const q=$("q").value.toLowerCase(),s=$("sc").value;return(!area||p.area===area)&&(!s||p.sc===s)&&inBr(p)&&(!q||(p.t+" "+p.q+" "+p.s+" "+p.j+" "+(p.k||[]).join(" ")).toLowerCase().includes(q))}
+function ok(p){const q=$("q").value.toLowerCase(),s=$("sc").value;return(!area||p.area===area)&&(!s||p.sc===s)&&(!q||(p.t+" "+p.q+" "+p.s+" "+p.j+" "+(p.k||[]).join(" ")).toLowerCase().includes(q))}
 function draw(){const o=$("out");if(tab==="h"){o.innerHTML=how();return}
 if(tab==="p"){const L=P.filter(ok);o.innerHTML=`<div class=mut>${L.length} papers${L.length>200?" (first 200)":""}</div><div class=card>`+L.slice(0,200).map(paper).join("")+"</div>";return}
 const q=$("q").value.toLowerCase(),st=$("st").value,s=$("sc").value;
-let L=Q.filter(x=>(!area||x.area===area)&&(!st||x.status===st)&&x.papers.some(i=>inBr(P[i]))&&(!q||(x.title+" "+x.answer+" "+x.papers.map(i=>P[i].t+" "+P[i].q).join(" ")).toLowerCase().includes(q)));
+let L=Q.filter(x=>(!area||x.area===area)&&(!st||x.status===st)&&(!q||(x.title+" "+x.answer+" "+x.papers.map(i=>P[i].t+" "+P[i].q).join(" ")).toLowerCase().includes(q)));
 if(!L.length){const ps=P.filter(ok);o.innerHTML=`<div class="card how">No shared question matches these filters yet: a question needs at least 3 papers on the same problem, and only answered questions are listed. Here are the ${ps.length} matching papers${ps.length>200?" (first 200)":""} instead.</div><div class=card>`+ps.slice(0,200).map(paper).join("")+"</div>";return}
-o.innerHTML=`<div class=mut>${L.length} question${L.length===1?"":"s"}. Each groups at least 3 papers addressing the same problem.</div>`+L.map(x=>{const ps=x.papers.map(i=>P[i]).filter(p=>(!s||p.sc===s)&&inBr(p));return `<div class=card><h2>${esc(x.title)}</h2>
+o.innerHTML=`<div class=mut>${L.length} question${L.length===1?"":"s"}. Each groups at least 3 papers addressing the same problem.</div>`+L.map(x=>{const ps=x.papers.map(i=>P[i]).filter(p=>(!s||p.sc===s));return `<div class=card><h2>${esc(x.title)}</h2>
 <div class=mut>${x.status?`<span class="badge ${cls(x.status)}">${x.status}</span>`:`<span class="badge plain">answer not written yet</span>`}${ps.length} papers · ${esc(x.area.replace(/ \(.*/,""))}</div>
 ${x.answer?`<div class=ans>${esc(x.answer)}</div>`:""}${x.claims.length?`<details><summary>Claim-by-claim check</summary>${x.claims.map(c=>`<div class=cl><span class="badge ${c.v==="supported"?"verified":c.v==="partly"?"partly":"noc"}">${c.v}</span>${esc(c.text)} <span class=mut>${esc(c.why)}</span></div>`).join("")}</details>`:""}
 <details><summary>Show the ${ps.length} papers</summary>${ps.map(paper).join("")}</details></div>`}).join("")}
 function how(){return `<div class="card how"><h2>How this was made</h2><ul>
 <li><b>Papers.</b> Retrieved from OpenAlex (Arabic in title/abstract, ${Math.min(...P.map(p=>+p.y||9999))} onward) and kept only if the journal's ISSN is in the Clarivate Master Journal List (WoS indexing is journal-level) or in a hand-built list (SCImago Linguistics and Language, Google Scholar top venues). The journal list was then reviewed by hand and journals that did not fit were removed. Literature, politics, history and health papers were removed by keyword and topic-cluster rules.</li>
 <li><b>Research areas.</b> Keyword rules sort the papers into ${areas.length} areas. The rules have not been checked against human coders, so some papers sit in the wrong area.</li>
-<li><b>Per paper.</b> ${esc(M.models.extract)} read each title and abstract and wrote the question, problem, method, results, summary, a five-year-old version and keywords (${M.ai} papers so far). It was told to use only the abstract; automatic flags mark numbers or names that are not in the source.</li>
+<li><b>Per paper.</b> ${esc(M.models.extract)} read each title and abstract and wrote the question, problem, method, results, summary, a five-year-old version and keywords. It was told to use only the abstract; automatic flags mark numbers or names that are not in the source.</li>
 <li><b>Questions.</b> Papers whose problems are close (TF-IDF → SVD → average-linkage clustering) are merged into one question when at least three share it (${M.nq} questions cover ${M.inq} papers). The rest stay as single papers.</li>
 <li><b>Answers.</b> ${esc(M.models.write)} wrote each answer from the papers' stated results; a different model, ${esc(M.models.verify)}, checked every claim against them. Labels: <span class="badge verified">verified</span> all claims supported, <span class="badge partly">partly verified</span> at least half supported, <span class="badge noc">no consensus</span> otherwise. ${M.answered} answered, ${M.verified} verified.</li>
 <li><b>Limits.</b> Summaries come from the abstracts alone. A model did the verification and no person checked it, so read the papers behind any answer you cite.</li></ul></div>`}
 $("tq").onclick=()=>{tab="q";tabs()};$("tp").onclick=()=>{tab="p";tabs()};$("th").onclick=()=>{tab="h";tabs()};
-function tabs(){["q","p","h"].forEach(t=>$("t"+t).className=tab===t?"on":"");draw()}["q","st","sc","br"].forEach(i=>$(i).oninput=draw);
+function tabs(){["q","p","h"].forEach(t=>$("t"+t).className=tab===t?"on":"");draw()}["q","st","sc"].forEach(i=>$(i).oninput=draw);
 function fromHash(){const h=new URLSearchParams(location.hash.slice(1));if(h.has("area"))area=areas.includes(h.get("area"))?h.get("area"):"";if(h.has("q"))$("q").value=h.get("q");if(h.has("area")||h.has("q")){tab="q";["q","p","h"].forEach(t=>$("t"+t).className=tab===t?"on":"")}nav();draw()}
-window.addEventListener("hashchange",fromHash);fromHash();document.documentElement.classList.remove("loading");</script></html>
+window.addEventListener("hashchange",fromHash);fromHash();document.documentElement.classList.remove("loading");</script>
+<a class="totop" href="#top" aria-label="Back to top"><span aria-hidden="true">↑</span> Top</a>
+<script>
+(function(){var b=document.querySelector(".totop");if(!b)return;function t(){b.classList.toggle("on",scrollY>innerHeight)}addEventListener("scroll",t,{passive:true});t();b.addEventListener("click",function(){setTimeout(function(){var m=document.getElementById("top");if(m)m.focus({preventScroll:true})},0)})})();
+</script>
+</html>
