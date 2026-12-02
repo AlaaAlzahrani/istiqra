@@ -10,10 +10,10 @@ __HEADMETA__
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
 .ui,nav,h1,h2,h3,.meta,.count,button,footer,.tag{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 a{color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent-dark)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 
 header.top{border-bottom:1px solid var(--line);background:#fff}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-top:6px;padding-bottom:6px}
@@ -71,7 +71,7 @@ header.top:focus-within{transform:none}
 [id]{scroll-margin-top:76px}
 @media (max-width:600px){[id]{scroll-margin-top:24px}}
 @media (prefers-reduced-motion:reduce){header.top{transition:none}}
-.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;font-weight:600}.skip:focus{top:8px}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;font-weight:600}.skip:focus{top:8px}
 main p{max-width:34em}
 main li a{display:inline-block;padding:11px 0}
 .big{font:400 120px/1 "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;color:var(--accent-soft);margin:48px 0 0}
@@ -83,8 +83,8 @@ main li a{display:inline-block;padding:11px 0}
   <div class="wrap">
     <a class="brand" href="index.html">Arabic language research <span lang="ar" dir="rtl">العربية</span></a>
     <nav aria-label="Main"><ul>
-      <li><a href="new.html">What's new</a></li>
       <li><a href="explorer.html">Questions</a></li>
+      <li><a href="new.html">What's new</a></li>
       <li><a href="map.html">Map</a></li>
       <li class="wide"><a href="index.html#method">How it was made</a></li>
     </ul></nav>
@@ -96,9 +96,9 @@ main li a{display:inline-block;padding:11px 0}
   <h1>This page isn't here</h1>
   <p class="lead">The link may be old, or the address may have a typo. Everything on the site starts from one of these pages:</p>
   <ul class="ui">
-    <li><a href="index.html">Home</a>: the guide, with the latest papers and the questions asked most often</li>
-    <li><a href="new.html">What's new</a>: papers by month and by area</li>
+    <li><a href="index.html">Home</a>: the guide, with the questions asked most often and the latest papers</li>
     <li><a href="explorer.html">Questions</a>: every shared question with its checked answer</li>
+    <li><a href="new.html">What's new</a>: papers by month and by area</li>
     <li><a href="map.html">Map</a>: every paper as a dot, near papers on similar topics</li>
   </ul>
 </main>

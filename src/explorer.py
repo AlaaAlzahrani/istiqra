@@ -65,13 +65,13 @@ SITE_CSS = (
     'header.site ul a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:#1b1f24;text-decoration:none}'
     'header.site ul a:hover{color:#0f6b63;text-decoration:underline;text-underline-offset:3px}'
     'header.site a[aria-current]{color:#0f6b63;font-weight:600}'
-    'header.site a:focus-visible{outline:3px solid #0f6b63;outline-offset:2px;border-radius:3px}'
+    'header.site a:focus-visible{outline:3px solid #0f6b63;outline-offset:2px;border-radius:4px}'
     '@media (max-width:600px){header.site li.wide{display:none}header.site ul{gap:0 16px}}')
 
 
 def site_header(current):
     """The home page's header, for the explorer and the map, so every page shares one navigation."""
-    links = [("new.html", "What's new", ""), ("explorer.html", "Questions", ""), ("map.html", "Map", ""),
+    links = [("explorer.html", "Questions", ""), ("new.html", "What's new", ""), ("map.html", "Map", ""),
              ("index.html#method", "How it was made", "wide")]
     items = "".join('<li%s><a href="%s"%s>%s</a></li>' % (' class="%s"' % cls if cls else "", href,
                                                           ' aria-current="page"' if href == current else "", text)

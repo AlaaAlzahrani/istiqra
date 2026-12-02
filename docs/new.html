@@ -34,13 +34,17 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"T
 
 .ui,nav,h1,h2,h3,.meta,.count,button,footer,.tag{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* the header and charts use the full site width; text keeps a reading measure */
+
+main .lead,main .intro,main .update,main .empty,main h3,main .paper{max-width:760px}
 
 a{color:var(--accent);text-underline-offset:3px}
 
 a:hover{color:var(--accent-dark)}
 
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 
 
 
@@ -102,9 +106,11 @@ h2{font-size:23px;margin:0 0 6px}
 
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 6px}
 
-.filters button{font-size:13.5px;border:1px solid #c9c5bb;background:#fff;border-radius:16px;padding:5px 12px;min-height:32px;cursor:pointer;color:var(--ink)}
+.filters button{font-size:13.5px;border:1px solid #c9c5bb;background:#fff;border-radius:999px;padding:5px 12px;min-height:32px;cursor:pointer;color:var(--ink)}
 
-.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.filters button:hover:not([aria-pressed=true]){border-color:var(--accent)}
 
 
 
@@ -126,13 +132,15 @@ h3 .count{font-size:15px;font-weight:400;color:var(--muted);white-space:nowrap}
 
 .paper p.s{margin:6px 0 4px;font-size:16px}
 
-.links{font:13.5px system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
+.links{font:13.5px system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;gap:0 20px;margin-top:0}
+
+.links a{display:inline-flex;align-items:center;min-height:44px}   /* a full-size tap target for each link */
 
 .tag{display:inline-block;font-size:11.5px;background:#eef1f0;border-radius:9px;padding:0 7px;margin-left:6px;color:var(--ink)}
 
 .update{margin:0 0 8px}
 
-.empty{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 18px;color:var(--muted);font-size:16px}
+.empty{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;color:var(--muted);font-size:16px}
 
 footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 44px;color:var(--muted);font-size:14px}
 
@@ -176,7 +184,7 @@ html{scroll-behavior:smooth}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.totop,.totop.on{transition:none;transform:none}}
 
-.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;font-weight:600}.skip:focus{top:8px}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;font-weight:600}.skip:focus{top:8px}
 
 </style>
 
@@ -194,9 +202,9 @@ html{scroll-behavior:smooth}
 
     <nav aria-label="Main"><ul>
 
-      <li><a href="new.html" aria-current="page">What's new</a></li>
-
       <li><a href="explorer.html">Questions</a></li>
+
+      <li><a href="new.html" aria-current="page">What's new</a></li>
 
       <li><a href="map.html">Map</a></li>
 

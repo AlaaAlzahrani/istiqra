@@ -61,14 +61,16 @@ def write_data_files(site_dir, papers, questions):
                    indent=1)
 
 
+def model_name(model_id):
+    """'claude-haiku-5-5' -> 'Claude Haiku 5.5'; any other name is left as it is."""
+    m = re.match(r"claude-([a-z]+)-(\d+)(?:-(\d+))?$", model_id or "")
+    return "Claude %s %s" % (m.group(1).title(), ".".join(x for x in m.groups()[1:] if x)) if m else model_id
+
+
 def question_items(questions):
     """The most-asked questions (most papers first), each linking to itself in the explorer."""
     top = sorted(questions, key=lambda q: -len(q["papers"]))[:TOP_QUESTIONS]
-    return "".join(
-        '<li><a href="explorer.html#q=%s">%s</a><span class=meta>%d papers · %s · %s</span></li>'
-        % (quote(q["title"]), html.escape(q["title"]), len(q["papers"]), html.escape(short(q["area"])),
-           html.escape(q["status"]))
-        for q in top)
+    return "".join('<li><a href="explorer.html#q=%s">%s</a></li>' % (quote(q["title"]), html.escape(q["title"])) for q in top)
 
 
 def area_items(papers):
@@ -109,14 +111,15 @@ def letter_card(papers, map_papers):
         [round((m["x"] - x0) / ((x1 - x0) or 1), 3), round((m["y2"] - y0) / ((y1 - y0) or 1), 3),
          p["doi"], (p["q"] or p["t"])[:140], areas.index(short(p["area"])), 1 if month and p["pd"].startswith(month) else 0]
         for m, p in dots]}
-    count = ('<a class=pulse-line href="new.html#m=%s"><span class=key aria-hidden=true></span><b>%d</b> papers published in %s</a>'
-             % (month, months[month], month_name(month))) if month else ""
+    key = ('<a class=pulse-line href="new.html#m=%s"><span class=key aria-hidden=true></span>'
+           '<span>Each dot is a paper. The %d orange ones came out in %s.</span></a>'
+           % (month, months[month], month_name(month))) if month else '<p class=pulse-line>Each dot is a paper.</p>'
     return ('<figure class=letter><div class=stage>'
             '<canvas id=dad role=img aria-label="The Arabic letter ḍād drawn with %d dots, one for each paper%s."></canvas>'
             '<div id=dadtip></div></div>'
-            '<div class=letter-foot>%s<button type=button id=dadtoggle aria-pressed=false>Spread them by topic</button></div>'
+            '<div class=letter-foot>%s</div>'
             '<script type="application/json" id=dad-data>%s</script></figure>'
-            % (len(dots), "; this month's papers are in orange" if month else "", count, util.json_for_html(data)))
+            % (len(dots), "; this month's papers are in orange" if month else "", key, util.json_for_html(data)))
 
 
 def latest_items(papers, k=3):
@@ -209,9 +212,9 @@ def build(site_dir=SITE_DIR):
         "QUESTIONS": question_items(questions),
         "AREAS": area_items(papers),
         "N_AREAS": str(len({p["area"] for p in papers})),
-        "EXTRACT_MODEL": html.escape(meta["models"]["extract"]),
-        "WRITE_MODEL": html.escape(meta["models"]["write"]),
-        "VERIFY_MODEL": html.escape(meta["models"]["verify"]),
+        "EXTRACT_MODEL": html.escape(model_name(meta["models"]["extract"])),
+        "WRITE_MODEL": html.escape(model_name(meta["models"]["write"])),
+        "VERIFY_MODEL": html.escape(model_name(meta["models"]["verify"])),
         "AUTHOR": html.escape(AUTHOR),
         "DATE": today.strftime("%d %B %Y").lstrip("0"),
         "LATEST": latest_items(papers),

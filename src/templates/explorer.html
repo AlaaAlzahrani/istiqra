@@ -2,17 +2,17 @@
 <style>:root{--b:#0f6b63;--g:#1a7f37;--o:#9a6700;--r:#cf222e;--mut:#545e69;--line:#e3e0d8;--paper:#fbfaf7}select,summary{cursor:pointer}*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:var(--paper)}
 .phead{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:5}h1{margin:0;font-size:20px}.sub{color:var(--mut);font-size:13px}
 .wrap{display:grid;grid-template-columns:260px 1fr;gap:18px;max-width:1250px;margin:16px auto;padding:0 16px}#nav{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
-#nav button{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:6px;cursor:pointer;font:inherit;color:#1b1f24}#nav button:hover{background:#e9eef5}#nav button.on{background:var(--b);color:#fff}#nav b{font-weight:600;opacity:.75}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}input,select{padding:7px 10px;border:1px solid #c9c5bb;border-radius:6px;font:inherit}input{flex:1;min-width:220px}
-.tabs button{border:1px solid #c9c5bb;background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;font:inherit}.tabs button.on{background:#1b1f24;color:#fff;border-color:#1b1f24}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}.card h3{margin:0 0 4px;font-size:16.5px}.badge{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;color:#fff;margin-right:6px}
-.verified{background:var(--g)}.partly{background:var(--o)}.noc{background:var(--r)}.plain{background:#5b6672}.mut{color:var(--mut);font-size:13px}.ans{margin:8px 0;font-size:15.5px}
-details{margin-top:6px}summary{cursor:pointer;color:var(--b)}.p{border-top:1px solid var(--line);padding:9px 0}.p:first-child{border-top:0}.p .t{font-weight:600}.e5{background:#fff8e1;border-radius:6px;padding:6px 10px;margin-top:5px;font-size:14px}
-.k span{display:inline-block;background:#eef1f5;border-radius:999px;padding:0 8px;margin:2px 4px 0 0;font-size:12px}.cl{font-size:13px;margin:2px 0}a{color:var(--b)}.how{font-size:13.5px}
+#nav button{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;cursor:pointer;font:inherit;color:#1b1f24}#nav button:hover{background:#e8f0ee}#nav button.on{background:var(--b);color:#fff}#nav b{font-weight:600;opacity:.75}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}input,select{padding:7px 10px;border:1px solid #8a857b;border-radius:8px;font:inherit}input{flex:1;min-width:220px}
+.tabs button{border:1px solid #c9c5bb;background:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;font:inherit}.tabs button.on{background:var(--b);color:#fff;border-color:var(--b)}   /* selected looks the same everywhere: the accent fill */
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:10px 0}.card h3{margin:0 0 4px;font-size:16.5px}.badge{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;color:#fff;margin-right:6px}
+.verified{background:var(--g)}.partly{background:var(--o)}.noc{background:var(--r)}.plain{background:#545e69}.mut{color:var(--mut);font-size:13px}.ans{margin:8px 0;font-size:15.5px}
+details{margin-top:6px}summary{cursor:pointer;color:var(--b)}.p{border-top:1px solid var(--line);padding:9px 0}.p:first-child{border-top:0}.p .t{font-weight:600}.e5{background:#fff8e6;border-radius:8px;padding:6px 10px;margin-top:5px;font-size:14px}
+.k span{display:inline-block;background:#eef1f0;border-radius:999px;padding:0 8px;margin:2px 4px 0 0;font-size:12px}.cl{font-size:13px;margin:2px 0}a{color:var(--b)}.how{font-size:13.5px}
 @media(max-width:800px){.wrap{grid-template-columns:1fr;margin-top:10px}.phead{position:static}#nav{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}#nav button{flex:0 0 auto;width:auto;white-space:nowrap;gap:8px;border:1px solid #c9c5bb;background:#fff;min-height:44px;align-items:center}input{min-width:0;width:100%;flex-basis:100%}select{flex:1}.p .mut a{display:inline-block;padding:6px 0}}
 @media(pointer:coarse){input,select,.tabs button{min-height:44px}summary{padding:10px 0}#nav2 a{display:inline-block;padding:10px 0}}
 html.loading .wrap{visibility:hidden}#sub,#nav2{min-height:1.5em}
-.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;font-weight:600}.skip:focus{top:8px}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;font-weight:600}.skip:focus{top:8px}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 input,select,.tabs button{min-height:44px}#nav button{min-height:44px;align-items:center}summary{min-height:44px;display:flex;align-items:center}
 .card h2{margin:0 0 4px;font-size:16.5px}
@@ -36,8 +36,8 @@ a{text-underline-offset:3px}a:hover{color:#0b4f49;text-decoration-thickness:2px}
 /* one column of boxes sized to a reading line (about 660px of text), aligned with the site header */
 .ans,.p>div:not(.t):not(.mut):not(.k),.e5,.how ul{max-width:none}.card h2{max-width:none;font-size:18px;line-height:1.35}
 .card{padding:20px 24px}.ans{font-size:16.5px}
-.phead{max-width:1004px;padding:22px 20px 0}#top{scroll-margin-top:80px}
-@media(min-width:801px){.wrap{grid-template-columns:220px minmax(0,710px);gap:32px;max-width:1004px;padding:0 20px;justify-content:center}}
+.phead{max-width:1040px;padding:22px 20px 0}#top{scroll-margin-top:80px}
+@media(min-width:801px){.wrap{grid-template-columns:220px minmax(0,1fr);gap:32px;max-width:1040px;padding:0 20px}}
 .tools input{flex:1 1 100%}.tools select{flex:1 1 0;min-width:0}.tabs{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
 @media(max-width:800px){.wrap{padding:0 20px}.phead{padding:18px 20px 0}.card{padding:16px}}
 /* back to top: appears once you are a screen down; a plain link, so it works without the script too */
@@ -48,19 +48,37 @@ html{scroll-behavior:smooth}
 .totop:focus-visible{outline:3px solid #0f6b63;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.totop,.totop.on{transition:none;transform:none}}
 details{margin-top:0}.ans{margin:10px 0 4px}
-select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23545e69' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px!important;border:1px solid #c9c5bb;border-radius:6px;color:#1b1f24}select:hover{border-color:#0f6b63}
+select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23545e69' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px!important;border:1px solid #c9c5bb;border-radius:8px;color:#1b1f24}select:hover{border-color:#0f6b63}
 @media (prefers-reduced-motion:reduce){.tabs button,#nav button,input,select,summary{transition:none}}
+
+/* area list: on a phone the dropdown replaces it */
+.areasel{display:none}
+/* desktop: the whole list shows at once, with no scroll of its own; mouse rows are compact (touch keeps 44px);
+   a window too short for it gives the pinned list its own scroll, which ends inside the window */
+@media(min-width:801px){#nav{max-height:none;overflow:visible}}
+@media(min-width:801px) and (pointer:fine){#nav button{min-height:32px;padding:5px 10px;font-size:14.5px;line-height:1.3}}
+@media(min-width:801px) and (max-height:600px){#nav{max-height:calc(100vh - 90px);overflow:auto;overscroll-behavior:contain}}
+@media(max-width:800px){#nav{display:block;overflow:visible;padding-bottom:0}#nav button{display:none}
+  .areasel{display:flex;min-width:0;align-items:center;gap:10px;font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif}.areasel select{flex:1;min-width:0;width:100%;min-height:44px;font-weight:400;text-overflow:ellipsis}}
 </style>
 <a class="skip" href="#out">Skip to the questions</a>
-<div style="--sw:1004px">__SITEHEADER__</div>
+<div style="--sw:1040px">__SITEHEADER__</div>
 <div class=phead id=top tabindex="-1"><h1>Arabic language research explorer</h1><div class=sub id=nav2></div></div>
 <div class=wrap><nav id=nav aria-label="Research areas"></nav><main><div class=tools><input id=q type=search placeholder="Search questions, answers, titles, keywords…"><select id=st><option value="">All answers</option><option>verified</option><option>partly verified</option><option>no consensus</option></select><select id=sc><option value="">Core + adjacent</option><option value=core>Core only</option></select>
 <span class=tabs><button id=tq class=on>Questions</button> <button id=tp>Papers</button> <button id=th>How this was made</button></span></div><div id=out tabindex="-1"></div></main></div>
 <script>const D=__DATA__,P=D.papers,Q=D.questions,M=D.meta;let area="",tab="q";const $=i=>document.getElementById(i);const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 if(M.public)$("nav2").innerHTML='<a href="papers.csv">Download the data (CSV)</a>';
 const areas=[...new Set(P.map(p=>p.area))].sort((a,b)=>P.filter(p=>p.area===b).length-P.filter(p=>p.area===a).length);
-function nav(){const tip=(n,q)=>`${n} papers, ${q} shared question${q===1?"":"s"}`;$("nav").innerHTML=`<button class="${area?"":"on"}" data-a="" title="${tip(P.length,Q.length)}">All areas</button>`+areas.map(a=>`<button class="${area===a?"on":""}" data-a="${esc(a)}" title="${tip(P.filter(p=>p.area===a).length,Q.filter(q=>q.area===a).length)}">${esc(a.replace(/ \(.*/,""))}</button>`).join("")}
-$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;area=b.dataset.a;nav();draw()};
+/* The area list is built once; choosing an area only moves the selection, so the list never jumps back to its start.
+   On a phone the same choice is a dropdown, so every area is reachable without a sideways scroll. */
+function nav(){const tip=(n,q)=>`${n} papers, ${q} shared question${q===1?"":"s"}`,nm=a=>esc(a.replace(/ \(.*/,""));
+  $("nav").innerHTML=`<label class=areasel>Area <select id=asel><option value="">All areas (${P.length})</option>${areas.map(a=>`<option value="${esc(a)}">${nm(a)} (${P.filter(p=>p.area===a).length})</option>`).join("")}</select></label>`
+    +`<button type=button data-a="" title="${tip(P.length,Q.length)}">All areas</button>`+areas.map(a=>`<button type=button data-a="${esc(a)}" title="${tip(P.filter(p=>p.area===a).length,Q.filter(q=>q.area===a).length)}">${nm(a)}</button>`).join("");
+  mark()}
+function mark(){let cur=null;$("nav").querySelectorAll("button").forEach(b=>{const on=b.dataset.a===area;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));if(on)cur=b});
+  $("asel").value=area;const n=$("nav");if(cur&&n.scrollHeight>n.clientHeight){const t=cur.offsetTop-n.offsetTop;if(t<n.scrollTop||t+cur.offsetHeight>n.scrollTop+n.clientHeight)n.scrollTop=t-n.clientHeight/2}}
+function setArea(a){area=a;mark();draw()}
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b)setArea(b.dataset.a)};$("nav").onchange=e=>{if(e.target.id==="asel")setArea(e.target.value)};
 const cls=s=>s==="verified"?"verified":s==="partly verified"?"partly":s==="no consensus"?"noc":"plain";
 function paper(p){return `<div class=p><div class=t>${esc(p.q||p.t)}</div><div class=mut>${esc(p.q?p.t+" · ":"")}${esc(p.j)} · ${p.y} · ${esc(p.area.replace(/ \(.*/,""))} · ${esc(p.br.join(", "))} · ${p.sc==="core"?"core":"adjacent"} ${p.doi?` · <a href="https://doi.org/${esc(p.doi)}" target=_blank>DOI</a>`:""}${p.oa?` · <a href="${esc(p.oa)}" target=_blank>open access</a>`:""}${p.doi?` · <a href="map.html#doi=${encodeURIComponent(p.doi)}">Show on map</a>`:""}</div>
 ${p.s?`<div>${esc(p.s)}</div>`:""}${p.r?`<div class=mut><b>Found:</b> ${esc(p.r)}</div>`:""}${p.e5?`<details><summary>Explain like I'm 5</summary><div class=e5>${esc(p.e5)}</div></details>`:""}${!p.s&&p.ab?`<details><summary>Abstract</summary><div class=mut>${esc(p.ab)}</div></details>`:""}<div class=k>${(p.k||[]).map(k=>`<span>${esc(k)}</span>`).join("")}</div></div>`}

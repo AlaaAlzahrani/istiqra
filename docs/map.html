@@ -32,21 +32,21 @@ h1{font-size:16px;margin:0;font-weight:650}.sub{color:var(--mute);font-size:12px
 
 .grp{display:flex;align-items:center;gap:6px}#chips{flex-wrap:wrap;flex-basis:100%}.chip{white-space:nowrap}.grp label{color:var(--mute);font-size:12px}
 
-select,input[type=search],button{font:inherit;border:1px solid var(--line);border-radius:6px;padding:5px 9px;background:#fff;color:var(--ink)}
+select,input[type=search],button{font:inherit;border:1px solid #c9c5bb;border-radius:8px;padding:5px 9px;background:#fff;color:var(--ink)}
 
 select,input[type=search],#csv{min-height:44px}input[type=search]{width:240px}button{cursor:pointer}button:hover{border-color:var(--accent)}
 
-.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer;user-select:none;background:#fff;font-size:12.5px}
+#c9c5bb;border-radius:999px;padding:3px 10px;cursor:pointer;user-select:none;background:#fff;font-size:12.5px}
 
 .chip.off{opacity:.38}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 
 #mapwrap{position:relative;overflow:hidden}canvas{display:block;width:100%;height:100%;cursor:grab}canvas.drag{cursor:grabbing}
 
-#tip{position:absolute;pointer-events:none;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgba(20,25,40,.14);padding:9px 11px;font-size:12.5px;display:none;z-index:5}
+#tip{position:absolute;pointer-events:none;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgba(20,25,40,.14);padding:9px 11px;font-size:12.5px;display:none;z-index:5}
 
 #tip b{display:block;margin-bottom:3px;font-size:13px}.meta{color:var(--mute);font-size:12px}
 
-#legendnote{position:absolute;left:12px;bottom:10px;color:var(--mute);font-size:11.5px;background:rgba(251,250,247,.85);padding:3px 7px;border-radius:6px}
+#legendnote{position:absolute;left:12px;bottom:10px;color:var(--mute);font-size:11.5px;background:rgba(251,250,247,.85);padding:3px 7px;border-radius:8px}
 
 aside{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
 
@@ -54,7 +54,7 @@ aside{border-left:1px solid var(--line);background:var(--card);display:flex;flex
 
 #list{overflow:auto;flex:1;min-height:80px}
 
-.item{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-radius:0;border-bottom:1px solid #f0eee8;padding:9px 14px;cursor:pointer}.item:hover{background:#f6f4ee}.item.sel{background:#e7f2f0}
+.item{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:9px 14px;cursor:pointer}.item:hover{background:#e8f0ee}.item.sel{background:#dcebe8}
 
 .item:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
@@ -62,13 +62,13 @@ aside{border-left:1px solid var(--line);background:var(--card);display:flex;flex
 
 select{cursor:pointer}
 
-.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:0 7px;font-size:11px;margin-right:4px;color:var(--ink);background:#eef1f5}.tag i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:0 7px;font-size:11px;margin-right:4px;color:var(--ink);background:#eef1f0}.tag i{width:8px;height:8px;border-radius:50%;display:inline-block}
 
 .new{background:#c2410c;color:#fff;border-radius:4px;padding:0 5px;font-size:10.5px;margin-left:5px}
 
 .manual{background:#f6d9a8;color:#5a3a00;border-radius:4px;padding:0 5px;font-size:10.5px;margin-left:5px}
 
-#detail{border-top:2px solid var(--line);max-height:62%;overflow:auto;padding:12px 14px;display:none;background:#fcfcfa}
+#detail{border-top:2px solid var(--line);max-height:62%;overflow:auto;padding:12px 14px;display:none;background:#fff}
 
 #detail h2{font-size:14.5px;margin:0 0 4px}#detail p{margin:8px 0;font-size:13px;white-space:pre-wrap}
 
@@ -78,15 +78,15 @@ select{cursor:pointer}
 
 .crumbs{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0;font-size:12.5px}.crumbs dt{color:var(--mute)}.crumbs dd{margin:0}.sum{font-size:13.5px!important}
 
-.e5{background:#fff8e6;border:1px solid #f0e2b8;border-radius:6px;padding:8px 10px;margin:8px 0;font-size:13px}.qbox{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:12.5px}
+.e5{background:#fff8e6;border:1px solid #f0e2b8;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px}.qbox{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:12.5px}
 
-.kw span{display:inline-block;background:#eef1f5;border-radius:10px;padding:0 8px;margin:2px 4px 0 0;font-size:11.5px}
+.kw span{display:inline-block;background:#eef1f0;border-radius:999px;padding:0 8px;margin:2px 4px 0 0;font-size:11.5px}
 
 
 
 html.loading #app{visibility:hidden}
 
-.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;font-weight:600}.skip:focus{top:8px}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;font-weight:600}.skip:focus{top:8px}
 
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
@@ -176,13 +176,17 @@ body header.site .sw{max-width:none;padding:6px 16px}
 
 #detail p,#detail .sum,.e5{font-family:Georgia,"Times New Roman",serif}
 
-select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23545e69' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px!important;border:1px solid #c9c5bb;border-radius:6px;color:#1b1f24}select:hover{border-color:#0f6b63}
+select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23545e69' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px!important;border:1px solid #c9c5bb;border-radius:8px;color:#1b1f24}select:hover{border-color:#0f6b63}
 
 @media (prefers-reduced-motion:reduce){button,select,input[type=search]{transition:none}}
 
+/* one colour system across the site: form fields carry a 3:1 border so you can see where to type */
+
+select,input[type=search]{border-color:#8a857b}
+
 </style></head>
 
-<body><a class="skip" href="#list">Skip to the paper list</a><style>header.site{background:#fbfaf7;border-bottom:1px solid #e3e0d8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}header.site .sw{max-width:var(--sw,1040px);margin:0 auto;padding:6px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px}header.site .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#1b1f24;text-decoration:none;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif}header.site .brand [lang=ar]{font:400 20px "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;color:#0f6b63}header.site ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;padding:0;list-style:none}header.site ul a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:#1b1f24;text-decoration:none}header.site ul a:hover{color:#0f6b63;text-decoration:underline;text-underline-offset:3px}header.site a[aria-current]{color:#0f6b63;font-weight:600}header.site a:focus-visible{outline:3px solid #0f6b63;outline-offset:2px;border-radius:3px}@media (max-width:600px){header.site li.wide{display:none}header.site ul{gap:0 16px}}</style><header class="site"><div class="sw"><a class="brand" href="index.html">Arabic language research <span lang="ar" dir="rtl">العربية</span></a><nav aria-label="Main"><ul><li><a href="new.html">What's new</a></li><li><a href="explorer.html">Questions</a></li><li><a href="map.html" aria-current="page">Map</a></li><li class="wide"><a href="index.html#method">How it was made</a></li></ul></nav></div></header><main id="app">
+<body><a class="skip" href="#list">Skip to the paper list</a><style>header.site{background:#fbfaf7;border-bottom:1px solid #e3e0d8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}header.site .sw{max-width:var(--sw,1040px);margin:0 auto;padding:6px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px}header.site .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#1b1f24;text-decoration:none;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif}header.site .brand [lang=ar]{font:400 20px "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;color:#0f6b63}header.site ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;padding:0;list-style:none}header.site ul a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:#1b1f24;text-decoration:none}header.site ul a:hover{color:#0f6b63;text-decoration:underline;text-underline-offset:3px}header.site a[aria-current]{color:#0f6b63;font-weight:600}header.site a:focus-visible{outline:3px solid #0f6b63;outline-offset:2px;border-radius:4px}@media (max-width:600px){header.site li.wide{display:none}header.site ul{gap:0 16px}}</style><header class="site"><div class="sw"><a class="brand" href="index.html">Arabic language research <span lang="ar" dir="rtl">العربية</span></a><nav aria-label="Main"><ul><li><a href="explorer.html">Questions</a></li><li><a href="new.html">What's new</a></li><li><a href="map.html" aria-current="page">Map</a></li><li class="wide"><a href="index.html#method">How it was made</a></li></ul></nav></div></header><main id="app">
 
 <header>
 
@@ -279,7 +283,7 @@ function groupLayout(keyFn,order){
 
   let keys=[...groups.keys()];if(order)keys=order(keys,groups);
 
-  const n=keys.length,cols=Math.min(n,n>6?4:n),rows=Math.ceil(n/cols);groupLabels=[];
+  const n=keys.length,cols=Math.min(n,W<640?2:n>6?4:n),rows=Math.ceil(n/cols);groupLabels=[];
 
   keys.forEach((k,gi)=>{
 
@@ -289,13 +293,13 @@ function groupLayout(keyFn,order){
 
     const side=Math.ceil(Math.sqrt(arr.length*(cw/ch)));const nc=Math.max(1,side),nr=Math.ceil(arr.length/nc);
 
-    const padx=cw*.08,pady=ch*.16;
+    const padx=cw*.08,pady=ch*.24;
 
     arr.forEach((p,i)=>{const cx=i%nc,cy=Math.floor(i/nc);
 
       p.tx=gc*cw+padx+(cx+.5)/nc*(cw-2*padx);p.ty=gr*ch+pady+(cy+.5)/nr*(ch-pady-padx*.5)});
 
-    groupLabels.push({text:k+"  ("+arr.length+")",x:gc*cw+cw/2,y:gr*ch+pady*.55})});
+    groupLabels.push({text:k+" ("+arr.length+")",x:gc*cw+cw/2,y:gr*ch+ch*.02,w:cw-2*padx,top:true})});
 
 }
 
@@ -368,6 +372,14 @@ function drawLabels(){
 
     ctx.font=(g.small?"600 12px":"700 14px")+" system-ui,sans-serif";
 
+    if(g.top){   /* a group title: wrapped to its column, written downward from the top of its cell, always shown */
+
+      const max=Math.max(60,g.w*(W-2*m)*view.k),lines=[];let line="";
+
+      g.text.split(" ").forEach(word=>{const t=line?line+" "+word:word;if(line&&ctx.measureText(t).width>max){lines.push(line);line=word}else line=t});lines.push(line);
+
+      lines.forEach((t,i)=>{const ly=y+14+i*17;ctx.lineWidth=5;ctx.strokeStyle="rgba(251,250,247,.92)";ctx.strokeText(t,x,ly);ctx.fillStyle="#1b1f24";ctx.fillText(t,x,ly)});return}
+
     const w=ctx.measureText(g.text).width,box=[x-w/2-4,y-10,x+w/2+4,y+8];
 
     if(placed.some(q=>box[0]<q[2]&&box[2]>q[0]&&box[1]<q[3]&&box[3]>q[1]))return;placed.push(box);
@@ -376,7 +388,8 @@ function drawLabels(){
 
     ctx.fillStyle=g.small?"#3f4752":"#1b1f24";ctx.fillText(g.text,x,y+4)})}
 
-function resize(){const b=cv.parentElement.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*DPR;cv.height=H*DPR;draw()}
+function resize(){const b=cv.parentElement.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*DPR;cv.height=H*DPR;draw();
+  if(typeof applyLayout==="function"&&state.layout!=="map"&&(W<640)!==resize.narrow)applyLayout();resize.narrow=W<640}
 
 window.addEventListener("resize",resize);
 

@@ -15,10 +15,11 @@ ul.areas{list-style:none;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
-.ui,nav,h1,h2,.meta,.count,.button,footer,code,pre{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ui,nav,h1,h2,h3,.meta,.count,.button,footer,code,pre{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+p.ui a{display:inline-block;padding:10px 0}   /* section links: a full-size tap target at every width */
 a{color:var(--accent);text-underline-offset:3px;cursor:pointer}
 a:hover{color:var(--accent-dark);text-decoration-thickness:2px}
-a:focus-visible,.button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
+a:focus-visible,.button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 
 header.top{border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-top:6px;padding-bottom:6px}
@@ -32,7 +33,7 @@ nav a:hover{color:var(--accent);text-decoration:underline}
 h1{font-size:40px;line-height:1.15;letter-spacing:-.01em;margin:0 0 18px;max-width:16em}
 .lead{font-size:21px;margin:0 0 26px;max-width:34em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:0}
-.button{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:6px;background:var(--accent);color:#fff;text-decoration:none;font-size:16px;font-weight:600}
+.button{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-size:16px;font-weight:600}
 .button:hover{background:var(--accent-dark);color:#fff}
 .button:active{transform:translateY(1px)}
 
@@ -41,6 +42,8 @@ h2{font-size:26px;line-height:1.25;margin:0 0 8px}
 .intro{color:var(--muted);margin:0 0 18px;font-size:17px}
 .meta{display:block;color:var(--muted);font-size:14px;margin-top:2px}
 
+#questions{background:#fff}   /* the questions answer the headline, so they sit on their own band */
+ol.questions li,ul.latest li,ol.steps li{max-width:760px}   /* one reading measure for every list of sentences */
 ol.questions{margin:0 0 16px;padding-left:1.4em}
 ol.questions li{margin:0 0 16px;padding-left:4px}
 ol.questions a{color:var(--ink);font-size:19px;text-decoration-color:var(--accent)}
@@ -51,24 +54,20 @@ ul.latest a{color:var(--ink);font-size:18px;text-decoration-color:var(--accent)}
 ul.latest a:hover{color:var(--accent)}
 
 .count{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
-.bar{height:6px;background:var(--accent-soft);border-radius:3px}
-.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.bar{height:6px;background:var(--accent-soft);border-radius:4px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
 
-.pair{display:grid;grid-template-columns:1fr;gap:8px 40px}
-@media (min-width:720px){.pair{grid-template-columns:1fr 1fr}}
-.pair h2{font-size:22px}
-.pair p{margin:0 0 12px}
 
 ol.steps{padding-left:1.4em;margin:0}
 ol.steps li{margin:0 0 14px;padding-left:4px}
 
-.caution{background:#fff;border:1px solid var(--line);border-left:4px solid #b7791f;padding:18px 22px;border-radius:4px}
-.caution h2{font-size:22px}
+.caution{margin-top:32px;background:#fff;border:1px solid var(--line);border-left:4px solid #b7791f;padding:18px 22px;border-radius:4px}
+.caution h3{margin:0 0 8px;font-size:22px}
 .caution p{margin:0 0 10px}
 .caution p:last-child{margin:0}
 
 code{font-size:.9em}
-p code{background:var(--code);padding:1px 5px;border-radius:3px}
+p code{background:var(--code);padding:1px 5px;border-radius:4px}
 
 footer{border-top:1px solid var(--line);margin-top:24px;padding:22px 0 44px;color:var(--muted);font-size:14px}
 footer a{color:var(--muted)}
@@ -87,34 +86,29 @@ footer a{color:var(--muted)}
 section p,.intro{max-width:44em}
 
 /* first screen: headline beside the letter of papers */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 56px;align-items:center;min-height:min(calc(100svh - 58px),720px);padding-top:40px;padding-bottom:40px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 48px;align-items:center;min-height:min(calc(100svh - 58px),720px);padding-top:40px;padding-bottom:40px}
 .hero h1{font-size:46px}
 /* the signature: every paper is a dot, gathered into the letter ض */
-.letter{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px 10px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.stage{position:relative;aspect-ratio:6/5;width:100%}
+/* the letter sits on the page itself, no card: as large as the first screen allows */
+.letter{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.stage{position:relative;aspect-ratio:1/1;width:min(100%,calc(100svh - 190px));margin:0 auto}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
 .stage canvas.hit{cursor:pointer}
-#dadtoggle:not(.on){visibility:hidden}
 #dadtip{position:absolute;z-index:3;width:max-content;max-width:min(270px,80%);background:var(--ink);color:#fff;font-size:14px;line-height:1.4;padding:9px 12px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s}
 #dadtip.on{opacity:1}#dadtip.touch{pointer-events:auto}
 #dadtip small{display:block;color:#c9d1d9;margin-top:4px;font-size:12.5px}
 #dadtip a{color:#a8e3da}
-.letter-foot{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-size:15px}
-.pulse-line{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);text-decoration:none}
-.pulse-line b{font:600 22px Georgia,"Times New Roman",serif;color:var(--ink)}
-.pulse-line:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.letter-foot{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:center;margin-top:4px;font-size:15px}
+.pulse-line{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;color:var(--muted);text-decoration:none}
+a.pulse-line:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .key{width:10px;height:10px;border-radius:50%;background:#c2410c;flex:none}
-#dadtoggle{min-height:44px;font:inherit;font-size:14.5px;background:none;border:1px solid var(--line);border-radius:6px;padding:0 14px;color:var(--ink);cursor:pointer;transition:border-color .15s,color .15s}
-#dadtoggle:hover{border-color:var(--accent);color:var(--accent)}
-#dadtoggle:active{transform:translateY(1px)}
-#dadtoggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* the hero enters once; nothing moves for readers who turn motion off */
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 [data-enter]>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
 [data-enter]>*:nth-child(2){animation-delay:.12s}
 [data-enter]>.letter{animation:none}   /* the dots gathering is its entrance */
-@media (prefers-reduced-motion:reduce){[data-enter]>*{animation:none}.area-card,.button,#dadtoggle{transition:none}}
+@media (prefers-reduced-motion:reduce){[data-enter]>*{animation:none}.area-card,.button{transition:none}}
 
 /* hover layer: buttons step and press, list links draw their underline, linked cards lift */
 .button{transition:transform .15s ease,background .15s ease}
@@ -133,7 +127,7 @@ ul.areas li{padding:0;border:0}
 .area-plain{display:block;margin:4px 0 10px;font-size:15.5px;color:var(--muted)}
 .area-card .bar{display:block}
 
-@media (max-width:860px){.hero{grid-template-columns:1fr;min-height:0;padding-top:32px}.letter{max-width:480px}.hero h1{font-size:38px}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;min-height:0;padding-top:32px}.letter{max-width:520px;width:100%;justify-self:center}.stage{width:100%}.hero h1{font-size:38px}}
 @media (max-width:600px){.hero h1{font-size:31px}}
 
 /* the header stays in reach; on phones it tucks away while you scroll down and returns when you scroll up */
@@ -156,15 +150,17 @@ ol.questions li{margin:0 0 20px}
 ol.questions li::marker{color:var(--muted);font-size:16px}
 .meta{margin-top:4px}
 section{padding:44px 0}
-#latest{border-top:0;padding-top:8px}
-.area-card{background:none;border:0;border-radius:0;border-top:1px solid var(--line);padding:14px 0 16px}
-.area-card:hover{transform:none}
+/* the page alternates grounds: hero cream, questions white, latest cream, areas white, method cream */
+#areas{background:#fff}
+ul.areas{gap:16px;margin-top:16px}
+.area-card{background:#f8f5ee;border:1px solid #ebe4d4;border-radius:8px;padding:18px 20px 20px}
+.area-card:hover{transform:translateY(-2px);border-color:#b9d3ce}
 .area-card:hover b{text-decoration:underline;text-underline-offset:3px}
-ul.areas{gap:0 40px}
 .area-plain{font-size:15px}
 .bar{height:4px}
+@media (prefers-reduced-motion:reduce){.area-card:hover{transform:none}}
 .lead{max-width:30em}
-.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;font-weight:600}.skip:focus{top:8px}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;font-weight:600}.skip:focus{top:8px}
 </style>
 </head>
 <body>
@@ -174,8 +170,8 @@ ul.areas{gap:0 40px}
     <a class="brand" href="index.html">Arabic language research <span lang="ar" dir="rtl">العربية</span></a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="new.html">What's new</a></li>
         <li><a href="explorer.html">Questions</a></li>
+        <li><a href="new.html">What's new</a></li>
         <li><a href="map.html">Map</a></li>
         <li class="wide"><a href="#areas">Areas</a></li>
         <li class="wide"><a href="#method">How it was made</a></li>
@@ -189,17 +185,10 @@ ul.areas{gap:0 40px}
     <div>
     <h1>What are researchers asking about the Arabic language?</h1>
     <p class="lead">__N__ papers on the Arabic language from __J__ journals, __FIRST_YEAR__ to __LAST_YEAR__, each with its question in plain words. Papers that ask the same thing share one short answer.</p>
-    <p class="actions"><a class="button" href="new.html">See what's new</a><a href="explorer.html">Read the __Q__ questions</a></p>
+    <p class="actions"><a class="button" href="explorer.html">Read the __Q__ questions</a><a href="new.html">See what's new</a></p>
     </div>
     __PULSE__
   </div>
-
-  <section id="latest">
-    <div class="wrap">
-      <h2>Latest papers</h2>
-      __LATEST__
-    </div>
-  </section>
 
   <section id="questions">
     <div class="wrap">
@@ -209,25 +198,17 @@ ul.areas{gap:0 40px}
     </div>
   </section>
 
+  <section id="latest">
+    <div class="wrap">
+      <h2>Latest papers</h2>
+      __LATEST__
+    </div>
+  </section>
+
   <section id="areas">
     <div class="wrap">
       <h2>Start from an area</h2>
       <ul class="areas">__AREAS__</ul>
-    </div>
-  </section>
-
-  <section id="map-and-data">
-    <div class="wrap pair">
-      <div>
-        <h2>The map</h2>
-        <p>Every paper is a dot, placed near papers on similar topics. Click a dot to read its summary.</p>
-        <p class="ui"><a href="map.html">Open the map</a></p>
-      </div>
-      <div>
-        <h2>The data</h2>
-        <p>Every paper with its summary and links, and every answer with its claim check. Free to reuse.</p>
-        <p class="ui"><a href="papers.csv">papers.csv</a> · <a href="questions.json">questions.json</a></p>
-      </div>
     </div>
   </section>
 
@@ -241,19 +222,15 @@ ul.areas{gap:0 40px}
         <li>__EXTRACT_MODEL__ reads each title and abstract and writes the paper's main question, method, findings, a two-sentence summary and a version for a five-year-old.</li>
         <li>Papers whose questions are worded alike are grouped. __WRITE_MODEL__ writes an answer from the grouped papers' findings, and a different model, __VERIFY_MODEL__, checks each claim against them.</li>
       </ol>
-    </div>
-  </section>
-
-  <section id="limits">
-    <div class="wrap">
       <div class="caution">
-        <h2>Before you rely on it</h2>
+        <h3>Before you rely on it</h3>
         <p>AI wrote the summaries and answers from the abstracts alone, so they can be wrong or too simple. "Verified" means a second model found every claim in the papers; no person checked it.</p>
         <p>Indexing is checked per journal, so a few journals may be in the Emerging Sources Citation Index only. Keyword rules assign the areas, so some papers sit in the wrong one.</p>
         <p>Every entry links to the original article. Read it before you cite anything, and cite the paper, not this site.</p>
       </div>
     </div>
   </section>
+
 
 </main>
 
@@ -267,7 +244,7 @@ ul.areas{gap:0 40px}
   var src=document.getElementById("dad-data"),cv=document.getElementById("dad");
   if(!src||!cv||!cv.getContext)return;
   var D=JSON.parse(src.textContent),P=D.p,N=P.length,stage=cv.parentNode,ctx=cv.getContext("2d");
-  var tip=document.getElementById("dadtip"),btn=document.getElementById("dadtoggle");
+  var tip=document.getElementById("dadtip");
   var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var BASE="#5f9a92",NEW="#c2410c",RING="#1b1f24";
   var shape=null,W=0,H=0,R=2,home=[],letter=[],cur=[],from=[],delay=[],mode="map",t0=0,raf=0,hover=-1,pinned=-1;
@@ -297,7 +274,7 @@ ul.areas{gap:0 40px}
   function layout(){
     var b=stage.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
     W=b.width;H=b.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-    var pad=W*0.06,size=Math.min(W*0.88/shape.w,H*0.86/shape.h);
+    var pad=W*0.03,size=Math.min(W*0.96/shape.w,H*0.96/shape.h);
     R=Math.max(1.2,Math.min(3,shape.dot*size*0.3));
     home=P.map(function(p){return[pad+p[0]*(W-2*pad),pad+p[1]*(H-2*pad)]});
     /* pair dots and letter points left to right, so the gathering sweeps across */
@@ -320,8 +297,6 @@ ul.areas{gap:0 40px}
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
   function go(next){
     mode=next;var to=next==="letter"?letter:home;
-    btn.textContent=next==="letter"?"Spread them by topic":"Gather them into \u0636";
-    btn.setAttribute("aria-pressed",String(next==="map"));
     hideTip();
     if(still){cur=to.map(function(p){return p.slice()});draw();return}
     from=cur.map(function(p){return p.slice()});t0=performance.now();cancelAnimationFrame(raf);
@@ -358,14 +333,13 @@ ul.areas{gap:0 40px}
     if(lastType==="touch"){if(i<0)hideTip();else{pinned=i;showTip(i,true)}draw();return}
     if(i>=0)location.href="map.html#doi="+encodeURIComponent(P[i][2]);
   });
-  btn.addEventListener("click",function(){go(mode==="letter"?"map":"letter")});
   var resizeT;addEventListener("resize",function(){clearTimeout(resizeT);resizeT=setTimeout(function(){
     if(!W||Math.abs(stage.getBoundingClientRect().width-W)<1)return;layout();cancelAnimationFrame(raf);
     cur=(mode==="letter"?letter:home).map(function(p){return p.slice()});hideTip();draw()},120)});
   function start(){
     shape=sample();if(!shape){stage.closest(".letter").hidden=true;return}   /* no Arabic font: no figure */
-    layout();btn.classList.add("on");stage.classList.add("ready");
-    if(still){mode="letter";cur=letter.map(function(p){return p.slice()});btn.textContent="Spread them by topic";draw();return}
+    layout();stage.classList.add("ready");
+    if(still){mode="letter";cur=letter.map(function(p){return p.slice()});draw();return}
     cur=home.map(function(p){return p.slice()});draw();
     setTimeout(function(){go("letter")},650);
   }
