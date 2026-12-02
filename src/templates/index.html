@@ -61,7 +61,8 @@ ul.latest a:hover{color:var(--accent)}
 ol.steps{padding-left:1.4em;margin:0}
 ol.steps li{margin:0 0 14px;padding-left:4px}
 
-.caution{margin-top:32px;background:#fff;border:1px solid var(--line);border-left:4px solid #b7791f;padding:18px 22px;border-radius:4px}
+.name{color:var(--muted)}
+.caution{margin-top:32px;background:#fff;border:1px solid var(--line);padding:20px 24px;border-radius:8px}   /* a white box on the cream band; its heading says it is a warning */
 .caution h3{margin:0 0 8px;font-size:22px}
 .caution p{margin:0 0 10px}
 .caution p:last-child{margin:0}
@@ -122,7 +123,7 @@ ul.areas{display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:760px){ul.areas{grid-template-columns:1fr 1fr}}
 ul.areas li{padding:0;border:0}
 .area-card{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px 16px;color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
-.area-card:hover{color:var(--ink);transform:translateY(-2px);border-color:#c9d9d6}
+.area-card:hover{color:var(--ink)}
 .area-card b{font:600 17px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
 .area-plain{display:block;margin:4px 0 10px;font-size:15.5px;color:var(--muted)}
 .area-card .bar{display:block}
@@ -150,11 +151,11 @@ ol.questions li{margin:0 0 20px}
 ol.questions li::marker{color:var(--muted);font-size:16px}
 .meta{margin-top:4px}
 section{padding:44px 0}
-/* the page alternates grounds: hero cream, questions white, latest cream, areas white, method cream */
+/* two neutrals only: bands alternate cream and white (hero cream, questions white, latest cream, areas white, method cream), and a box takes the other one */
 #areas{background:#fff}
 ul.areas{gap:16px;margin-top:16px}
-.area-card{background:#f8f5ee;border:1px solid #ebe4d4;border-radius:8px;padding:18px 20px 20px}
-.area-card:hover{transform:translateY(-2px);border-color:#b9d3ce}
+.area-card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px 20px}   /* boxes take the other neutral: cream cards on the white band */
+.area-card:hover{transform:translateY(-2px);border-color:var(--accent)}
 .area-card:hover b{text-decoration:underline;text-underline-offset:3px}
 .area-plain{font-size:15px}
 .bar{height:4px}
@@ -167,7 +168,7 @@ ul.areas{gap:16px;margin-top:16px}
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html">Arabic language research <span lang="ar" dir="rtl">العربية</span></a>
+    <a class="brand" href="index.html">Istiqra <span lang="ar" dir="rtl">استقراء</span></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="explorer.html">Questions</a></li>
@@ -175,6 +176,7 @@ ul.areas{gap:16px;margin-top:16px}
         <li><a href="map.html">Map</a></li>
         <li class="wide"><a href="#areas">Areas</a></li>
         <li class="wide"><a href="#method">How it was made</a></li>
+        <li><a href="ar/index.html" lang="ar" hreflang="ar">العربية</a></li>
       </ul>
     </nav>
   </div>
@@ -215,6 +217,7 @@ ul.areas{gap:16px;margin-top:16px}
   <section id="method">
     <div class="wrap">
       <h2>How it was made</h2>
+      <p class="name">Istiqra (<span lang="ar">استقراء</span>) is Arabic for induction: following the particulars to reach the general rule.</p>
       <ol class="steps">
         <li>Search <a href="https://openalex.org">OpenAlex</a>, an open index of scholarly papers, for articles and reviews from __FIRST_YEAR__ onward that mention Arabic in the title or abstract.</li>
         <li>Keep a paper only if its journal is on Clarivate's Master Journal List of Web of Science journals, or on a hand-built list: the SCImago (Scopus) Linguistics and Language category and Google Scholar's top venues. Journals are matched by ISSN. The list was then reviewed by hand and journals that did not fit were removed.</li>

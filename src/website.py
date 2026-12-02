@@ -9,13 +9,15 @@ import re
 import shutil
 from urllib.parse import quote
 
+import arabic
 import explorer
 import make_map
 import util
 
 SITE_DIR = "docs"
-SITE_URL = "https://alaaalzahrani.github.io/arabic-research-monitor/"   # GitHub Pages address, for share previews
+SITE_URL = "https://alaaalzahrani.github.io/istiqra/"   # GitHub Pages address, for share previews
 PAGES = ("index.html", "new.html", "explorer.html", "map.html", "404.html")
+AR_PAGES = ("index.html", "new.html", "explorer.html", "map.html")    # the Arabic edition, in docs/ar/
 AUTHOR = "Alaa Alzahrani"
 TOP_QUESTIONS = 4
 FIRST_SEEN = "data/first_seen.json"    # the date each paper first appeared on the site, for "Added recently"
@@ -73,17 +75,21 @@ def question_items(questions):
     return "".join('<li><a href="explorer.html#q=%s">%s</a></li>' % (quote(q["title"]), html.escape(q["title"])) for q in top)
 
 
-def area_items(papers):
+def area_items(papers, lang="en"):
     counts = collections.Counter(p["area"] for p in papers).most_common()
     biggest = counts[0][1]
+    ar = lang == "ar"
     return "".join(
         '<li><a class=area-card href="explorer.html#area=%s"><span class=area-head><b>%s</b><span class=count>%d</span></span>'
         '<span class=area-plain>%s</span><span class=bar aria-hidden=true><i style="width:%d%%"></i></span></a></li>'
-        % (quote(area), html.escape(short(area)), n, html.escape(plain(area)), max(2, round(100 * n / biggest)))
+        % (quote(arabic.area(area) if ar else area), html.escape(arabic.area(area) if ar else short(area)), n,
+           html.escape(arabic.plain(area) if ar else plain(area)), max(2, round(100 * n / biggest)))
         for area, n in counts)
 
 
-def month_name(pub_date):
+def month_name(pub_date, lang="en"):
+    if lang == "ar":
+        return arabic.month(pub_date)
     try:
         return datetime.date(int(pub_date[:4]), int(pub_date[5:7]), 1).strftime("%B %Y")
     except ValueError:
@@ -96,7 +102,7 @@ def latest_month(papers):
     return months, next((m for m in sorted(months, reverse=True) if months[m] >= 10), "")
 
 
-def letter_card(papers, map_papers):
+def letter_card(papers, map_papers, lang="en"):
     """The hero's signature: every paper is a dot. The dots start where they sit on the topic map and gather
     into the letter ض (Arabic is "the language of the ḍād"). The latest full month's papers are picked out."""
     months, month = latest_month(papers)
@@ -107,31 +113,41 @@ def letter_card(papers, map_papers):
     xs, ys = [m["x"] for m, _ in dots], [m["y2"] for m, _ in dots]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
     areas = sorted({short(p["area"]) for _, p in dots})
-    data = {"areas": areas, "p": [
+    data = {"areas": [arabic.area(a) for a in areas] if lang == "ar" else areas, "p": [
         [round((m["x"] - x0) / ((x1 - x0) or 1), 3), round((m["y2"] - y0) / ((y1 - y0) or 1), 3),
          p["doi"], (p["q"] or p["t"])[:140], areas.index(short(p["area"])), 1 if month and p["pd"].startswith(month) else 0]
         for m, p in dots]}
-    key = ('<a class=pulse-line href="new.html#m=%s"><span class=key aria-hidden=true></span>'
-           '<span>Each dot is a paper. The %d orange ones came out in %s.</span></a>'
-           % (month, months[month], month_name(month))) if month else '<p class=pulse-line>Each dot is a paper.</p>'
+    if lang == "ar":
+        line = "كل نقطة ورقة، والبرتقالية منها (%d) نُشرت في %s." % (months[month], arabic.month(month)) if month else ""
+        label = "حرف الضاد من %d نقطة، لكل ورقة نقطة%s." % (len(dots), "، وأوراق هذا الشهر بالبرتقالي" if month else "")
+        alone = "كل نقطة ورقة."
+    else:
+        line = "Each dot is a paper. The %d orange ones came out in %s." % (months[month], month_name(month)) if month else ""
+        label = "The Arabic letter ḍād drawn with %d dots, one for each paper%s." % (len(dots), "; this month's papers are in orange" if month else "")
+        alone = "Each dot is a paper."
+    key = ('<a class=pulse-line href="new.html#m=%s"><span class=key aria-hidden=true></span><span>%s</span></a>' % (month, line)
+           if month else '<p class=pulse-line>%s</p>' % alone)
     return ('<figure class=letter><div class=stage>'
-            '<canvas id=dad role=img aria-label="The Arabic letter ḍād drawn with %d dots, one for each paper%s."></canvas>'
+            '<canvas id=dad role=img aria-label="%s"></canvas>'
             '<div id=dadtip></div></div>'
             '<div class=letter-foot>%s</div>'
             '<script type="application/json" id=dad-data>%s</script></figure>'
-            % (len(dots), "; this month's papers are in orange" if month else "", key, util.json_for_html(data)))
+            % (label, key, util.json_for_html(data)))
 
 
-def latest_items(papers, k=3):
+def latest_items(papers, k=3, lang="en"):
     """The newest full month's first few papers that have a summary."""
     months, month = latest_month(papers)
     picks = [p for p in papers if p["pd"].startswith(month) and p["s"]][:k]
+    ar = lang == "ar"
     items = "".join(
         '<li><a href="map.html#doi=%s">%s</a><span class=meta>%s · %s</span></li>'
-        % (quote(p["doi"]), html.escape(p["q"] or p["t"]), html.escape(p["j"]), html.escape(short(p["area"])))
+        % (quote(p["doi"]), html.escape(p["q"] or p["t"]), ('<span dir=ltr>%s</span>' if ar else '%s') % html.escape(p["j"]),
+           html.escape(arabic.area(p["area"]) if ar else short(p["area"])))
         for p in picks)
-    return ('<ul class=latest>%s</ul><p class=ui><a href="new.html#m=%s">All %d papers from %s, by area</a></p>'
-            % (items, month, months[month], month_name(month))) if month else ""
+    more = ("أوراق %s كلها (%d)، مرتّبةً بالمجال" % (arabic.month(month), months[month]) if ar
+            else "All %d papers from %s, by area" % (months[month], month_name(month)))
+    return ('<ul class=latest>%s</ul><p class=ui><a href="new.html#m=%s">%s</a></p>' % (items, month, more)) if month else ""
 
 
 def first_seen(papers, today):
@@ -145,27 +161,33 @@ def first_seen(papers, today):
     return store
 
 
-def write_new_page(site_dir, papers, questions, today):
+def write_new_page(site_dir, papers, questions, today, lang="en"):
     seen = first_seen(papers, today)
+    ar = lang == "ar"
     question_of = {i: n for n, q in enumerate(questions) for i in q["papers"]}
-    rows = [{"t": p["t"], "q": p["q"], "s": p["s"], "j": p["j"], "pd": p["pd"], "area": short(p["area"]),
+    rows = [{"t": p["t"], "q": p["q"], "s": p["s"], "j": p["j"], "pd": p["pd"], "area": arabic.area(p["area"]) if ar else short(p["area"]),
              "br": p["br"], "doi": p["doi"], "oa": p["oa"], "add": seen["papers"].get(p["doi"], ""),
              "qi": question_of.get(i, -1)} for i, p in enumerate(papers)]
     data = {"papers": rows, "questions": [q["title"] for q in questions], "baseline": seen["baseline"],
             "today": today.isoformat(), "recent": (today - datetime.timedelta(days=RECENT_DAYS)).isoformat()}
-    page = util.template("new.html").replace("__DATE__", today.strftime("%d %B %Y").lstrip("0"))
+    page = util.template("new.html")
+    if ar:
+        page = arabic.localize("new.html", page)
+    page = page.replace("__DATE__", arabic.date(today) if ar else today.strftime("%d %B %Y").lstrip("0"))
     util.write_text(os.path.join(site_dir, "new.html"), page.replace("__DATA__", util.json_for_html(data)))
 
 
-def head_meta(page, text):
+def head_meta(page, text, lang="en"):
     """Favicon and share-preview tags, built from the page's own title and description."""
     title = re.search(r"<title>(.*?)</title>", text, re.S).group(1)
     desc = re.search(r'<meta name="description" content="(.*?)">', text, re.S)
-    url = SITE_URL + ("" if page == "index.html" else page)
-    tags = ['<link rel="icon" href="favicon.svg" type="image/svg+xml">',
+    ar = lang == "ar"
+    addr = lambda l: SITE_URL + ("ar/" if l == "ar" else "") + ("" if page == "index.html" else page)
+    url = addr(lang)
+    tags = ['<link rel="icon" href="%sfavicon.svg" type="image/svg+xml">' % ("../" if ar else ""),
             '<meta name="theme-color" content="#0f6b63">',
             '<meta property="og:type" content="website">',
-            '<meta property="og:site_name" content="Arabic language research">',
+            '<meta property="og:site_name" content="%s">' % (arabic.NAME if ar else "Istiqra"),
             '<meta property="og:title" content="%s">' % title,
             '<meta property="og:image" content="%sshare.png">' % SITE_URL,
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
@@ -174,6 +196,9 @@ def head_meta(page, text):
         tags.insert(5, '<meta property="og:description" content="%s">' % desc.group(1))
     if page != "404.html":
         tags[2:2] = ['<link rel="canonical" href="%s">' % url, '<meta property="og:url" content="%s">' % url]
+    if page in AR_PAGES:
+        tags += ['<link rel="alternate" hreflang="%s" href="%s">' % (l, addr(l)) for l in ("en", "ar")]
+        tags.append('<meta property="og:locale" content="%s">' % ("ar_AR" if ar else "en_US"))
     return "\n".join(tags)
 
 
@@ -182,11 +207,12 @@ def finish_pages(site_dir):
     util.write_text(os.path.join(site_dir, "404.html"), util.template("404.html"))
     for asset in ("favicon.svg", "share.png"):
         shutil.copyfile(os.path.join(util.TEMPLATES, asset), os.path.join(site_dir, asset))
-    for page in PAGES:
-        path = os.path.join(site_dir, page)
-        with open(path, encoding="utf-8") as f:
-            text = f.read()
-        util.write_text(path, text.replace("__HEADMETA__", head_meta(page, text), 1))
+    for lang, folder, pages in (("en", site_dir, PAGES), ("ar", os.path.join(site_dir, "ar"), AR_PAGES)):
+        for page in pages:
+            path = os.path.join(folder, page)
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            util.write_text(path, text.replace("__HEADMETA__", head_meta(page, text, lang), 1))
 
 
 def build(site_dir=SITE_DIR):
@@ -225,8 +251,25 @@ def build(site_dir=SITE_DIR):
         page = page.replace("__%s__" % name, value)
     util.write_text(os.path.join(site_dir, "index.html"), page)
     write_new_page(site_dir, papers, questions, today)
+    write_arabic(site_dir, papers, questions, map_papers, values, today)
     finish_pages(site_dir)
-    print("Site written to %s/  (index.html, new.html, explorer.html, map.html, 404.html, papers.csv, questions.json)" % site_dir)
+    print("Site written to %s/  (index.html, new.html, explorer.html, map.html, 404.html, papers.csv, questions.json; Arabic pages in ar/)" % site_dir)
+
+
+def write_arabic(site_dir, papers, questions, map_papers, values, today):
+    """docs/ar/: the same pages with Arabic page text, made from the English ones. The data files stay at the root."""
+    folder = os.path.join(site_dir, "ar")
+    os.makedirs(folder, exist_ok=True)
+    for page in ("explorer.html", "map.html"):
+        with open(os.path.join(site_dir, page), encoding="utf-8") as f:
+            util.write_text(os.path.join(folder, page), arabic.localize(page, f.read()))
+    values = dict(values, AREAS=area_items(papers, "ar"), LATEST=latest_items(papers, lang="ar"),
+                  PULSE=letter_card(papers, map_papers, "ar"), DATE=arabic.date(today))
+    page = arabic.localize("index.html", util.template("index.html"))
+    for name, value in values.items():
+        page = page.replace("__%s__" % name, value)
+    util.write_text(os.path.join(folder, "index.html"), page)
+    write_new_page(folder, papers, questions, today, "ar")
 
 
 if __name__ == "__main__":

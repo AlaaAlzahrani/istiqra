@@ -72,12 +72,13 @@ SITE_CSS = (
 def site_header(current):
     """The home page's header, for the explorer and the map, so every page shares one navigation."""
     links = [("explorer.html", "Questions", ""), ("new.html", "What's new", ""), ("map.html", "Map", ""),
-             ("index.html#method", "How it was made", "wide")]
+             ("index.html#method", "How it was made", "wide"), ("ar/" + current, "العربية", "")]
     items = "".join('<li%s><a href="%s"%s>%s</a></li>' % (' class="%s"' % cls if cls else "", href,
-                                                          ' aria-current="page"' if href == current else "", text)
+                                                          ' aria-current="page"' if href == current else
+                                                          ' lang="ar" hreflang="ar"' if href.startswith("ar/") else "", text)
                     for href, text, cls in links)
     return ('<style>%s</style><header class="site"><div class="sw"><a class="brand" href="index.html">'
-            'Arabic language research <span lang="ar" dir="rtl">\u0627\u0644\u0639\u0631\u0628\u064a\u0629</span></a>'
+            'Istiqra <span lang="ar" dir="rtl">\u0627\u0633\u062a\u0642\u0631\u0627\u0621</span></a>'
             '<nav aria-label="Main"><ul>%s</ul></nav></div></header>' % (SITE_CSS, items))
 
 

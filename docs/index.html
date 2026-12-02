@@ -12,15 +12,18 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0f6b63">
-<link rel="canonical" href="https://alaaalzahrani.github.io/arabic-research-monitor/">
-<meta property="og:url" content="https://alaaalzahrani.github.io/arabic-research-monitor/">
+<link rel="canonical" href="https://alaaalzahrani.github.io/istiqra/">
+<meta property="og:url" content="https://alaaalzahrani.github.io/istiqra/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Arabic language research">
+<meta property="og:site_name" content="Istiqra">
 <meta property="og:title" content="What are researchers asking about the Arabic language?">
 <meta property="og:description" content="A plain-language guide to 1,326 papers on the Arabic language (2024 to 2026) from Web of Science and Scopus journals: shared questions with checked answers, summaries, and a map.">
-<meta property="og:image" content="https://alaaalzahrani.github.io/arabic-research-monitor/share.png">
+<meta property="og:image" content="https://alaaalzahrani.github.io/istiqra/share.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://alaaalzahrani.github.io/istiqra/">
+<link rel="alternate" hreflang="ar" href="https://alaaalzahrani.github.io/istiqra/ar/">
+<meta property="og:locale" content="en_US">
 
 <meta name="description" content="A plain-language guide to 1,326 papers on the Arabic language (2024 to 2026) from Web of Science and Scopus journals: shared questions with checked answers, summaries, and a map.">
 
@@ -134,7 +137,9 @@ ol.steps li{margin:0 0 14px;padding-left:4px}
 
 
 
-.caution{margin-top:32px;background:#fff;border:1px solid var(--line);border-left:4px solid #b7791f;padding:18px 22px;border-radius:4px}
+.name{color:var(--muted)}
+
+.caution{margin-top:32px;background:#fff;border:1px solid var(--line);padding:20px 24px;border-radius:8px}   /* a white box on the cream band; its heading says it is a warning */
 
 .caution h3{margin:0 0 8px;font-size:22px}
 
@@ -255,7 +260,7 @@ ul.areas li{padding:0;border:0}
 
 .area-card{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px 16px;color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
 
-.area-card:hover{color:var(--ink);transform:translateY(-2px);border-color:#c9d9d6}
+.area-card:hover{color:var(--ink)}
 
 .area-card b{font:600 17px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
 
@@ -311,15 +316,15 @@ ol.questions li::marker{color:var(--muted);font-size:16px}
 
 section{padding:44px 0}
 
-/* the page alternates grounds: hero cream, questions white, latest cream, areas white, method cream */
+/* two neutrals only: bands alternate cream and white (hero cream, questions white, latest cream, areas white, method cream), and a box takes the other one */
 
 #areas{background:#fff}
 
 ul.areas{gap:16px;margin-top:16px}
 
-.area-card{background:#f8f5ee;border:1px solid #ebe4d4;border-radius:8px;padding:18px 20px 20px}
+.area-card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px 20px}   /* boxes take the other neutral: cream cards on the white band */
 
-.area-card:hover{transform:translateY(-2px);border-color:#b9d3ce}
+.area-card:hover{transform:translateY(-2px);border-color:var(--accent)}
 
 .area-card:hover b{text-decoration:underline;text-underline-offset:3px}
 
@@ -345,7 +350,7 @@ ul.areas{gap:16px;margin-top:16px}
 
   <div class="wrap">
 
-    <a class="brand" href="index.html">Arabic language research <span lang="ar" dir="rtl">العربية</span></a>
+    <a class="brand" href="index.html">Istiqra <span lang="ar" dir="rtl">استقراء</span></a>
 
     <nav aria-label="Main">
 
@@ -360,6 +365,8 @@ ul.areas{gap:16px;margin-top:16px}
         <li class="wide"><a href="#areas">Areas</a></li>
 
         <li class="wide"><a href="#method">How it was made</a></li>
+
+        <li><a href="ar/index.html" lang="ar" hreflang="ar">العربية</a></li>
 
       </ul>
 
@@ -440,6 +447,8 @@ ul.areas{gap:16px;margin-top:16px}
     <div class="wrap">
 
       <h2>How it was made</h2>
+
+      <p class="name">Istiqra (<span lang="ar">استقراء</span>) is Arabic for induction: following the particulars to reach the general rule.</p>
 
       <ol class="steps">
 

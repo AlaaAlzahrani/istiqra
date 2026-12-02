@@ -1,8 +1,10 @@
-# Arabic language research monitor
+# Istiqra (استقراء)
 
-Collects recent papers on the Arabic language from Web of Science journals and a hand-built journal list, sorts them into research areas, writes a plain-language summary of each, groups papers that ask the same question, and publishes the result as a website.
+استقراء: تتبّع الجزئيات للوصول إلى القاعدة العامة. (Istiqra is Arabic for induction: following the particulars to reach the general rule.)
 
-Website: https://alaaalzahrani.github.io/arabic-research-monitor/
+Collects recent papers on the Arabic language from Web of Science journals and a hand-built journal list, sorts them into research areas, writes a plain-language summary of each, groups papers that ask the same question, and publishes the result as a website in English and Arabic. The Arabic pages (`docs/ar/`) translate the page text and area names; paper titles, questions and summaries stay in English. Their text lives in `src/arabic.py`.
+
+Website: https://alaaalzahrani.github.io/istiqra/ (Arabic: https://alaaalzahrani.github.io/istiqra/ar/)
 
 ## Setup
 

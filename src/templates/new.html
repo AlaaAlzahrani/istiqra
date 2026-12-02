@@ -7,7 +7,7 @@
 __HEADMETA__
 <meta name="description" content="New papers on the Arabic language, by month and by area, each with its main question and a plain-language summary.">
 <style>
-:root{--ink:#1b1f24;--muted:#545e69;--line:#e3e0d8;--paper:#fbfaf7;--accent:#0f6b63;--accent-dark:#0b4f49;--accent-mid:#6fa79f;--accent-soft:#dcebe8}
+:root{--ink:#1b1f24;--muted:#545e69;--line:#e3e0d8;--paper:#fbfaf7;--accent:#0f6b63;--accent-dark:#0b4f49;--accent-mid:#5f9a92;--accent-soft:#dcebe8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
 .ui,nav,h1,h2,h3,.meta,.count,button,footer,.tag{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -18,7 +18,7 @@ a{color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent-dark)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 
-header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top{border-bottom:1px solid var(--line);background:var(--paper)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-top:6px;padding-bottom:6px}
 .brand{display:inline-flex;gap:10px;min-height:44px;align-items:center;color:var(--ink);text-decoration:none;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif}
 .brand [lang=ar]{font:400 20px "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;color:var(--accent)}
@@ -73,7 +73,7 @@ footer a{color:var(--muted)}
 @media (max-width:600px){nav li.wide{display:none}nav ul{gap:0 16px}}
 
 /* the header stays in reach; on phones it tucks away while you scroll down and returns when you scroll up */
-header.top{position:sticky;top:0;z-index:20;background:#fff;transition:transform .22s ease}
+header.top{position:sticky;top:0;z-index:20;background:var(--paper);transition:transform .22s ease}
 header.top.tuck{transform:translateY(-100%)}
 header.top:focus-within{transform:none}
 [id]{scroll-margin-top:76px}
@@ -93,12 +93,13 @@ html{scroll-behavior:smooth}
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html">Arabic language research <span lang="ar" dir="rtl">العربية</span></a>
+    <a class="brand" href="index.html">Istiqra <span lang="ar" dir="rtl">استقراء</span></a>
     <nav aria-label="Main"><ul>
       <li><a href="explorer.html">Questions</a></li>
       <li><a href="new.html" aria-current="page">What's new</a></li>
       <li><a href="map.html">Map</a></li>
       <li class="wide"><a href="index.html#method">How it was made</a></li>
+      <li><a href="ar/new.html" lang="ar" hreflang="ar">العربية</a></li>
     </ul></nav>
   </div>
 </header>

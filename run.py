@@ -1,4 +1,4 @@
-"""Arabic language research monitor. One entry point for every step:
+"""Istiqra (Arabic language research monitor). One entry point for every step:
 
   Collect (internet + OpenAlex key):  python run.py [from_date]  |  --test  |  --add-fields 28  |  --fresh
   Clean up:     --journals (review page)   --apply-exclusions   --strict on|off
