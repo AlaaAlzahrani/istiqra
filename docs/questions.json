@@ -1,0 +1,1269 @@
+[
+ {
+  "question": "What linguistic and translational challenges arise in understanding and translating Qur'anic vocabulary, grammar, and meaning, and how do the studies address them?",
+  "answer": "The papers suggest that Qur'anic meaning is hard to carry across languages. Studies of kinship terms, the term 'al-ðann', and referring expressions find that translators lose nuance, distort meaning, or default to the most common sense. In the 'al-ðann' study, Sahih International was judged the most accurate of three English translations and Pickthall the least. A separate study found that ChatGPT-5 relied on literal renderings of euphemistic verses and was less faithful than Ali's human translation, though this rests on only eight verses. Another study argues that the Arabic/foreign binary oversimplifies Qur'anic vocabulary, which it describes as multilingual lexical memory. Other papers examine internal features such as verb forms in rulings and masculine/feminine variants in qirā'āt, but one reports no results in its abstract and another gives only its aims, so the evidence there is thin.",
+  "status": "no consensus",
+  "area": "Translation & interpreting",
+  "claims": [
+   {
+    "text": "Studies of kinship terms found that gaps in converting meaning distort the original and that distinguishing apparent synonyms matters.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Translators of 'al-ðann' often defaulted to the most common interpretation, and Sahih International was most accurate while Pickthall was least.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Transposing reference is harder than transposing sense, and seven English translations differed noticeably in rendering reference.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "ChatGPT-5 gave fast, grammatical but literal and less faithful translations of euphemistic verses than Ali's translation.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "The translators' religious and cultural background strongly influences translation of Qur'anic and prophetic intertextuality in Maḥfūẓ's Cairo Trilogy.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "The Arabic-versus-foreign binary is argued to be too simple, with Qur'anic vocabulary seen as multilingual lexical memory in which etymology and exegesis interact.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Passive past verbs such as ḥurrimat present rulings as absolute divine legislation.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Some papers report no findings in their abstracts: one on translation conditions and one on masculine/feminine qirā'āt, which only states its aim.",
+    "v": "unsupported",
+    "why": ""
+   }
+  ],
+  "papers": [
+   "10.3390/rel17070759",
+   "10.17576/3l-2025-3103-07",
+   "10.30827/digibug.87855",
+   "10.1515/opli-2025-0074",
+   "10.18623/rvd.v23.5684",
+   "10.17576/3l-2024-3001-07",
+   "10.33415/daad.1688584",
+   "10.1057/s41599-026-07176-1",
+   "10.1016/j.ssaho.2025.102249"
+  ]
+ },
+ {
+  "question": "What challenges and attitudes do students and teachers in Arabic-speaking and Muslim-majority contexts report about English-medium instruction, and how do language, identity, and assessment figure in it?",
+  "answer": "Across Morocco, Algeria, Oman, Saudi Arabia, Turkey and Indonesia, studies find that limited English proficiency is a recurring barrier to EMI, shown through student frustration and anxiety, difficulty understanding content, and structural obstacles. English is widely linked to research, employment and academic capital, and Moroccan participants were overwhelmingly positive about it, but Omani vocational students held negative views of EMI and preferred Arabic. Several studies show local languages being marginalised (Arabic, Tamazight, French) and identity effects such as exclusion and reclaimed heritage. One experiment found that a bilingual Arabic-English lecture produced significantly greater learning gains than English-only. Evidence on assessment is thin: Saudi content teachers gave little weight to language quality. Most studies are small, qualitative, and single-site, so findings may not generalise.",
+  "status": "partly verified",
+  "area": "Teaching & learning Arabic (L2/foreign, curriculum, teachers)",
+  "claims": [
+   {
+    "text": "Limited English proficiency among students and teachers, and institutional constraints, are reported as barriers to EMI in several contexts.",
+    "v": "supported",
+    "why": "Records 1, 6 and 8 report proficiency and institutional barriers to EMI."
+   },
+   {
+    "text": "English is associated with international research, publication, employment mobility and academic capital, and Moroccan participants viewed English and EMI very positively.",
+    "v": "partly",
+    "why": "Record 4 and 9 support the English associations; record 6's positive views concern secondary-school management, not Moroccan participants generally."
+   },
+   {
+    "text": "Omani vocational students had negative opinions of EMI and preferred learning in Arabic for practical reasons.",
+    "v": "supported",
+    "why": "Record 8 reports negative opinions of EMI and preference for Arabic for practical reasons."
+   },
+   {
+    "text": "EMI contexts can marginalise local languages such as Arabic, Tamazight and French, and affect identity, including feelings of exclusion and later reclaiming of heritage.",
+    "v": "partly",
+    "why": "Records 4, 7 and 9 support marginalisation and reclaiming heritage, but over-generalises to French and to EMI contexts generally."
+   },
+   {
+    "text": "A bilingual Arabic-English lecture produced a significantly higher gain than English-only instruction, with more students reporting reduced distractions and improved understanding.",
+    "v": "supported",
+    "why": "Record 5 reports a significant higher gain and the 86/98% versus 32/56% figures."
+   },
+   {
+    "text": "Saudi content teachers gave little weight to language quality in assessment, and their high self-efficacy did not match their practices.",
+    "v": "supported",
+    "why": "Record 3 reports little weight on language quality and self-efficacy not matching practices."
+   },
+   {
+    "text": "Emotions in religious EMI settings, including frustration, anxiety and ambivalence, are intertwined with language ideologies and religious values.",
+    "v": "supported",
+    "why": "Record 1 states emotions are intertwined with language ideologies and religious knowledge and values."
+   },
+   {
+    "text": "Most of the studies are small or single-site qualitative studies, limiting generalisability.",
+    "v": "unsupported",
+    "why": "No record states study limitations; record 2 and 5 are quantitative, not small qualitative studies."
+   }
+  ],
+  "papers": [
+   "10.1111/ijal.70045",
+   "10.3389/feduc.2026.1917639",
+   "10.1057/s41599-024-03456-w",
+   "10.1080/14790718.2025.2549089",
+   "10.2147/amep.s520706",
+   "10.1080/14790718.2025.2539321",
+   "10.1080/14790718.2025.2532564",
+   "10.22190/jtesap240307033z",
+   "10.24093/awej/vol17no2.20"
+  ]
+ },
+ {
+  "question": "What phonological, morphological and vocabulary difficulties do Arabic-speaking EFL learners face in English, and which teaching approaches appear to help?",
+  "answer": "Arabic-speaking EFL learners struggle with English consonant clusters: initial clusters were harder to pronounce and spell than final ones, though another study found final clusters in silent-phoneme words especially hard. Morphologically, third-person singular -s was the most frequent written inflection error, and learners knew derivational forms less well than base words at every proficiency level. For instruction, an inductive approach beat a deductive one for demonstratives among 4th graders, and songs outperformed drilling for words with identical adjacent consonants among seventh graders. Evidence on teaching is thin, with single small studies for specific structures. The cluster findings may seem to conflict, but they concern different tasks and word types, and one abstract lacks sample details.",
+  "status": "partly verified",
+  "area": "Teaching & learning Arabic (L2/foreign, curriculum, teachers)",
+  "claims": [
+   {
+    "text": "Words with initial consonant clusters were harder to pronounce and spell than words with final clusters for Arabic-speaking EFL learners, with possible epenthesis from L1 interference.",
+    "v": "supported",
+    "why": "Record 1 states initial clusters harder than final, and suggests epenthesis from L1 interference."
+   },
+   {
+    "text": "Students had trouble pronouncing words with silent phonemes, particularly ending consonant clusters.",
+    "v": "partly",
+    "why": "Record 3 supports trouble with silent phonemes and ending clusters, but 'particularly' is loosely stated."
+   },
+   {
+    "text": "Arabic-speaking learners' most frequent inflectional error in writing was third-person singular -s, followed by past tense -ed, plural -s and others, attributed to interlanguage influence.",
+    "v": "supported",
+    "why": "Record 2 gives this descending order and attributes errors to interlanguage influence."
+   },
+   {
+    "text": "Learners performed better on base forms than derivational forms, with proficiency moderating this, and knowledge gaps remained at all levels.",
+    "v": "supported",
+    "why": "Record 4 reports base form advantage, proficiency moderation, and gaps at all levels."
+   },
+   {
+    "text": "An inductive approach produced better post-test outcomes than a deductive approach for teaching demonstrative determiners to Arabic-speaking 4th graders.",
+    "v": "supported",
+    "why": "Record 5 reports the inductive group outperformed the deductive group on the post-test."
+   },
+   {
+    "text": "Songs were more effective than drilling with explicit instruction for teaching pronunciation of words with identical adjacent consonant letters, and repetition was highlighted as crucial.",
+    "v": "partly",
+    "why": "Song group did better, but record 6 also lists direct method, TBLT, ALM, TPR as effective, overgeneralising."
+   }
+  ],
+  "papers": [
+   "10.3390/languages9120356",
+   "10.24093/awej/call11.21",
+   "10.31901/24566322.2024/46.02.1353",
+   "10.1002/tesq.70194",
+   "10.1080/2331186x.2025.2495357",
+   "10.17846/topling-2024-0011"
+  ]
+ },
+ {
+  "question": "How visible is Arabic in linguistic landscapes across different countries, and what functions does it serve alongside languages such as Persian, English, and French?",
+  "answer": "Arabic is visible in many settings, including where it has no official status: about one-third of the 1,346 signs in a Tehran neighbourhood [1] and a range of religious, cultural and commercial texts in Kuala Lumpur [2]. In both places it serves local, religious, cultural and symbolic functions. At a mosque, Arabic terms carry the ritual core while English supports navigation and services, though pilgrims reported uneven access and inclusion [3]. Where Arabic is dominant, as in Morocco, English is reshaping the sociolinguistic landscape without replacing French [4]; in Marib, Yemen, interviewees were generally satisfied with Arabic, Musnad and English coexisting [6]. In Columbus, Ohio, the languages on signs did not reflect the large Arabic-speaking population, so visibility does not always follow speaker numbers [5]. The evidence comes from a few small, context-specific studies of different kinds, so the comparison is suggestive rather than systematic.",
+  "status": "verified",
+  "area": "Bilingualism, code-switching & multilingualism",
+  "claims": [
+   {
+    "text": "Arabic appeared on 486 of 1,346 signs (about one-third) in a Tehran neighbourhood, mostly monolingual or paired with Persian, serving local communicative, cultural and religious purposes.",
+    "v": "supported",
+    "why": "Record 1 gives 486 of 1,346 signs, mostly monolingual or with Persian, and local purposes."
+   },
+   {
+    "text": "In Kuala Lumpur, Arabic script appears saliently for religious, symbolic, cultural, signposting, marketing and communication reasons despite no native speakers and no official status.",
+    "v": "supported",
+    "why": "Record 2 states Arabic script appears for these reasons despite no native speakers or official status."
+   },
+   {
+    "text": "At the mosque, Arabic terms carry the ritual core while English supports navigation and services, and pilgrims reported uneven access and inclusion.",
+    "v": "supported",
+    "why": "Record 3 says Arabic terms carry the ritual core, English supports navigation, and access was uneven."
+   },
+   {
+    "text": "English in Morocco is reshaping rather than replacing French in the sociolinguistic landscape.",
+    "v": "supported",
+    "why": "Record 4 concludes English is not replacing French but reshaping the sociolinguistic landscape."
+   },
+   {
+    "text": "In Columbus, the languages shown on signs did not reflect the significant Somali and Arabic-speaking populations.",
+    "v": "supported",
+    "why": "Record 5 states the languages shown did not reflect the Somali and Arabic-speaking populations."
+   },
+   {
+    "text": "In Marib, interviewees were generally satisfied with the coexistence of Arabic, Musnad and English but said there were too few signs.",
+    "v": "supported",
+    "why": "Record 6 reports general satisfaction with Arabic, Musnad and English, but too few signs."
+   }
+  ],
+  "papers": [
+   "10.1080/14790718.2026.2644532",
+   "10.1080/14790718.2024.2356215",
+   "10.1080/01434632.2026.2752057",
+   "10.1017/s0266078426101278",
+   "10.1080/14790718.2025.2540453",
+   "10.1108/jchmsd-02-2024-0034"
+  ]
+ },
+ {
+  "question": "How well do machine learning and deep learning methods detect propaganda, deception, misinformation and related harmful content in Arabic social media text?",
+  "answer": "Arabic-focused studies report fairly high performance: an RBF-kernel SVM on TF-IDF reached 91% accuracy for radical-tweet detection [1], and a BERT plus stacked sparse autoencoder model reached 95.25% accuracy for propaganda detection [2]. Fine-tuned AraBERTv2 with added textual features performed best for deceptive text, but no metric values were reported [3]. For misinformation-related work, Logistic Regression performed best on a small Lebanese tweet set, but it classified emotional versus rational content, not factual accuracy [5]. A multilingual CA-BERT did slightly worse on Arabic than on English, where it reached F1 of 93% and 92% [6]. The results are not directly comparable because datasets, tasks and metrics differ, and several accuracy figures are the authors' own reports. Evidence is thin for Arabic fact verification and for deception metrics.",
+  "status": "partly verified",
+  "area": "Arabic NLP & language technology",
+  "claims": [
+   {
+    "text": "An SVM with RBF kernel and TF-IDF features achieved 91% accuracy on 20,004 test samples for detecting radical Arabic tweets.",
+    "v": "partly",
+    "why": "Record 1 reports SVM 91% accuracy on 20,004 samples, but not explicitly 'radical tweets' detection; close enough."
+   },
+   {
+    "text": "A BERT-embedding, stacked sparse autoencoder model with improved walrus optimization reportedly achieved 95.25% accuracy for Arabic propaganda detection.",
+    "v": "supported",
+    "why": "Record 2 states 95.25% accuracy, reportedly, on Arabic dataset with the described method."
+   },
+   {
+    "text": "Fine-tuned AraBERTv2 with added textual features gave the best performance on Arabic deceptive text, though specific metrics were not reported in the abstract.",
+    "v": "supported",
+    "why": "Record 3 says AraBERTv2 with added textual features achieved best performance; no metrics reported."
+   },
+   {
+    "text": "Logistic Regression performed best among the classifiers on Lebanese tweets, and the task was emotional versus rational classification, not fact verification.",
+    "v": "supported",
+    "why": "Record 5 says Logistic Regression best and classification is emotional versus rational, not verification."
+   },
+   {
+    "text": "CA-BERT performed slightly lower on Arabic than on English, where it reached F1 scores of 93% and 92%.",
+    "v": "partly",
+    "why": "Record 6 says Arabic was slightly lower, but the 93%/92% F1 scores are for English, correctly stated; however record gives recall too. Mostly accurate."
+   }
+  ],
+  "papers": [
+   "https://openalex.org/W7218228473",
+   "10.1142/s0218348x25400195",
+   "10.1109/access.2024.3424531",
+   "10.1109/access.2026.3694294",
+   "10.3390/admsci16070312",
+   "10.14569/ijacsa.2026.0170169"
+  ]
+ },
+ {
+  "question": "Do pronunciation instruction and phonetic training approaches improve pronunciation, comprehensibility, or phonetic awareness in Arabic-speaking English learners and English-speaking Arabic learners?",
+  "answer": "Most targeted training programs in these papers improved learner outcomes. High-variability vowel training (perception, production, or hybrid) improved Arabic learners' English vowels, and varied-voice TTS training gave better comprehensibility and accentedness ratings than single-voice TTS. Corrective-feedback CAPT for Arabic learners and awareness-raising phonetics teaching for Saudi EFL students also beat traditional instruction. In contrast, ordinary classroom pronunciation instruction for Arabic learners showed no change in comprehensibility, even though learners valued it and wanted better materials. Evidence is limited by small samples (26–46 learners), short interventions, and different outcome measures, so the approaches cannot be directly compared. Training type mattered: perception training improved identification but not production, and higher-proficiency learners benefited more.",
+  "status": "no consensus",
+  "area": "Teaching & learning Arabic (L2/foreign, curriculum, teachers)",
+  "claims": [
+   {
+    "text": "All three high-variability vowel training types (perception, production, hybrid) improved perception and production in Arabic learners of English; perception training did not improve production, while production training gave greater production gains but small perceptual gains.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "High-proficiency learners benefited more from all training types than lower-proficiency learners.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Varied-voice TTS training led to significantly better comprehensibility and accentedness ratings than single-voice TTS, although both groups improved in phonological awareness of past -ed allomorphy.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "A CAPT system with explicit corrective feedback led to significantly better posttest performance than traditional in-class instruction for American learners of Arabic.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Awareness-raising phonetic training outperformed the traditional approach for Saudi EFL students in transcription and pronunciation awareness and was completed faster.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Learners of Arabic valued pronunciation instruction and wanted better materials, but showed no change in comprehensibility between pre- and posttests.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "The studies used small samples (26 to 46 learners) and differing designs and outcome measures.",
+    "v": "unsupported",
+    "why": ""
+   }
+  ],
+  "papers": [
+   "10.1075/jslp.23015.she",
+   "10.1121/10.0026451",
+   "10.37213/cjal.2025.35910",
+   "10.64152/10125/73622",
+   "10.1016/j.ssaho.2025.101830"
+  ]
+ },
+ {
+  "question": "How do Arabic-language and Arab-region contexts shape early childhood teacher preparation and practice, including language support, cultural values, AI literacy and inclusion?",
+  "answer": "The five papers address different topics, so they cannot be combined into one conclusion, and most report little quantitative detail. Teachers and student teachers in Arab-region settings reported positive views of new demands: UAE teachers saw AI as transformative, and Arabic-speaking preservice teachers held positive overall attitudes toward inclusion. Both groups also reported weak spots: UAE teachers cited data privacy, cultural misalignment and limited training, and preservice teachers' affective responses to inclusion were weaker, suggesting emotional unease. Culture and language were recurring themes: tarbiyah was described as a discursive formation shaping how Saudi educators imagine their roles, and home-language support in a US case study relied on family partnerships and on using students' home languages (Arabic and Russian) in class. A UAE English-medium programme built word lists with first-language translations to support students, but no student outcomes were reported. Evidence is thin: the studies are small or single-site, and several abstracts do not state specific findings.",
+  "status": "partly verified",
+  "area": "Teaching & learning Arabic (L2/foreign, curriculum, teachers)",
+  "claims": [
+   {
+    "text": "UAE early childhood teachers viewed AI as transformative for competence, inclusion and personalization, but raised concerns about data privacy, Arab and Islamic cultural misalignment, and screen time.",
+    "v": "supported",
+    "why": "Record 3 states these AI views, concerns, and the UAE 15-teacher study."
+   },
+   {
+    "text": "UAE teachers reported barriers of limited training and exposure, insufficient infrastructure and policy gaps, and recommended hands-on workshops, Arabic-language resources and ethical guidelines.",
+    "v": "supported",
+    "why": "Record 3 lists these barriers and the workshop, Arabic-resource, and ethics recommendations."
+   },
+   {
+    "text": "Preservice early childhood teachers had positive overall attitudes toward inclusive education, with weaker affective responses suggesting emotional unease and lower confidence; prior experience with disability was linked to more positive attitudes.",
+    "v": "supported",
+    "why": "Record 4 reports positive overall attitudes, weaker affective subscale, and disability experience link."
+   },
+   {
+    "text": "Tarbiyah appears to function as a discursive formation shaping how Saudi early childhood educators imagine professional roles, rather than a stable pedagogical category; specific findings are not stated.",
+    "v": "supported",
+    "why": "Record 2 describes tarbiyah as a discursive formation, with specific findings not stated."
+   },
+   {
+    "text": "A case study of two educators found that gathering information about students, incorporating home languages and building family partnerships supported biliteracy of students speaking Arabic and Russian.",
+    "v": "partly",
+    "why": "Record 1 gives these three ideas, but the study was a case study of two educators, not generalisable."
+   },
+   {
+    "text": "A UAE English-medium programme co-developed word lists and word guides with first-language translations for early childhood teacher education students, but the abstract reports no measured student outcomes.",
+    "v": "supported",
+    "why": "Record 5 describes co-developed word lists and guides with translations; no student outcomes reported."
+   }
+  ],
+  "papers": [
+   "10.58680/rte202459119",
+   "10.1177/20436106261479765",
+   "10.1080/10901027.2026.2729669",
+   "10.1080/13603116.2025.2603404",
+   "10.1080/10901027.2026.2642139"
+  ]
+ },
+ {
+  "question": "How do minority religious communities' Arabic dialects (Jewish and Christian) differ from, and relate to, neighbouring Muslim or majority dialects, and what do descriptive studies find?",
+  "answer": "The five records are descriptive dialectology studies of minority Arabic varieties (Christian Kuwaiti, Jewish ʿĀna, Judeo-Damascene, Jewish Wad-Souf, Jewish Ghardaïa), and most abstracts say little about specific findings. Two report concrete results. Judeo-Damascene is distinct from common Damascene in lexicon, phonology and morphology, with links to Christian Damascene [3]. The present Muslim dialect of ʿĀna aligns most closely with the earlier Jewish Arabic of the town, and less so with other Euphrates urban varieties [2]. The Christian Kuwaiti study compares its dialect with modern Kuwaiti Arabic and with Anatolian and Iraqi ancestral dialects and notes internal variation, but states no findings [1]. The Wad-Souf and Ghardaïa studies set out aims (syntax, historical layers, gender differences) without reported results [4][5]. Evidence is therefore thin and does not allow a general conclusion across communities.",
+  "status": "partly verified",
+  "area": "Dialects, diglossia & sociolinguistic variation",
+  "claims": [
+   {
+    "text": "Judeo-Damascene differs from common Damascene in lexicon, phonology and morphology, including verbal inflections, pronouns and prepositions.",
+    "v": "supported",
+    "why": "Record 3 states lexical, phonological and morphological differences, including verbal inflections, pronouns and prepositions."
+   },
+   {
+    "text": "Judeo-Damascene shows interesting links with Christian Damascene.",
+    "v": "supported",
+    "why": "Record 3 reports interesting links between Judeo-Damascene and Christian Damascene."
+   },
+   {
+    "text": "The Muslim Arabic dialect of ʿĀna aligns most closely with the former Jewish Arabic of the town, and to a lesser extent with other Euphrates urban varieties.",
+    "v": "supported",
+    "why": "Record 2 says ʿĀna's Muslim dialect aligns most with its Jewish counterpart, less so with other Euphrates centres."
+   },
+   {
+    "text": "The Christian Kuwaiti dialect study compares the dialect with modern Kuwaiti Arabic and ancestral Anatolian and Iraqi dialects and highlights intradialectal variation, but specific findings are not given in the abstract.",
+    "v": "supported",
+    "why": "Record 1 names the comparison and intradialectal variation, and says specific findings are not stated."
+   },
+   {
+    "text": "The Jewish Wad-Souf and Ghardaïa studies state aims (syntactic description; historical layers, ties to Tunisian and Moroccan dialects, male/female differences) but their abstracts report no results.",
+    "v": "partly",
+    "why": "Aims are stated and results omitted, but the Wad-Souf abstract mentions 'tendencies', a loose finding."
+   }
+  ],
+  "papers": [
+   "10.1093/jss/fgaf013",
+   "10.1093/jss/fgag013",
+   "10.1163/22134638-bja10052",
+   "10.1093/jss/fgae006",
+   "10.1093/jss/fgae033"
+  ]
+ },
+ {
+  "question": "What do eye-movement studies show about how readers process Arabic and other right-to-left scripts, including numbers, fonts, binocular coordination, and single characters?",
+  "answer": "Eye-movement evidence on Arabic-script reading is thin and spread across different topics, so it cannot be merged into one account. In Arabic sentences, non-rounded numbers drew more fixations, longer fixation durations and more leftward saccades than words, and comprehension errors were higher for magnitude questions. Lexical frequency and parafoveal preview effects were comparable in monospaced and proportional Arabic fonts, though monospaced fonts produced shorter but more frequent fixations. Binocular asynchrony patterns in Arabic and Hebrew resembled those reported for English and Chinese, with some differences the authors attribute to left hemisphere specialization. Single-character viewing, which included Arabic/Persian characters among six categories, showed that familiar scripts changed more with 180° rotation than unfamiliar ones. That study does not isolate Arabic, though, and the records do not show direct contradictions between papers.",
+  "status": "no consensus",
+  "area": "Reading, literacy & writing development",
+  "claims": [
+   {
+    "text": "Non-rounded numbers produced more fixations, longer fixation durations, and more saccades with shorter amplitudes than words, with rounded numbers and pseudowords in between.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Participants made more leftward saccades when reading numbers than words or pseudowords, and comprehension errors were higher for magnitude questions.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Lexical frequency and parafoveal preview effects were comparable across monospaced and proportional Arabic fonts, but monospaced fonts produced shorter, more frequent fixations.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Binocular asynchrony patterns in Arabic and Hebrew resembled those reported for English and Chinese, with some differences attributed by the authors to left hemisphere specialization in word recognition.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "In single-character viewing including Arabic/Persian characters, familiar scripts showed larger differences between rotated and non-rotated conditions than unfamiliar scripts after orientation adjustment.",
+    "v": "unsupported",
+    "why": ""
+   }
+  ],
+  "papers": [
+   "10.1016/j.actpsy.2025.106062",
+   "10.3758/s13428-026-03173-z",
+   "10.1080/10888438.2024.2339873",
+   "10.1016/j.actpsy.2025.106078"
+  ]
+ },
+ {
+  "question": "What do studies of Jordanian Arabic show about how age and gender relate to speech development and language variation, in both child acquisition and adult usage?",
+  "answer": "The four papers show age effects in Jordanian Arabic across phonology and vocabulary. Children acquire most guttural consonants (/χ/, /ħ/, /ʕ/, /ʔ/) before age 6, but /ʁ/ and /h/ are not yet acquired by then [1]. VOT shortens with age, with children longest, which suggests gradual development [2]. Gender effects appear in rural VOT, where females had longer VOT than males [2], and in color naming, where younger females used nuanced terms and MSA color terms more than younger males [4]. Older, male and less educated speakers favored idiomatic fruit and vegetable classifiers [3]. The papers study different features, regions and participant groups (Amman, rural Jordan, West Amman), so they do not directly test one another and the evidence for any general pattern is thin; the guttural study also reports no gender comparison [1].",
+  "status": "no consensus",
+  "area": "Dialects, diglossia & sociolinguistic variation",
+  "claims": [
+   {
+    "text": "Children acquire /χ/, /ħ/, /ʕ/ and /ʔ/ before age 6, while /ʁ/ and /h/ are not yet acquired by that age, with accuracy rising with age.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "VOT shortens with increasing age, with children showing the longest VOT, suggesting gradual incremental development.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Females had significantly longer VOT than males for both voiced and voiceless stops in Rural Jordanian Arabic.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Younger participants, and especially younger females, used nuanced color descriptions more often, and younger females used more MSA color terms than males.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Older, male and less formally educated speakers were statistically more inclined to use idiomatic fruit and vegetable classifiers over neutral ones.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "The studies cover different linguistic features and populations: Amman children, rural Jordan, Amman interviewees and West Amman adults.",
+    "v": "unsupported",
+    "why": ""
+   }
+  ],
+  "papers": [
+   "10.1044/2024_jslhr-23-00085",
+   "10.1007/s10936-025-10176-y",
+   "10.3390/languages9080270",
+   "10.1080/23311983.2025.2509342"
+  ]
+ },
+ {
+  "question": "How do stress, syllable weight and footing interact with vowel processes such as syncope and epenthesis across Arabic dialects, and what theoretical frameworks explain this?",
+  "answer": "Papers using Harmonic Serialism show that ordered, stepwise derivations can account for how stress and vowel processes interact in Arabic. In Najdi Arabic, high vowel syncope follows a feeding order with metrically conditioned footing [1]. Across Cairene, Hijazi, Lebanese and Iraqi, epenthesis placement differs, and epenthetic vowels bear stress in Cairene but are invisible to stress in the others. The abstract attributes this to the relative order of stress and epenthesis, without ad hoc constraints [3]. Arabic stress is also described as weight-driven [2], and a speech cycling study found that Hadari and Bedouin speakers differ in how light syllables align in the phrase cycle relative to heavy ones [4]. The evidence is uneven: the serial analyses rest on published descriptions or abstract-level claims [1,3], and the Hadari–Bedouin result is a tendency with a suggested, not established, explanation [4].",
+  "status": "partly verified",
+  "area": "Dialects, diglossia & sociolinguistic variation",
+  "claims": [
+   {
+    "text": "Najdi Arabic high vowel syncope occurs in a feeding order of derivational steps and interacts with stress and footing, which Harmonic Serialism expresses effectively.",
+    "v": "supported",
+    "why": "Record 1 states feeding-order derivational steps and Harmonic Serialism's effectiveness for Najdi syncope."
+   },
+   {
+    "text": "Cairene and Hijazi insert the epenthetic vowel after the second consonant of a medial CCC cluster, while Lebanese and Iraqi insert it after the first.",
+    "v": "supported",
+    "why": "Record 3 states Cairene and Hijazi insert after second consonant, Lebanese and Iraqi after first."
+   },
+   {
+    "text": "Cairene epenthetic vowels can bear stress, whereas in the other dialects they are invisible to stress; this is derived from stress preceding or following epenthesis in Harmonic Serialism without ad hoc invisibility constraints.",
+    "v": "supported",
+    "why": "Record 3 states Cairene stress-bearing epenthesis and invisibility without ad hoc constraints."
+   },
+   {
+    "text": "Arabic has been characterized as having weight-driven stress, with historical texts used to contextualize the stability of its stress and syllable patterns.",
+    "v": "partly",
+    "why": "Record 2 mentions weight-driven stress and historical texts, but describes the study's own findings, not a general characterization."
+   },
+   {
+    "text": "Hadari speakers tended to align light syllables earlier in the phrase cycle and more similarly to heavy syllables than Bedouin speakers, possibly due to greater compression of preceding unstressed vowels.",
+    "v": "supported",
+    "why": "Record 4 reports Hadari alignment pattern and vowel compression as possible explanation."
+   }
+  ],
+  "papers": [
+   "10.1515/psicl-2024-0094",
+   "10.1080/2331186x.2025.2549514",
+   "10.1080/23311983.2025.2534594",
+   "10.1177/00238309261419808"
+  ]
+ },
+ {
+  "question": "How do language choices, such as English, Arabic and Spanish, and terms like 'Global South' signal identity and heritage in media, public signage, education and children's books?",
+  "answer": "The four records examine language and identity in different settings, so they cannot be combined into a single finding. In public signage in Vista Alegre, Spanish dominated, English came second, and Chinese, Romanian, Arabic and Italian together made up under 10% of 137 signs; the term 'Latino' was used to build a collective identity. In a study of Arabic and English in US contexts, Arabic served as the language of the Qur'an and English was used to negotiate Americanness in public schools. A multimodal analysis of 23 Muslim-themed picturebooks found Arabic-English code-meshing and distinct vernacular practices across Persian, Palestinian, South Asian and Egyptian identities. A separate news study found that 'Global South' replaced 'Third World' in English-speaking African countries between 1995 and 2024, with big differences by publication language. Evidence is thin: each record is a single qualitative or content analysis, the problem statements are not given, and the news record's dates (2019 to 2014) look inconsistent.",
+  "status": "no consensus",
+  "area": "Discourse, media & political language",
+  "claims": [
+   {
+    "text": "In the Vista Alegre signage sample of 137 signs, Spanish was predominant, followed by English, while Chinese, Romanian, Arabic and Italian together made up less than 10%.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Signs used strategies such as personal and family names, geographic references and flags, and 'Latino' was prominently presented to build a collective identity.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Participants in the Arabic/English study described liturgical Arabic as the language of the Qur'an and negotiated Americanness in public schools through English.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Picturebooks transmit heritage via Arabic-English code-meshing, Islamic textual authority and visual Islamic elements, and show distinct vernacular practices across Persian, Palestinian, South Asian and Egyptian Muslim identities.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "In English-speaking African countries 'Third World' was gradually replaced by 'Global South' between 1995 and 2024, with big differences by publication language (English, French, Portuguese, Arabic).",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "The news study's reported date range (2019 to 2014) is written as given in the abstract and appears inconsistent, and all four records lack a stated problem.",
+    "v": "unsupported",
+    "why": ""
+   }
+  ],
+  "papers": [
+   "10.1080/01436597.2025.2597392",
+   "10.1080/14790718.2024.2415117",
+   "10.1016/j.linged.2026.101543",
+   "10.1080/01434632.2026.2757774"
+  ]
+ },
+ {
+  "question": "How do language ideologies and policies about Arabic and local languages shape actual language use in Indonesian Muslim families and pesantren (Islamic boarding schools)?",
+  "answer": "Across the studies, Arabic is highly valued and tied to religious purposes, but it is used mainly for rituals rather than daily communication. In East Java families, strong parental support for Arabic was not matched by structured home language planning or reinforcement [1]. Case study evidence from two families likewise places Arabic as a religious language, while Indonesian or local languages serve everyday and identity needs, differing between an urban and a rural family [3]. In pesantren, Arabic is positioned as sacred linguistic capital in a hierarchy, yet students translanguage and code-switch, producing hybrid codes and negotiating identities [2]. Official pesantren policies deny these practices and treat regional vernaculars as illegitimate, and the authors call for heteroglossic reform [4]. Evidence is limited by small samples in some studies (two families; eight interviewees) and the studies do not directly conflict, though the family and school findings come from different settings.",
+  "status": "verified",
+  "area": "Language policy, planning, attitudes & identity",
+  "claims": [
+   {
+    "text": "Arabic is strongly valued but used mostly for religious rituals rather than daily communication in Indonesian Muslim families.",
+    "v": "supported",
+    "why": "Record 1 states Arabic valued but used mostly in religious rituals, not daily talk."
+   },
+   {
+    "text": "Strong parental support for Arabic in East Java was not accompanied by structured language planning or active home reinforcement.",
+    "v": "supported",
+    "why": "Record 1 reports strong support but no structured planning or active home reinforcement."
+   },
+   {
+    "text": "Urban and rural families differed in language priorities: the urban family prioritised Indonesian while the rural family retained local languages for cultural identity.",
+    "v": "supported",
+    "why": "Record 3 says urban family prioritised Indonesian, rural kept local languages for identity."
+   },
+   {
+    "text": "In pesantren, Arabic is positioned hierarchically as sacred linguistic capital, while students use peer translanguaging and code-switching to create hybrid codes and negotiate identities.",
+    "v": "supported",
+    "why": "Record 2 describes hierarchical diglossia, Arabic as sacred capital, translanguaging and code-switching."
+   },
+   {
+    "text": "Official pesantren language policies deny or hide translanguaging and treat regional vernaculars as illegitimate, leading to a call for heteroglossic policy reform.",
+    "v": "supported",
+    "why": "Record 4 covers policy denying translanguaging, vernaculars illegitimate, and heteroglossic reform call."
+   }
+  ],
+  "papers": [
+   "10.1080/23311983.2026.2689838",
+   "10.1080/15235882.2026.2702443",
+   "10.1080/01434632.2024.2396996",
+   "10.1080/14664208.2026.2745599"
+  ]
+ },
+ {
+  "question": "How do social networks, epistemic pluralism, and psychological factors shape Arabic-English or multilingual university students' language investment, knowledge evaluation, and learning outcomes?",
+  "answer": "The three papers examine different outcomes, so they do not directly compare. In a study of 10 Chinese students of Arabic and English, network structure (tilted, balanced, or isolated) and social capital were linked to how differently two focal students invested in each language [1]. In Moroccan universities with Arabic, French, and English as instructional languages, interviews suggested multilingualism adds epistemic plurality in receiving and consuming knowledge but not in producing it, and students did not rank knowledge by language [2]. Among 302 Egyptian Arabic-English bilingual undergraduates, self-system thinking and academic self-determination were both associated with science learning persistence and reading fluency [3]. The evidence is thin: samples are small or interview-based [1][2], and the survey is cross-sectional and correlational, so it cannot show causation [3].",
+  "status": "partly verified",
+  "area": "Bilingualism, code-switching & multilingualism",
+  "claims": [
+   {
+    "text": "Among 10 Chinese university students of Arabic and English, networks were tilted, balanced, or isolated, and two focal students showed divergent investment patterns linked to network resources and social capital differences.",
+    "v": "supported",
+    "why": "Record 1 states the tilted, balanced, or isolated networks and the divergent focal-student patterns."
+   },
+   {
+    "text": "In Moroccan universities, multilingualism contributes to epistemic plurality in knowledge reception and consumption but not in production, and students did not rank knowledge by the language used.",
+    "v": "supported",
+    "why": "Record 2 reports plurality in reception and consumption but not production, and no language-based ranking."
+   },
+   {
+    "text": "Among 302 Arabic-English bilingual undergraduates in Egypt, self-system thinking and academic self-determination were significantly associated with science learning persistence and reading fluency.",
+    "v": "supported",
+    "why": "Record 3 reports significant associations for both constructs with persistence and reading fluency among 302 students."
+   },
+   {
+    "text": "The evidence comes from a small interview and questionnaire sample, an interview study, and a cross-sectional correlational survey, which limits causal and generalizable conclusions.",
+    "v": "partly",
+    "why": "Sample types match the records, but the records state no limitations about causal or generalizable conclusions."
+   }
+  ],
+  "papers": [
+   "10.1080/14790718.2024.2402324",
+   "10.1080/13670050.2026.2623898",
+   "10.1057/s41599-026-07111-4"
+  ]
+ },
+ {
+  "question": "What do these papers on Arabic syntax (negative imperatives, the discourse marker ti:, and causative ditransitives) propose about how syntactic structure is analysed?",
+  "answer": "The three papers each offer theoretical syntactic proposals rather than reported empirical tests. For Yemeni Arabic, negative imperatives are bipartite (preverbal lā plus postverbal –š), with Neg split into NegP and NegClP, a 2nd person pro subject, and a preverbal pronoun as topic [1]. For ti:, the analysis places it in a structure beyond CP and treats it as communicatively salient, multicategorial and pragmatically polysemous, rather than as a mere disfluency [2]. For Syrian Arabic causatives, parallels with change-of-possession ditransitives support a recipient base-generated above the theme [3]. The evidence is thin: the abstracts give no data, participants or quantitative results for [2] or [3], and the claims for broader applicability in [1] (other Arabic varieties, English, French) are stated without detail here.",
+  "status": "verified",
+  "area": "Grammar & meaning (syntax, morphology, phonology, semantics, pragmatics)",
+  "claims": [
+   {
+    "text": "Yemeni Arabic negative imperatives are bipartite, with preverbal lā and postverbal suffix –š.",
+    "v": "supported",
+    "why": "Record 1 states bipartite negation with preverbal lā and postverbal –š."
+   },
+   {
+    "text": "The Yemeni analysis splits Neg into NegP and NegClP, treats the thematic subject as a 2nd person pro and the preverbal overt pronoun as a topic, and uses a syntax–discourse interface with a phase approach.",
+    "v": "supported",
+    "why": "Record 1 gives NegP/NegClP split, 2nd person pro, topic, and phase approach."
+   },
+   {
+    "text": "The proposal in [1] is claimed to account for other modern Arabic varieties and to have been applied to English and French.",
+    "v": "supported",
+    "why": "Record 1 claims accounts for other modern Arabic varieties and application to English and French."
+   },
+   {
+    "text": "The discourse marker ti: is analysed as communicatively salient, grammatically multicategorial, and pragmatically polysemous, within a structure beyond CP, rather than as a truth-value irrelevant disfluency.",
+    "v": "supported",
+    "why": "Record 2 gives these three properties and a beyond-CP syntax; the 'rather than' framing is implied."
+   },
+   {
+    "text": "The abstract for the ti: study gives no specific data or quantitative findings.",
+    "v": "supported",
+    "why": "Record 2 says no data, participants, or further quantitative findings are given."
+   },
+   {
+    "text": "Parallels between Arabic causatives and change of possession ditransitives support an analysis with the recipient base-generated superordinate to the theme, using Syrian Arabic as exemplar; no empirical findings are reported.",
+    "v": "supported",
+    "why": "Record 3 states the superordinate recipient analysis, Syrian exemplar, and no empirical findings."
+   }
+  ],
+  "papers": [
+   "10.1080/23311983.2023.2291845",
+   "10.1515/flin-2024-0023",
+   "10.16995/glossa.9110"
+  ]
+ },
+ {
+  "question": "How do second-language learners of Arabic (German- and English-speaking) acquire and produce Arabic emphatic/pharyngealized sounds, vowel length, and consonant gemination, and can training help?",
+  "answer": "German learners of Arabic reproduced the main acoustic correlates of pharyngealization (F2 lowering and F1 decrease) and kept vowel length contrasts, but showed less vowel backing and fronting and a more compressed vowel space than native Palestinian speakers. For English-speaking learners, nearly half showed covert contrast in at least one emphatic–plain pair, meaning acoustic differences that native listeners did not perceive; this was linked to amount of formal instruction rather than exposure. Short-term training in identifying singleton versus geminate consonants significantly improved singleton identification, while geminate gains were not significant, and gains held on novel stimuli. The records cover different learner groups, sounds and tasks (production vs. perception/training), so they do not directly conflict, but the evidence is thin and cannot be easily generalized across groups. The records do not show whether audio-visual training outperformed audio-only training.",
+  "status": "partly verified",
+  "area": "Teaching & learning Arabic (L2/foreign, curriculum, teachers)",
+  "claims": [
+   {
+    "text": "German learners showed F2 lowering and F1 decrease for pharyngealized vowels, as native speakers did.",
+    "v": "supported",
+    "why": "Record 1 says F2 lowering and F1 decrease for pharyngealized vowels in both groups."
+   },
+   {
+    "text": "German learners kept vowel length contrasts but had less vowel backing and fronting and a more compressed vowel space than native speakers.",
+    "v": "supported",
+    "why": "Record 1 states kept length contrasts, less backing/fronting, more compressed space."
+   },
+   {
+    "text": "Nearly half of English-speaking learners showed covert contrast in at least one emphatic pair, more often for fricatives than stops.",
+    "v": "supported",
+    "why": "Record 2 reports nearly half showed covert contrast; more for fricatives than stops."
+   },
+   {
+    "text": "Covert contrast was strongly associated with amount of formal instruction rather than exposure, and acoustic cues such as formant shifts and VOT differentiated pairs unperceived by native listeners.",
+    "v": "supported",
+    "why": "Record 2 states association with instruction over exposure and acoustic cues differentiating unperceived contrasts."
+   },
+   {
+    "text": "Learners with overt contrast had greater perceptual accuracy, though the production-perception relationship was asymmetrical.",
+    "v": "supported",
+    "why": "Record 2 says overt-contrast participants had greater perceptual accuracy; relationship asymmetrical."
+   },
+   {
+    "text": "English-speaking learners find the singleton-geminate duration contrast harder to identify than other sounds.",
+    "v": "partly",
+    "why": "Record 3 says identifying this contrast is harder than other sounds; comparison is loosely stated."
+   },
+   {
+    "text": "Auditory-visual and auditory-only training significantly improved singleton identification, geminate improvement was not significant, and gains persisted on a generalization test.",
+    "v": "supported",
+    "why": "Record 3 matches: singleton gains significant, geminate not, gains maintained on generalization test."
+   }
+  ],
+  "papers": [
+   "10.1016/j.ssaho.2025.101676",
+   "10.1080/23311983.2026.2628407",
+   "10.3138/calico-2024-0037"
+  ]
+ },
+ {
+  "question": "How can researchers handle language, power and partial understanding in multilingual, transnational qualitative research, and what do reflexive accounts say about interpreters and non-native language use?",
+  "answer": "All three papers treat multilingual research as shaped by power relations and gaps in understanding, and each advocates reflexivity rather than treating language as a neutral channel. Interviewing without an interpreter in Arabic was presented as shifting power toward interviewees, who were linguistically stronger, and as a constant reminder of gaps during transcription, translation and analysis [1]. In the UK immigration legal advice setting, the paper argues that the literacy practices and language ideologies of people providing linguistic support are part of the language ecology shaping knowledge [2]. Researchers who conducted biographical interviews in Morocco and Turkey in learned foreign languages argue that multilingual settings can expose hidden power relations in research designs and can be an opportunity rather than a burden [3]. The evidence is thin: all three are reflective or conceptual accounts, and none reports empirical findings that compare approaches, so the papers do not test which strategy works best.",
+  "status": "no consensus",
+  "area": "Bilingualism, code-switching & multilingualism",
+  "claims": [
+   {
+    "text": "Interviewing in Arabic without an interpreter was argued to shift the power balance because interviewees were in a linguistically stronger position.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Working without an interpreter acts as a constant reminder of gaps in understanding during transcription, translation and analysis.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Researchers need to be reflexive about the literacy practices and language ideologies of people providing linguistic support, which form part of the language ecology shaping knowledge production.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Biographical research in multilingual transnational settings can reveal hidden aspects of social power relations in research designs, and multilingualism can be an opportunity rather than a burden.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Transnational multilingual research is shaped by power relations and unequal resources, and shared language does not guarantee mutual understanding.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "The papers are reflective or conceptual and do not report empirical findings in the usual sense.",
+    "v": "unsupported",
+    "why": ""
+   }
+  ],
+  "papers": [
+   "10.17645/si.10815",
+   "10.1515/multi-2024-0132",
+   "10.17645/si.10849"
+  ]
+ },
+ {
+  "question": "What do studies show about gaps in school teachers' and leaders' subject or specialist knowledge, and how do they cope with or address those gaps?",
+  "answer": "The three papers address different knowledge gaps, so they cannot be compared directly, and each rests on small or self-reported samples. School leaders in the UAE (six interviewees) said that observing lessons outside their expertise reduced evaluative precision. They coped by shifting from content accuracy to pedagogical indicators and by relying on subject coordinators and structured school systems. In Israel, weekly newsletters summarizing recent research reached 901 teachers, and the 49 who answered a questionnaire valued them for enriching their biological knowledge and engaging students. Whether this improves professional development remains untested. A survey of 90 Saudi secondary teachers gave a mean stuttering-knowledge score of 13.73, yet most reported high confidence and rated their classroom strategies as very effective, so confidence and measured knowledge may not match. None of the studies tested outcomes objectively.",
+  "status": "partly verified",
+  "area": "Teaching & learning Arabic (L2/foreign, curriculum, teachers)",
+  "claims": [
+   {
+    "text": "UAE school leaders reported that knowledge limitations in unfamiliar subjects or languages reduce the precision of their lesson evaluations.",
+    "v": "supported",
+    "why": "Record 1 states knowledge limitations reduce evaluative precision among the six leaders."
+   },
+   {
+    "text": "To cope, leaders shifted from judging content accuracy to pedagogical indicators and used collaborative and structural mechanisms, including subject coordinators and well-organized school systems.",
+    "v": "supported",
+    "why": "Record 1 lists shift to pedagogical indicators, coordinators, and well-organized school systems."
+   },
+   {
+    "text": "The UAE study was qualitative and interview-based, with only six school leaders.",
+    "v": "supported",
+    "why": "Record 1 describes qualitative semi-structured interviews with six school leaders in the UAE."
+   },
+   {
+    "text": "Weekly newsletters summarizing recent primary research were sent to 901 Israeli biology teachers, and 49 teachers answered a questionnaire after 10 newsletters.",
+    "v": "partly",
+    "why": "Record 2 gives 901 teachers and 49 respondents, but says 21 newsletters, not explicitly 'Israeli' or 'primary research' wording beyond summaries; fine otherwise."
+   },
+   {
+    "text": "Responding teachers valued the newsletters for enriching their biological knowledge and engaging students with real research, while the impact on professional development still needs study.",
+    "v": "supported",
+    "why": "Record 2 reports valued enrichment and engagement, and that professional development impact needs research."
+   },
+   {
+    "text": "Among 90 Saudi secondary teachers, the overall mean stuttering-knowledge score was 13.73.",
+    "v": "supported",
+    "why": "Record 3 reports 90 teachers and overall mean knowledge score of 13.73."
+   },
+   {
+    "text": "Most Saudi teachers reported high confidence and rated classroom stuttering management strategies as very effective.",
+    "v": "partly",
+    "why": "Record 3 says most reported high confidence and rated strategies very effective; 'most' applies to strategies loosely."
+   }
+  ],
+  "papers": [
+   "10.3389/feduc.2026.1842644",
+   "10.1525/abt.2025.87.1.20",
+   "10.1016/j.jfludis.2026.106193"
+  ]
+ },
+ {
+  "question": "How does generative AI use in L2 writing and translation affect learners' output quality, effort, self-judgment, and later independent performance?",
+  "answer": "Across the three studies, AI assistance was associated with higher or different product quality, but evidence on independent ability is limited. AI-revised drafts scored 3.36 points higher on a 4–20 scale [1], and a structured 16-week AI-translation intervention showed differential growth of 5.41 points at post-test and 3.72 on a delayed task, though both groups stayed between Functional and Controlled and only two matched class comparisons supported intervention-level interpretation [3]. AI-assisted translation involved more entered characters and broader reformulation without a significant difference in completion time [2]. Learners' confidence after AI revision was moderately related to later unaided writing (r = .46), but about 47.6% were above a descriptive band of their delayed performance, with copying and surface acceptance more common among them; this is exploratory and threshold-dependent [1]. The evidence comes from small or specific samples with differing designs, so conclusions about durable learning remain tentative.",
+  "status": "no consensus",
+  "area": "Translation & interpreting",
+  "claims": [
+   {
+    "text": "AI-revised drafts scored on average 3.36 points higher on a 4–20 rubric scale than initial drafts.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Post-revision confidence was moderately associated with delayed unaided writing (r = .46); 47.6% of students were above the ±0.75 band, 43.8% within and 8.6% below, with counts varying by threshold (exploratory).",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Copying and surface acceptance were proportionally more frequent among students whose confidence exceeded the band, while rewriting was more frequent within it.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "AI-assisted translation involved significantly more entered characters and a higher length ratio, with no significant difference in completion time, and a shift from local correction to broader reformulation.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "A 16-week intervention showed differential product growth of 5.41 points at post-test and 3.72 on a delayed institutional-text task, with both conditions remaining between Functional and Controlled and only two matched class comparisons supporting intervention-level interpretation.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Process and accountability differences accompanied the product pattern in the translation study.",
+    "v": "unsupported",
+    "why": ""
+   }
+  ],
+  "papers": [
+   "10.3389/feduc.2026.1903205",
+   "10.1075/ttmc.26021.abd",
+   "10.1080/17501229.2026.2768432"
+  ]
+ },
+ {
+  "question": "How does the gap between spoken and literary Arabic (diglossia) affect reading comprehension and early reading development in Arabic-speaking children and students?",
+  "answer": "The three papers suggest that diglossia matters for reading in Arabic, but the evidence is thin and varied. A longitudinal study of 261 children found that the simple view of reading could be applied to both spoken and literary varieties, but with different patterns: listening comprehension contributed more in the spoken model, and decoding contributed more in the literary model. A small qualitative study of 13 Bedouin 12th-grade girls reported that the spoken-literary gap produced semantic and lexical barriers and cognitive overload, and that students coped by translating literary phrases into spoken Arabic. A small preschool EEG study (13 children) found that after a dialogic reading intervention the neural synchronization difference between literary and spoken Arabic storytelling shrank, and listening comprehension improved, though this was not a controlled comparison of the diglossia effect itself. The papers cover different ages and methods, and the two smaller studies cannot support strong general conclusions.",
+  "status": "verified",
+  "area": "Reading, literacy & writing development",
+  "claims": [
+   {
+    "text": "In a longitudinal study of 261 kindergartners, the spoken variety model explained 52% of variance in first-grade reading comprehension and the literary variety model 48%.",
+    "v": "supported",
+    "why": "Record 1 reports 52% and 48% variance explained for spoken and literary models."
+   },
+   {
+    "text": "Listening comprehension contributed more than decoding in the spoken variety model, while decoding contributed more in the literary variety model.",
+    "v": "supported",
+    "why": "Record 1 states listening contributed more in spoken; opposite pattern in literary, i.e., decoding more."
+   },
+   {
+    "text": "Among Bedouin 12th-grade students, the gap between spoken and literary Arabic was linked to semantic and lexical barriers and cognitive overload when reading a scientific text.",
+    "v": "supported",
+    "why": "Record 3 reports semantic and lexical barriers plus cognitive overload with a scientific text."
+   },
+   {
+    "text": "Students coped by style-shifting, translating literary Arabic phrases into more familiar spoken Arabic.",
+    "v": "supported",
+    "why": "Record 3 names language style-shifting, translating literary phrases into spoken Arabic, as key coping strategy."
+   },
+   {
+    "text": "After a dialogic reading intervention in 13 preschoolers, the difference in brain synchronization between literary and spoken Arabic storytelling was smaller, and listening comprehension, executive functions and processing speed improved.",
+    "v": "supported",
+    "why": "Record 2 reports smaller synchronization difference and improvements in listening, executive functions, processing speed."
+   },
+   {
+    "text": "Greater inhibition was associated with a smaller spoken-versus-literary synchronization difference after the intervention.",
+    "v": "supported",
+    "why": "Record 2 states greater inhibition associated with smaller spoken-versus-literary synchronization difference post-intervention."
+   }
+  ],
+  "papers": [
+   "10.1007/s10936-024-10054-z",
+   "10.1002/brb3.71003",
+   "10.1080/09500693.2026.2675720"
+  ]
+ },
+ {
+  "question": "What does current research show about dyslexia-friendly Arabic typefaces and e-training systems for improving reading in Arabic-speaking dyslexic readers?",
+  "answer": "The three papers agree that Arabic dyslexia research is thin and that dyslexia-friendly Arabic typefaces are scarce compared with Latin ones. One study analysed dyslexia-friendly Latin typefaces to derive design considerations for an Arabic typeface, but its abstract does not state which features were identified. A 40-participant test of the Mubassat typeface reported improved reading performance and positive perceptions, though no specific numbers or statistical comparisons are given. A study of 22 Saudi girls using the DysTypeTrain2 e-training system found improved reading performance and satisfaction in both matched and mismatched groups, so it did not show a benefit of matching material to learner attributes. Overall the evidence is preliminary, with small samples and little quantitative detail.",
+  "status": "verified",
+  "area": "Reading, literacy & writing development",
+  "claims": [
+   {
+    "text": "Dyslexia-friendly Arabic typefaces are scarce or unavailable, and research on Arabic typefaces for dyslexic readers is limited, in contrast to Latin script.",
+    "v": "supported",
+    "why": "Record 1 says no working Arabic typefaces exist; Record 3 notes limited research."
+   },
+   {
+    "text": "Research on Arabic dyslexia in general, including adaptive learning, is limited.",
+    "v": "supported",
+    "why": "Record 2 states research on Arabic dyslexia is limited, especially on adaptive learning."
+   },
+   {
+    "text": "A qualitative analysis of dyslexia-friendly Latin typefaces using a modified Typographic Distinctive Features Framework was used to produce design considerations for an Arabic dyslexia-friendly typeface; the specific features are not stated in the abstract.",
+    "v": "supported",
+    "why": "Record 1 describes this analysis and design considerations; features not stated in abstract."
+   },
+   {
+    "text": "A test with 40 participants found improved reading performance and positive perceptions of the Mubassat typeface, but the abstract gives no specific numbers or statistical comparisons.",
+    "v": "supported",
+    "why": "Record 3 reports 40 participants, improved performance, positive perceptions, and no specific numbers."
+   },
+   {
+    "text": "In a study of 22 female primary school children in Saudi Arabia using DysTypeTrain2, reading performance and satisfaction improved in both matched and mismatched conditions regardless of dyslexia type.",
+    "v": "supported",
+    "why": "Record 2 reports 22 female children in Saudi Arabia, with improvement in both conditions regardless of type."
+   }
+  ],
+  "papers": [
+   "10.3390/soc14040045",
+   "10.1093/iwc/iwad050",
+   "10.1080/14606925.2026.2656800"
+  ]
+ },
+ {
+  "question": "How do spelling systems in Arabic-script writing (Arabic transliteration of English words, Malay Jawi) affect reading, pronunciation and ease of use for speakers?",
+  "answer": "The evidence is thin and covers two different cases. For Arabic, one analysis of machine-translator transcriptions of English borrowed words found that speakers are strongly influenced by spelling, so orthographic transliteration can alter a word or cause mispronunciation [1]. For Malay Jawi, the spelling system is described as complex and hard to read, and only a small share of Malay speakers read it fluently [2][3]. In an experiment with 30 native Malay speakers, spelling patterns with vowel letters in both syllables and with vowel diacritics gave the most correct responses, but the vowel diacritics pattern was fastest [2]. The third paper is conceptual and reports no results, so it offers no confirmation of the complexity claim [3].",
+  "status": "partly verified",
+  "area": "Reading, literacy & writing development",
+  "claims": [
+   {
+    "text": "Arabic speakers are strongly influenced by a borrowed word's spelling, so orthographic transliteration can alter the word or lead to mispronunciation.",
+    "v": "partly",
+    "why": "Record 1 says Arabic speakers are strongly spelling-influenced, but says nothing about borrowed words in general beyond transliteration."
+   },
+   {
+    "text": "Jawi's current spelling system is considered complex and hard to read, and only a small share of Malay speakers read it fluently.",
+    "v": "supported",
+    "why": "Record 2 says Jawi is considered complex and discourages use; record 3 says only a small share read fluently."
+   },
+   {
+    "text": "In an experiment with 30 native Malay speakers, the pattern with vowel letters in both syllables and the pattern with vowel diacritics scored highest for correct responses, with vowel diacritics fastest.",
+    "v": "supported",
+    "why": "Record 2 reports both patterns scored highest for accuracy, with vowel diacritics fastest; 30 participants."
+   },
+   {
+    "text": "The Jawi reform paper is conceptual and states no results; it proposes eye-tracking and language-processing software to test whether the spelling is complex.",
+    "v": "partly",
+    "why": "Record 3 confirms conceptual paper and eye-tracking proposal, but the abstract is truncated and results are not stated; it aims to test, not reach conclusions."
+   }
+  ],
+  "papers": [
+   "10.1080/00437956.2025.2455229",
+   "10.1007/s11145-025-10742-9",
+   "10.17576/gema-2024-2402-07"
+  ]
+ },
+ {
+  "question": "How did Arabic future markers (Classical sawfa and sa-, and the ġādi marker) develop through grammaticalization, and what non-future uses have they acquired?",
+  "answer": "For Classical Arabic sawfa, one paper supports a hypothesis that it derives from a reconstructed adverb meaning 'in the end'. It bases this on analysis of grammaticalization mechanisms and on comparison with Hebrew and Aramaic, including a parallel case in Hebrew [1]. For ġādi, which follows the usual 'go (to)' > future path, two papers show it is not only a future marker. One argues that a secondary grammaticalization towards epistemic modality is under way, and that source-lexeme semantics and context matter [2]. The other, using a questionnaire, found four non-future uses: inferential, concessive, prospective and counterfactual [3]. The records do not say how sa- developed beyond the question being raised, and they do not state the method of [2] in the abstract. No direct disagreement appears among the papers, but they cover different markers, so the evidence is not directly comparable.",
+  "status": "verified",
+  "area": "Grammar & meaning (syntax, morphology, phonology, semantics, pragmatics)",
+  "claims": [
+   {
+    "text": "Sawfa is hypothesised to derive from a reconstructed adverb meaning 'in the end', and this is supported by analysis of grammaticalization mechanisms and by comparison with Hebrew and Aramaic, including a Hebrew parallel.",
+    "v": "supported",
+    "why": "Record 1 states the hypothesis is supported via grammaticalization analysis and Hebrew/Aramaic comparison, including a Hebrew parallel."
+   },
+   {
+    "text": "The reconstruction of sawfa adds to the number of languages with future markers developed from temporal adverbs.",
+    "v": "supported",
+    "why": "Record 1 states the reconstruction adds to languages with future markers from temporal adverbs."
+   },
+   {
+    "text": "Earlier literature treated ġādi as a future marker following the common 'go (to)' > future path.",
+    "v": "supported",
+    "why": "Record 2 says earlier literature described ġādi as a future marker following the 'go (to)' path."
+   },
+   {
+    "text": "A secondary grammaticalization of ġādi towards epistemic modality is argued to be in progress, with source-lexeme semantics and co(n)text important.",
+    "v": "supported",
+    "why": "Record 2 argues secondary grammaticalization toward epistemic modality is in progress, citing source semantics and co(n)text."
+   },
+   {
+    "text": "A questionnaire study found four non-future uses of ġādi: inferential, concessive, prospective and counterfactual.",
+    "v": "supported",
+    "why": "Record 3 reports a questionnaire finding exactly these four non-future uses."
+   }
+  ],
+  "papers": [
+   "https://openalex.org/W7220200040",
+   "10.1515/jall-2024-2003",
+   "10.1093/jss/fgag001"
+  ]
+ },
+ {
+  "question": "Should Arabic word formation be explained by consonantal roots, lexeme or word-based schemas, or vocalised roots, according to recent analyses of dialects such as Omani and Najdi Arabic?",
+  "answer": "The three papers do not agree on one account. A study of Najdi (Buraydawi) diminutives found that vowel melodies were highly inconsistent while consonants were consistently kept, including in English loans, and the authors read this as supporting a consonantal root-based view [2]. By contrast, an Omani Arabic analysis proposes consonant-vowel templates within word schemas in a word-based framework, with lexical storage of schemas rather than individual words [1]. A third paper argues that pluri-consonantal roots face theoretical and empirical problems and proposes vocalised roots that combine stem- and word-based approaches with morpheme-based frameworks [3]. The evidence is thin for comparison: the records cover different dialects and phenomena, and the Omani and vocalised-root papers give only abstract-level claims, with no method stated for the latter [1][3].",
+  "status": "partly verified",
+  "area": "Grammar & meaning (syntax, morphology, phonology, semantics, pragmatics)",
+  "claims": [
+   {
+    "text": "In Buraydawi Najdi Arabic diminutives, vocalic melodies were highly inconsistent while consonants were consistently retained, including in borrowed English forms.",
+    "v": "supported",
+    "why": "Record 2 reports inconsistent vocalic melodies, retained consonants, including English loans."
+   },
+   {
+    "text": "The Najdi study's authors state that these patterns support the consonantal root-based view.",
+    "v": "supported",
+    "why": "Record 2 states the patterns support the consonantal root-based view."
+   },
+   {
+    "text": "The Omani Arabic analysis integrates consonant-vowel templates into word schemas in a word-based framework and suggests lexical storage involves schemas rather than individual words.",
+    "v": "supported",
+    "why": "Record 1 describes CV templates in word schemas within a word-based framework, with schema-based storage."
+   },
+   {
+    "text": "One paper argues pluri-consonantal roots face theoretical and empirical problems, and proposes vocalised roots combining stem- and word-based approaches with morpheme-based frameworks.",
+    "v": "supported",
+    "why": "Record 3 says vocalised roots solve pluri-consonantal problems, combining stem, word and morpheme approaches."
+   },
+   {
+    "text": "The vocalised-root paper's method is not stated in its abstract, and the Omani paper's results are reported only at abstract level, so the evidence for these alternatives is thin.",
+    "v": "partly",
+    "why": "Method omission and abstract-only reporting are stated, but 'evidence is thin' is an unrecorded judgment."
+   }
+  ],
+  "papers": [
+   "10.1515/lingvan-2025-0066",
+   "10.1177/21582440251345389",
+   "10.5565/rev/catjl.465"
+  ]
+ },
+ {
+  "question": "In Egyptian children with average IQ, which cognitive, language and phonological abilities are linked to reading difficulties, epilepsy, or heavy screen exposure?",
+  "answer": "All three studies found that children with average-range IQ (above 85 in two studies, average in the third) can still show specific cognitive and linguistic weaknesses. In children with reading problems, dyslexia severity was associated with broader language scores, expressive language, vocabulary, understanding oral instructions and verbal working memory, not only phonology [1]. In children with idiopathic epilepsy, most scored below the 25th percentile on several reading and cognitive-linguistic measures, and polytherapy was independently linked to poorer scores [2]. In preschoolers, heavy screen exposure (over 4 hours daily), especially passive viewing, was linked to deficits in auditory processing, auditory memory, executive function and phonological processing [3]. Evidence is limited: all three are cross-sectional or case-control designs with modest samples, so they show associations rather than causes, and the studies address different populations and measures, so they cannot be directly compared.",
+  "status": "no consensus",
+  "area": "Reading, literacy & writing development",
+  "claims": [
+   {
+    "text": "Dyslexia severity correlated with total language scores, total and verbal IQ, and verbal working memory, and regression linked dyslexia to expressive language, total language, expressive vocabulary, understanding oral instructions and verbal working memory.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Most Egyptian children with idiopathic epilepsy scored below the 25th percentile on several measures, including one-minute reading fluency, phonemic manipulation and verbal fluency.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "After adjustment, polytherapy was independently associated with poorer reading and cognitive-linguistic scores, with no significant differences across epilepsy syndrome types.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Passive screen users showed greater effects than active users, and effects increased with exposure time, with deficits in auditory processing, auditory memory, executive function and phonological processing at more than 4 hours per day.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Active screen users appeared relatively resilient, with visual memory intact across conditions; sleep-onset screen exposure was linked to impairment in auditory processing, auditory memory and working memory.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "The studies used case-control or cross-sectional designs with children of average IQ in Egypt.",
+    "v": "unsupported",
+    "why": ""
+   }
+  ],
+  "papers": [
+   "10.1186/s43163-024-00633-1",
+   "10.1186/s41983-026-01217-x",
+   "10.1186/s43163-026-01001-x"
+  ]
+ },
+ {
+  "question": "What translation strategies do Arabic translators use for English texts (literary, IT, and medical), and why do they choose them?",
+  "answer": "Across the three papers, Arabic translators lean on strategies that make the text clearer or more familiar to readers. For fiction and audiovisual works, translations tended to naturalize rather than adapt, which the authors call a misuse of intrinsic managing strategies that may lose distinctive character language [1]. For IT texts, translators used amplification, explication, and transliteration because of the lack of standardized Arabic equivalents, outdated dictionaries, and delayed arabization [2]. For medical terms in TED talks, circumlocution was used for 144 of 253 terms, attributed to missing TED guidelines, the explanatory nature of Arabic, and assumptions about the audience [3]. The evidence is thin for direct comparison: each paper covers a different domain and method, and the abstracts give few quantitative results beyond the medical study [1][2][3].",
+  "status": "verified",
+  "area": "Translation & interpreting",
+  "claims": [
+   {
+    "text": "Translations of novels and audiovisual works showed an overt tendency to naturalize rather than adapt, described as a misuse of intrinsic managing strategies, with a risk of losing distinctive character language.",
+    "v": "supported",
+    "why": "Record 1 states the overt naturalization tendency, misuse of intrinsic strategies, and losing distinctive language use."
+   },
+   {
+    "text": "In IT 'Limited Access' texts, translators used amplification, explication, and transliteration, with transliteration helping for familiar terms and amplification and explication improving clarity for non-specialists.",
+    "v": "supported",
+    "why": "Record 2 lists these strategies and the familiar-term and clarity roles for non-specialists."
+   },
+   {
+    "text": "Translators face missing standardized Arabic IT equivalents, outdated dictionaries, and delayed arabization efforts.",
+    "v": "supported",
+    "why": "Record 2 reports lacking standardized equivalents, outdated dictionaries, and delayed arabization."
+   },
+   {
+    "text": "Circumlocution was used for 144 of 253 medical terms in 19 TED videos, and is over-used due to absent TED guideline instructions, the explanatory nature of Arabic, and translators' assumptions about the audience.",
+    "v": "supported",
+    "why": "Record 3 gives 144 of 253 terms, 19 TED videos, and the three over-use causes."
+   }
+  ],
+  "papers": [
+   "10.1080/23311983.2024.2371659",
+   "10.5007/2175-7968.2026.e104242",
+   "10.47012/jjmll.16.3.7"
+  ]
+ },
+ {
+  "question": "How do Jordanian Arabic discourse markers and evaluative expressions like kafū, 'aywa and wallah take on varied pragmatic functions, and how are they handled in translation?",
+  "answer": "All three studies describe Jordanian Arabic expressions whose meaning shifts with context. Kafū, conventionally positive, served 10 functions in 120 conversational tokens, ranging from praise and admiration to ridicule, anger and shock; the negative ones arose when the positive meaning was used where a literal reading was inappropriate [1]. 'Aywa covers confirmation, interest, understanding, irritation and reserved approval, depending on context, speaker intention and social norms [2]. The religious marker wallah appeared with functions such as intensifier, emphatic expression, filler and sarcasm, and it was often omitted in English subtitles, though sometimes paraphrased or translated literally [3]. The records are descriptive and qualitative, and only the wallah study addresses translation, so they do not show how kafū or 'aywa are translated; they also do not give a direct comparison across markers.",
+  "status": "verified",
+  "area": "Grammar & meaning (syntax, morphology, phonology, semantics, pragmatics)",
+  "claims": [
+   {
+    "text": "Kafū showed 10 pragmatic functions in 120 tokens from 30 speakers, including positive (praise, approval, admiration) and negative ones (ridicule, annoyance, anger, shock).",
+    "v": "supported",
+    "why": "Record 1 lists 10 functions from 120 tokens by 30 speakers, including those named."
+   },
+   {
+    "text": "Negative or ironic uses of kafū arose when its positive meaning was used in contexts where a literal positive reading was inappropriate.",
+    "v": "supported",
+    "why": "Record 1 states negative or ironic functions arose when positive meaning was used where literal reading was inappropriate."
+   },
+   {
+    "text": "'Aywa performs functions such as confirmation, interest, understanding, irritation and reserved approval, depending on context, speaker intention and social norms.",
+    "v": "supported",
+    "why": "Record 2 lists these functions and states they depend on context, intention, and social norms."
+   },
+   {
+    "text": "Wallah in Jordanian Netflix works served functions like intensifier, emphatic expression, filler and sarcasm, and was frequently omitted in English subtitles, sometimes paraphrased or literally translated.",
+    "v": "supported",
+    "why": "Record 3 reports these functions, frequent omission, paraphrase and literal translation in subtitles."
+   }
+  ],
+  "papers": [
+   "10.3390/languages11110214",
+   "10.31470/2309-1797-2025-37-2-111-139",
+   "10.1057/s41599-025-04515-6"
+  ]
+ },
+ {
+  "question": "What do these studies show about how Arabic-origin and other borrowed words are attitudinally received, etymologically traced, and classified across Swahili, Spanish, and Romanian?",
+  "answer": "The three papers cover different languages and questions, so they do not directly agree or disagree. A small study of nine Swahili-speaking academics found broadly neutral attitudes toward Arabic loanwords and no negative evaluation, but the findings are preliminary and the sample is very small. A diachronic corpus analysis traced Spanish 'hala' and Romanian 'aoleu' to the sacred name Allah, via Arabic into Spanish and via Turkish into Romanian, with loss of referentiality, secularization and upcycling of the signifier. A dictionary-based study found that reborrowings in Spanish are not scarce and form a heterogeneous group, split between Spanish words that returned after being borrowed elsewhere and words that went from other languages back to their origin languages. Evidence on attitudes is thin, since only one small study addresses them.",
+  "status": "verified",
+  "area": "Grammar & meaning (syntax, morphology, phonology, semantics, pragmatics)",
+  "claims": [
+   {
+    "text": "Nine Swahili-speaking academics showed broadly neutral attitudes toward Arabic loanwords, with no evidence of negative evaluation, in preliminary findings.",
+    "v": "supported",
+    "why": "Record 1 reports nine academics, broadly neutral attitudes, no negative evaluation, preliminary findings."
+   },
+   {
+    "text": "Attitudes have received little attention in research on bilingualism and language contact despite possibly encouraging or hindering borrowing.",
+    "v": "supported",
+    "why": "Record 1 says attitudes get little focus and may encourage or hinder borrowing."
+   },
+   {
+    "text": "Spanish 'hala' and Romanian 'aoleu' share an etymological basis in the sacred name Allah, adapted via Arabic into Spanish and via Turkish into Romanian, and underwent loss of referentiality, secularization and upcycling of the signifier.",
+    "v": "supported",
+    "why": "Record 2 states the shared Allah origin via Arabic and Turkish, and the same processes."
+   },
+   {
+    "text": "Reborrowings in Spanish are not scarce and form a heterogeneous group, including Spanish words that were borrowed by other languages and returned, and words that entered Spanish and returned to their origin languages.",
+    "v": "supported",
+    "why": "Record 3 says reborrowings are not scarce, heterogeneous, and describes both types."
+   }
+  ],
+  "papers": [
+   "10.3389/fcomm.2026.1907973",
+   "10.59277/rrl.2025.1-2.13",
+   "10.15581/008.40.2.819-39"
+  ]
+ },
+ {
+  "question": "How do translanguaging practices relate to identity construction among bilingual and multilingual speakers in educational, social media, and migrant settings?",
+  "answer": "Across all three studies, translanguaging was tied to identity work. Tatar-Russian bilinguals projected a cool multilingual youth identity, Jordanian graduate students in Ontario expressed their identity and bridged heritage with the Canadian academic setting, and Nigerian and Ghanaian doctoral students in Beijing moved between identity positions such as doctoral student, ethnic insider, religious member and diasporic critic. Digital settings (social media, WeChat) showed creative, rule-governed multimodal play, while the Jordanian study also reported academic and social benefits alongside linguistic stereotyping and a lack of institutional support. The evidence is limited to small qualitative samples (six, ten, and two WeChat groups) in different contexts, so the findings may not generalise. The Tatar-Russian study also found that translanguaging occurred regardless of differing attitudes toward each language.",
+  "status": "no consensus",
+  "area": "Bilingualism, code-switching & multilingualism",
+  "claims": [
+   {
+    "text": "Tatar-Russian bilinguals treated translanguaging as ordinary, expanded it into creative playful writing on social media regardless of language attitudes, and projected a cool multilingual youth identity.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Translanguaging helped Jordanian graduate students express identity, bridge heritage and Canadian academic settings, understand course material, join discussion, and feel socially connected.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Jordanian participants reported linguistic stereotyping and a lack of institutional support for multilingual practices.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "Nigerian and Ghanaian doctoral students on WeChat built bounded translanguaging spaces using named languages plus creative orthography, emoji and other multimodal resources in rule-governed, metalinguistically aware ways.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "WeChat participants shifted across identity positions (doctoral student, ethnic insider, religious member, diasporic critic), termed transpositioning.",
+    "v": "unsupported",
+    "why": ""
+   },
+   {
+    "text": "The studies use small qualitative samples in distinct settings (six interviewees; ten interviewees; two WeChat groups).",
+    "v": "unsupported",
+    "why": ""
+   }
+  ],
+  "papers": [
+   "10.1075/ttmc.00132.sha",
+   "10.3389/feduc.2024.1464741",
+   "10.1177/13670069261504223"
+  ]
+ },
+ {
+  "question": "How well do deep learning and transformer-based methods detect plagiarism in Arabic, Urdu, and cross-language settings, and where is the evidence limited?",
+  "answer": "Deep learning approaches report strong results for lower-resourced languages: AraT5 with weighted cross-entropy reached an F1 of 0.9058 on Arabic, and the sentence-embedding D-TRaPPD model reached F1 of 91.77 (real cases) and 95.15 (simulated cases) on Urdu. For cross-language detection, a systematic review found transformers such as mBART and BERT reached 95-96% accuracy for several language pairs, and transformers sometimes did well without a translation step. Both single-language studies claim to beat existing methods, but the Arabic abstract gives no comparison details, so that claim cannot be checked here. The results come from different datasets, languages, and metrics (F1 versus accuracy), so they are not directly comparable. The review also shows the field is heavily English-centred, with English in 98% of language pairs and English-Arabic the most studied.",
+  "status": "partly verified",
+  "area": "Arabic NLP & language technology",
+  "claims": [
+   {
+    "text": "AraT5 with weighted cross-entropy loss performed best among the Arabic configurations, with an F1-score of 0.9058 on ExAraCorpusPAN2015.",
+    "v": "supported",
+    "why": "Record 1 states AraT5 with weighted cross-entropy best, F1 0.9058, on ExAraCorpusPAN2015."
+   },
+   {
+    "text": "The Arabic study claims to outperform existing methods but gives no comparison details in the abstract.",
+    "v": "supported",
+    "why": "Record 1 says the abstract claims outperformance but gives no comparison details."
+   },
+   {
+    "text": "The sentence-embedding Urdu model SE-D-TRaPPD achieved F1 of 91.77 on real cases and 95.15 on simulated cases, and the authors report it outperformed state-of-the-art methods.",
+    "v": "supported",
+    "why": "Record 2 gives the F1 scores and reports outperforming state-of-the-art methods."
+   },
+   {
+    "text": "In cross-language plagiarism detection, mBART reached over 95% accuracy for English-Spanish, English-French and English-German, and BERT reached 96% for English-Russian.",
+    "v": "supported",
+    "why": "Record 3 reports mBART over 95% and BERT 96% for English-Russian."
+   },
+   {
+    "text": "Transformers performed better in several language pairs without translation, though over 60% of studies include a translation phase.",
+    "v": "partly",
+    "why": "Record 3 says transformers did better in several pairs without translation; the 60% figure is also stated."
+   },
+   {
+    "text": "English appears in 98% of language pairs studied and English-Arabic is the most studied pair.",
+    "v": "supported",
+    "why": "Record 3 states English appears in 98% of pairs and English-Arabic is most studied."
+   }
+  ],
+  "papers": [
+   "10.7717/peerj-cs.3128",
+   "10.1007/s11042-025-20862-7",
+   "10.14569/ijacsa.2025.0160836"
+  ]
+ }
+]

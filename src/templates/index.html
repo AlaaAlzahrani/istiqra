@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What are researchers asking about the Arabic language?</title>
+<meta name="description" content="A plain-language guide to __N__ papers on the Arabic language (__FIRST_YEAR__ to __LAST_YEAR__) from Web of Science journals: shared questions with checked answers, summaries, and a map.">
+<style>
+:root{--ink:#1b1f24;--muted:#545e69;--line:#e3e0d8;--paper:#fbfaf7;--accent:#0f6b63;--accent-dark:#0b4f49;--accent-soft:#dcebe8;--code:#f0ede6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
+.ui,nav,h1,h2,.meta,.count,.button,footer,code,pre{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px;cursor:pointer}
+a:hover{color:var(--accent-dark);text-decoration-thickness:2px}
+a:focus-visible,.button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+header.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-top:6px;padding-bottom:6px}
+.brand{display:inline-flex;align-items:baseline;gap:10px;min-height:44px;align-items:center;color:var(--ink);text-decoration:none;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif}
+.brand [lang=ar]{font:400 20px "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;color:var(--accent)}
+nav ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;padding:0;list-style:none}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--accent);text-decoration:underline}
+
+.hero{padding-top:56px;padding-bottom:40px}
+h1{font-size:40px;line-height:1.15;letter-spacing:-.01em;margin:0 0 18px;max-width:16em}
+.lead{font-size:21px;margin:0 0 26px;max-width:34em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:0}
+.button{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:6px;background:var(--accent);color:#fff;text-decoration:none;font-size:16px;font-weight:600}
+.button:hover{background:var(--accent-dark);color:#fff}
+.button:active{transform:translateY(1px)}
+
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;line-height:1.25;margin:0 0 8px}
+.intro{color:var(--muted);margin:0 0 18px;font-size:17px}
+.meta{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+
+ol.questions{margin:0 0 16px;padding-left:1.4em}
+ol.questions li{margin:0 0 16px;padding-left:4px}
+ol.questions a{color:var(--ink);font-size:19px;text-decoration-color:var(--accent)}
+ol.questions a:hover{color:var(--accent)}
+
+ul.areas{list-style:none;margin:0;padding:0}
+ul.areas li{padding:14px 0;border-bottom:1px solid var(--line)}
+ul.areas li:last-child{border-bottom:0}
+.area-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.area-head a{font:600 17px system-ui,-apple-system,"Segoe UI",sans-serif}
+.count{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+ul.areas p{margin:2px 0 8px;font-size:16px;color:var(--muted)}
+.bar{height:6px;background:var(--accent-soft);border-radius:3px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+
+.pair{display:grid;grid-template-columns:1fr;gap:8px 40px}
+@media (min-width:720px){.pair{grid-template-columns:1fr 1fr}}
+.pair h2{font-size:22px}
+.pair p{margin:0 0 12px}
+
+ol.steps{padding-left:1.4em;margin:0}
+ol.steps li{margin:0 0 14px;padding-left:4px}
+
+.caution{background:#fff;border:1px solid var(--line);border-left:4px solid #b7791f;padding:18px 22px;border-radius:4px}
+.caution h2{font-size:22px}
+.caution p{margin:0 0 10px}
+.caution p:last-child{margin:0}
+
+pre{background:var(--code);border-radius:6px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.55}
+code{font-size:.9em}
+p code{background:var(--code);padding:1px 5px;border-radius:3px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:22px 0 44px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+
+@media (max-width:600px){
+  body{font-size:17px}
+  h1{font-size:31px}
+  .lead{font-size:19px}
+  .hero{padding-top:36px;padding-bottom:30px}
+  section{padding:28px 0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Arabic language research <span lang="ar" dir="rtl">العربية</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="explorer.html">Questions</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="#areas">Areas</a></li>
+        <li><a href="#method">How it was made</a></li>
+        <li><a href="__CODE__">Code</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <h1>What are researchers asking about the Arabic language?</h1>
+    <p class="lead">__N__ papers on Arabic, published __FIRST_YEAR__ to __LAST_YEAR__ in __J__ Web of Science journals. Each paper has a plain-language summary. Papers that ask the same thing are grouped into one question with a short answer drawn from them.</p>
+    <p class="actions"><a class="button" href="explorer.html">Read the __Q__ questions</a><a href="map.html">See all __N__ papers on the map</a></p>
+  </div>
+
+  <section id="questions">
+    <div class="wrap">
+      <h2>Asked most often</h2>
+      <p class="intro">Each question brings together three or more papers. The label says how the answer held up when a second AI model checked every claim against the papers: verified, partly verified, or no consensus.</p>
+      <ol class="questions">__QUESTIONS__</ol>
+      <p class="ui"><a href="explorer.html">All __Q__ questions, __VER__ of them fully verified</a></p>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="wrap">
+      <h2>Start from an area</h2>
+      <p class="intro">Keyword rules put each paper in one of __N_AREAS__ areas, so a few papers sit in the wrong one. The number is how many papers each area holds.</p>
+      <ul class="areas">__AREAS__</ul>
+    </div>
+  </section>
+
+  <section id="map-and-data">
+    <div class="wrap pair">
+      <div>
+        <h2>The map</h2>
+        <p>Every paper is a dot, and papers about similar things sit close together. Colour the dots by area, year or method, search for a word, and click a dot to read its summary and open the article.</p>
+        <p class="ui"><a href="map.html">Open the map</a></p>
+      </div>
+      <div>
+        <h2>The data</h2>
+        <p><code>papers.csv</code> has one row per paper with its summary and links. <code>questions.json</code> has every answer with the check of each claim. Both are free to reuse.</p>
+        <p class="ui"><a href="papers.csv">papers.csv</a> · <a href="questions.json">questions.json</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <h2>How it was made</h2>
+      <ol class="steps">
+        <li>Search <a href="https://openalex.org">OpenAlex</a>, an open index of scholarly papers, for articles and reviews from 2024 onward that mention Arabic in the title or abstract.</li>
+        <li>Keep a paper only if its journal is on Clarivate's Master Journal List of Web of Science journals, matched by ISSN. The journal list was then reviewed by hand and journals that did not fit were removed.</li>
+        <li>Keyword rules decide whether a paper studies Arabic as a language and which area it belongs to. Papers about literature, politics, history or health are left out.</li>
+        <li>__EXTRACT_MODEL__ reads each title and abstract and writes the paper's main question, method, findings, a two-sentence summary and a version for a five-year-old (__AI__ papers so far).</li>
+        <li>Papers whose questions are worded alike are grouped. __WRITE_MODEL__ writes an answer from the grouped papers' findings, and a different model, __VERIFY_MODEL__, checks each claim against them.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <div class="caution">
+        <h2>Before you rely on it</h2>
+        <p>AI wrote the summaries and answers from abstracts only, never from the full papers, so they can be wrong or too simple. "Verified" means a second model found every claim in the papers; no person checked it.</p>
+        <p>Journals are judged as a whole. The Master Journal List does not say which Web of Science index a journal is in, so a few may be indexed only in the Emerging Sources Citation Index. The area and scope rules have not been tested against human coders.</p>
+        <p>Every entry links to the original article. Read it before you cite anything, and cite the paper, not this site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rebuild">
+    <div class="wrap">
+      <h2>Rebuild it yourself</h2>
+      <p>One small Python project produces everything here. You need Python 3.7 or later, a free <a href="https://openalex.org">OpenAlex</a> API key, the Master Journal List as a CSV file (a free download from Clarivate, not included in the code), and an Anthropic API key for the AI steps. The AI results behind this site are cached in the repository, so a rebuild only pays for new papers.</p>
+<pre><code>git clone __CODE__.git
+cd arabic-research-monitor
+pip install -r requirements.txt
+# put OPENALEX_API_KEY=... and ANTHROPIC_API_KEY=... in a file named .env
+# save the Master Journal List as data/mjl.csv
+
+python run.py --test        # 2-minute check
+python run.py               # collect (about an hour; Ctrl+C is safe, run again to resume)
+python run.py --enrich      # AI summaries
+python run.py --questions   # group into questions, write and check answers
+python run.py --site        # build this website into docs/</code></pre>
+      <p>Paper records come from OpenAlex (CC0). Abstracts are not republished here.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">__AUTHOR__ · updated __DATE__ · <a href="__CODE__">code on GitHub</a> · <a href="papers.csv">papers.csv</a> · <a href="questions.json">questions.json</a></div>
+</footer>
+</body>
+</html>

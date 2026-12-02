@@ -1,25 +1,35 @@
-"""Transparent rule-based labels. Every label comes from a regex or a WoS-category rule you can read and edit.
-annotate(rows) adds: scope (core|adjacent|out), adjacent_type, domain_list, primary, methods, populations, why."""
-import re, json, os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+"""Rule-based labels for each paper. Every label comes from a regex or a Web of Science category rule below, so you
+can read and edit it. None of them have been validated against human coders.
+
+annotate(rows) adds to each row:
+  scope          core | adjacent | out   (and out_reason, adjacent_type, scope_why)
+  domains        education / processing / learning / linguistics   (domain_list, primary)
+  areas, area    research areas from AREAS
+  methods, populations"""
+import json
+import re
+
 import exclusions
 
-def R(p): return re.compile(p, re.I)
 
-# ---- language-science evidence (what makes a paper "core Arabic language research")
+def R(pattern):
+    return re.compile(pattern, re.I)
+
+
+# Evidence that a paper studies the Arabic language itself ("core").
 CORE = R(r"\b(arabic language|teach\w* arabic|arabic (teachers?|curriculum|textbooks?|instruction|learners?|grammar|reading|writing|vocabulary|skills)|reading|read aloud|word recognition|lexical|orthograph\w*|diacritic\w*|vowel\w*|phonolog\w*|phonetic\w*|morpholog\w*|syntax|syntactic|"
          r"semantic\w*|dialect\w*|diglossi\w*|bilingual\w*|multilingual\w*|code[- ]?switch\w*|vocabulary|grammar|l2|l1|efl|esl|second language|"
          r"foreign language|literacy|spelling|comprehension|acquisition|psycholinguistic\w*|sociolinguistic\w*|pragmatic\w*|language policy|"
          r"language planning|language teaching|language learning|language education|speakers?|learners?|eye[- ]tracking|priming|corpus linguistics|"
          r"discourse analysis|pronunciation|translanguaging|heritage language)\b")
-# ---- adjacent types: language-related but not language science proper
+# Language-related but not language science proper ("adjacent").
 ADJ = {
  "nlp":        R(r"\b(natural language processing|nlp|machine translation|deep learning|neural network|transformer|bert|large language models?|llms?|sentiment|dialect identification|speech recognition|text classification|named entity|chatbot|generative ai|chatgpt|detection)\b"),
  "religious_text": R(r"\b(qur.?an\w*|koran|tafs[iî]r|hadith|exegesis|quranic|recitation|tajw[iî]d)\b"),
  "translation": R(r"\b(translation|translator|interpreting|interpreter|subtitl\w*)\b"),
  "media_politics": R(r"\b(political|politics|propaganda|media discourse|news|twitter|social media|hamas|palestin\w*|israel\w*|gaza)\b"),
 }
-# ---- out of scope: Arabic only as a population/label/place, not as language under study
+# Arabic only as a population, label or place, not as the language under study ("out").
 OUT = R(r"\b(psychometric\w*|validation of the arabic|arabic version|arabic[- ]language version|cross[- ]cultural adaptation|translation and validation|"
         r"factor analysis|confirmatory factor|cronbach|reliability and validity|patients?|clinical|depress\w*|anxiety|covid|health|nurs\w*|medical|"
         r"cancer|diabetes|therapy|archaeolog\w*|excavation|medieval|manuscript|caliphate|ottoman|crusad\w*|century|dynasty|travel account|"
@@ -30,8 +40,7 @@ OUT_CATS = R(r"\b(medicine|nursing|public, environmental|health|oncology|psychia
 CORE_CATS = R(r"\b(linguistics|language & linguistics|education|educational research|psychology, experimental|psychology, developmental|"
               r"psychology, educational|neurosciences|audiology|speech-language|communication)\b")
 
-
-# ---- literature: papers whose OBJECT of study is literary works (poetry, novels, criticism). Removed from scope.
+# Papers that study literary works (poetry, novels, criticism) are out of scope.
 LIT = R(r"\b(poetry|poems?|poets?|poetic|poetics|novels|novelists?|fiction|literary|literature|lyric\w*|qasidas?|ghazal|diwan|maqamat?|playwrights?|"
         r"short stor\w*|belles[- ]lettres|(?:the|this|that|in|of) novel(?! approach| method| framework| model| technique| algorithm))\b")
 LIT_LINGUISTIC_USE = R(r"literary (arabic|language|standard|register|variety|varieties|form|forms)|classical and literary|"
@@ -56,7 +65,7 @@ CAT_PRIOR = {  # WoS category -> small prior for a domain (journal-level evidenc
  "learning": ["psychology, developmental", "psychology, educational"],
 }
 
-# ---- research AREAS (what the paper is about). Scores = regex hits, title counted 3x. Edit freely.
+# Research areas: what a paper is about. Score = regex hits, with the title counted three times.
 AREAS = {
  "Teaching & learning Arabic (L2/foreign, curriculum, teachers)": R(r"\b(second language|foreign language|l2|aal2|non[- ]native|learners? of arabic|teaching arabic|arabic (teachers?|curriculum|textbooks?|instruction|classroom)|"
         r"curricul\w*|pedagog\w*|classroom\w*|teachers?|efl|esl|instruction\w*|language education|syllabus|educational|e[- ]learning|gamification|mobile[- ]assisted|vocabulary (size|knowledge|test|levels?)|proficiency|language skills?|assessment|test development|language test\\w*)\b"),
@@ -97,53 +106,86 @@ POPS = {
  "adults (L1)": R(r"native (arabic )?speakers|adult readers|adults\b"),
 }
 
-def _norm(t): return t.replace("’", "").replace("'", "")
+def norm_text(text):
+    """Drop apostrophes so "Qur'an" and "Qur’an" match the same patterns."""
+    return text.replace("’", "").replace("'", "")
+
+
+def count(pattern, text):
+    return len(pattern.findall(text))
+
+
+def scope_of(title, abstract, text, categories):
+    """Returns (scope, adjacent_type, out_reason, why) for one paper."""
+    n_core = count(CORE, text)
+    n_out = count(OUT, norm_text(title + " " + abstract))
+    adjacent = {kind: count(p, text) for kind, p in ADJ.items()}
+    best_adjacent = max(adjacent, key=adjacent.get) if max(adjacent.values()) >= 2 else ""
+    category_out = bool(OUT_CATS.search(categories)) and not CORE_CATS.search(categories)
+
+    lit_title = count(LIT, LIT_LINGUISTIC_USE.sub("", norm_text(title)))
+    lit_abstract = count(LIT, LIT_LINGUISTIC_USE.sub("", norm_text(abstract)))
+    protected = bool(EDU_TITLE.search(title)) or (bool(LING_TITLE.search(title)) and lit_abstract < 4)
+    machine_translation = TRANS_TITLE.search(title) and TECH_TITLE.search(title)
+    is_literature = (lit_title >= 1 or (lit_abstract >= 4 and n_core < 8)) and not protected and not machine_translation
+
+    if is_literature:
+        return "out", "", "literature",             "literature: title_hits=%d abstract_hits=%d core_terms=%d" % (lit_title, lit_abstract, n_core)
+    if (n_out >= 3 and n_out >= n_core) or (category_out and n_out >= 1 and n_core < 4):
+        return "out", "", "non-language topic", "out-of-scope terms=%d cat_out=%s" % (n_out, category_out)
+    if best_adjacent and n_core < 5 + adjacent[best_adjacent]:
+        return "adjacent", best_adjacent, "", "adjacent:%s core_terms=%d" % (best_adjacent, n_core)
+    if n_core >= 3 or (CORE_CATS.search(categories) and n_core >= 2):
+        return "core", "", "", "core_terms=%d" % n_core
+    return "adjacent", best_adjacent or "weak language signal", "", "core_terms=%d (weak)" % n_core
+
+
+def domains_of(text, categories):
+    """Returns (scores, labels). The journal's WoS category adds 2 to its domain."""
+    scores = {d: count(p, text) for d, p in DOMAINS.items()}
+    for domain, cats in CAT_PRIOR.items():
+        if any(c in categories for c in cats):
+            scores[domain] += 2
+    labels = [d for d, v in scores.items() if v >= 2]
+    if not labels and max(scores.values()) >= 1:
+        labels = [max(scores, key=scores.get)]
+    return scores, labels
+
+
+def areas_of(text):
+    """Up to two areas that score at least 3 and at least 60% of the best area."""
+    scores = {area: count(p, text) for area, p in AREAS.items()}
+    top = max(scores.values())
+    if top < 3:
+        return []
+    ranked = sorted(scores, key=scores.get, reverse=True)
+    return [a for a in ranked if scores[a] >= max(3, 0.6 * top)][:2]
+
 
 def annotate(rows):
-    _ex_areas = exclusions.excluded_areas()
+    excluded = exclusions.excluded_areas()
     for r in rows:
-        text = _norm((r.get("title", "") + " ") * 3 + (r.get("abstract") or ""))
-        cats = (r.get("wos_categories") or "").lower()
-        n_core = len(CORE.findall(text)); n_out = len(OUT.findall(_norm(r.get("title", "") + " " + (r.get("abstract") or ""))))
-        adj = {k: len(p.findall(text)) for k, p in ADJ.items()}
-        best_adj = max(adj, key=adj.get) if max(adj.values()) >= 2 else ""
-        cat_out = bool(OUT_CATS.search(cats)) and not CORE_CATS.search(cats)
-        why = []
-        t_clean = LIT_LINGUISTIC_USE.sub("", _norm(r.get("title", "")))
-        a_clean = LIT_LINGUISTIC_USE.sub("", _norm(r.get("abstract") or ""))
-        lt, la = len(LIT.findall(t_clean)), len(LIT.findall(a_clean))
-        r["out_reason"] = ""
-        protected = bool(EDU_TITLE.search(r.get("title", ""))) or (bool(LING_TITLE.search(r.get("title", ""))) and la < 4)
-        is_lit = (lt >= 1 or (la >= 4 and n_core < 8)) and not protected and not (TRANS_TITLE.search(r.get("title", "")) and TECH_TITLE.search(r.get("title", "")))
-        if is_lit:
-            scope = "out"; best_adj = ""; r["out_reason"] = "literature"; why.append("literature: title_hits=%d abstract_hits=%d core_terms=%d" % (lt, la, n_core))
-        elif (n_out >= 3 and n_out >= n_core) or (cat_out and n_out >= 1 and n_core < 4):
-            scope = "out"; r["out_reason"] = "non-language topic"; why.append("out-of-scope terms=%d cat_out=%s" % (n_out, cat_out))
-        elif best_adj and n_core < 5 + adj[best_adj]:
-            scope = "adjacent"; why.append("adjacent:%s core_terms=%d" % (best_adj, n_core))
-        elif n_core >= 3 or CORE_CATS.search(cats) and n_core >= 2:
-            scope = "core"; why.append("core_terms=%d" % n_core)
-        else:
-            scope = "adjacent"; best_adj = best_adj or "weak language signal"; why.append("core_terms=%d (weak)" % n_core)
-        # ---- domains: keyword scores + journal-category prior
-        sc = {d: len(p.findall(text)) for d, p in DOMAINS.items()}
-        for d, cs in CAT_PRIOR.items():
-            if any(c in cats for c in cs): sc[d] += 2
-        labels = [d for d, v in sc.items() if v >= 2]
-        if not labels and max(sc.values()) >= 1: labels = [max(sc, key=sc.get)]
-        r["domain_scores"] = json.dumps(sc)
+        title, abstract = r.get("title") or "", r.get("abstract") or ""
+        text = norm_text((title + " ") * 3 + abstract)          # title counts three times
+        categories = (r.get("wos_categories") or "").lower()
+
+        scope, adjacent_type, out_reason, why = scope_of(title, abstract, text, categories)
+        scores, labels = domains_of(text, categories)
+        r["domain_scores"] = json.dumps(scores)
         r["domain_list"] = labels
         r["domains"] = "|".join(labels)
-        r["primary"] = max(sc, key=sc.get) if labels else "unlabeled"
-        if labels and r["primary"] not in labels: r["primary"] = labels[0]
-        r["scope"] = scope; r["adjacent_type"] = best_adj if scope == "adjacent" else ""
+        r["primary"] = max(scores, key=scores.get) if labels else "unlabeled"
         r["methods"] = [m for m, p in METHODS.items() if p.search(text)]
         r["populations"] = [m for m, p in POPS.items() if p.search(text)]
-        asc = {a: len(p.findall(text)) for a, p in AREAS.items()}
-        top = max(asc.values()); ranked = sorted(asc, key=asc.get, reverse=True)
-        r["areas"] = [a for a in ranked if asc[a] >= max(3, 0.6 * top)][:2] if top >= 3 else []
+        r["areas"] = areas_of(text)
         r["area"] = r["areas"][0] if r["areas"] else "Unclassified"
-        if scope != "out" and _ex_areas and any(exclusions._name(r["area"]).startswith(e) for e in _ex_areas):
-            scope = "out"; r["scope"] = "out"; r["out_reason"] = "excluded area: " + r["area"]; why.append("area excluded by you"); r["adjacent_type"] = ""
+
+        why = [why]
+        if scope != "out" and any(exclusions.name_key(r["area"]).startswith(e) for e in excluded):
+            scope, adjacent_type, out_reason = "out", "", "excluded area: " + r["area"]
+            why.append("area excluded by you")
+        r["scope"] = scope
+        r["adjacent_type"] = adjacent_type
+        r["out_reason"] = out_reason
         r["scope_why"] = "; ".join(why)
     return rows

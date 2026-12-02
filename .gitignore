@@ -1,7 +1,6 @@
 .env
 .env.txt
 data/state.json
-data/state_test.json
 data/checkpoint_*.json
 data/mjl.csv
 data/mjl_premium*.csv
@@ -11,3 +10,4 @@ output_extra/
 site/
 __pycache__/
 *.pyc
+*.tmp

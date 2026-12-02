@@ -1,19 +1,27 @@
-"""The ONE way every command loads the corpus: results.csv -> journal stop-list -> labels (scope, area, method...) -> layout + clusters -> topic filter.
-Used by the map, analysis, explorer and questions so they can never disagree about what is in or out."""
-import collections, os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import util, exclusions, labeling, topics
+"""The one way every command loads the papers, so the map, explorer, analysis and questions always agree:
+results.csv -> journal stop-list -> labels -> map layout and topic clusters -> topic filter."""
+import collections
 
-Corpus = collections.namedtuple("Corpus", "rows XY cl labels how Z")
+import config
+import exclusions
+import labeling
+import topics
+import util
 
-def load(path="output/results.csv", verbose=True):
-    """rows carry scope == 'out' when removed (kept in the list so you can audit out_reason); use kept() for the papers that remain."""
+Corpus = collections.namedtuple("Corpus", "rows xy clusters cluster_labels layout vectors")
+
+
+def load(path=config.RESULTS, verbose=True):
+    """Removed papers stay in rows with scope 'out' (see out_reason), so you can audit them. kept() drops them."""
     import embedding
-    rows, n = exclusions.filter_rows(util.read_csv(path))
-    if n and verbose: print("Journal stop-list removed", n, "papers")
+    rows, removed = exclusions.filter_rows(util.read_csv(path))
+    if removed and verbose:
+        print("Journal stop-list removed", removed, "papers")
     labeling.annotate(rows)
-    XY, cl, labels, how, Z = embedding.embed(rows)
-    topics.apply(rows, cl, labels)
-    return Corpus(rows, XY, cl, labels, how, Z)
+    xy, clusters, cluster_labels, layout, vectors = embedding.embed(rows)
+    topics.apply(rows, clusters, cluster_labels)
+    return Corpus(rows, xy, clusters, cluster_labels, layout, vectors)
 
-def kept(rows): return [r for r in rows if r["scope"] != "out"]
+
+def kept(rows):
+    return [r for r in rows if r["scope"] != "out"]

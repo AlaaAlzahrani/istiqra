@@ -1,45 +1,53 @@
-"""Parse WoS MJL CSV into a whitelist keyed by normalized ISSN/eISSN."""
-import csv, sys, json, re
+"""The Web of Science whitelist: journals from Clarivate's Master Journal List (MJL), looked up by ISSN or eISSN."""
+import os
+import sys
 
-def norm(s):
-    s = (s or "").strip().upper().replace("-", "")
-    return s if re.fullmatch(r"\d{7}[\dX]", s) else ""
+import config
+import util
+from util import norm_issn
+
 
 def load(path):
-    rows = []
-    with open(path, newline="", encoding="utf-8-sig") as f:
-        for r in csv.DictReader(f):
-            rows.append({
-                "title": r["Journal title"].strip(),
-                "issn": norm(r["ISSN"]), "eissn": norm(r["eISSN"]),
-                "publisher": r["Publisher name"].strip(),
-                "languages": r["Languages"].strip(),
-                "categories": r["Web of Science Categories"].strip(),
-                "wos_index": "UNKNOWN(not in file)",
-            })
-    return rows
+    return [{"title": r["Journal title"].strip(),
+             "issn": norm_issn(r["ISSN"]),
+             "eissn": norm_issn(r["eISSN"]),
+             "publisher": r["Publisher name"].strip(),
+             "languages": r["Languages"].strip(),
+             "categories": r["Web of Science Categories"].strip(),
+             "wos_index": "UNKNOWN(not in file)"}          # the MJL download does not say which index
+            for r in util.read_csv(path)]
+
 
 def load_manual(path):
-    """User-added journals that are NOT in the MJL. Flagged so they are never mistaken for verified WoS journals."""
-    import os
-    if not os.path.exists(path): return []
-    out = []
-    with open(path, newline="", encoding="utf-8-sig") as f:
-        for r in csv.DictReader(f):
-            out.append({"title": r["Journal title"].strip(), "issn": norm(r["ISSN"]), "eissn": norm(r["eISSN"]),
-                        "publisher": "", "languages": "", "categories": r.get("Note", ""),
-                        "wos_index": "MANUAL_OVERRIDE(WoS status unverified)"})
-    return out
+    """Journals you added that are NOT in the MJL. Flagged so they are never taken for verified WoS journals."""
+    if not os.path.exists(path):
+        return []
+    return [{"title": r["Journal title"].strip(),
+             "issn": norm_issn(r["ISSN"]),
+             "eissn": norm_issn(r["eISSN"]),
+             "publisher": "",
+             "languages": "",
+             "categories": r.get("Note", ""),
+             "wos_index": "MANUAL_OVERRIDE(WoS status unverified)"}
+            for r in util.read_csv(path)]
 
-def build_index(rows):
-    idx = {}
-    for r in rows:
-        for k in (r["issn"], r["eissn"]):
-            if k: idx.setdefault(k, r)
-    return idx
+
+def build_index(journals):
+    """{issn: journal}. If two journals share an ISSN, the first one wins."""
+    index = {}
+    for j in journals:
+        for issn in (j["issn"], j["eissn"]):
+            if issn:
+                index.setdefault(issn, j)
+    return index
+
+
+def load_index():
+    """MJL plus your manual journals, keyed by ISSN."""
+    return build_index(load(config.MJL_CSV) + load_manual(config.MANUAL_CSV))
+
 
 if __name__ == "__main__":
-    rows = load(sys.argv[1]); idx = build_index(rows)
-    print("journals:", len(rows), "| distinct ISSN keys:", len(idx),
-          "| no ISSN at all:", sum(1 for r in rows if not r["issn"] and not r["eissn"]))
-    json.dump(rows, open(sys.argv[2], "w"))
+    journals = load(sys.argv[1] if len(sys.argv) > 1 else config.MJL_CSV)
+    print("journals:", len(journals), "| distinct ISSN keys:", len(build_index(journals)),
+          "| no ISSN at all:", sum(1 for j in journals if not j["issn"] and not j["eissn"]))

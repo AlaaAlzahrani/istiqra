@@ -19,8 +19,10 @@ input[type=search]{width:240px}button{cursor:pointer}button:hover{border-color:v
 aside{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
 #count{padding:9px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
 #list{overflow:auto;flex:1;min-height:80px}
-.item{padding:9px 14px;border-bottom:1px solid #f0eee8;cursor:pointer}.item:hover{background:#f6f4ee}.item.sel{background:#e7f2f0}
-.item .t{font-weight:600;font-size:13px}.item .m{color:var(--mute);font-size:12px;margin-top:2px}
+.item{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-radius:0;border-bottom:1px solid #f0eee8;padding:9px 14px;cursor:pointer}.item:hover{background:#f6f4ee}.item.sel{background:#e7f2f0}
+.item:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.item .t{display:block;font-weight:600;font-size:13px}.item .m{display:block;color:var(--mute);font-size:12px;margin-top:2px}.item .tags{display:block;margin-top:3px}
+select{cursor:pointer}
 .tag{display:inline-block;border-radius:999px;padding:0 7px;font-size:11px;margin-right:4px;color:#fff}
 .new{background:#d1495b;color:#fff;border-radius:4px;padding:0 5px;font-size:10.5px;margin-left:5px}
 .manual{background:#e9a23b;color:#fff;border-radius:4px;padding:0 5px;font-size:10.5px;margin-left:5px}
@@ -65,7 +67,7 @@ const years=[...new Set(P.map(p=>p.y).filter(y=>y))].sort();
 function yearColor(y){if(!y)return"#8a8f98";const t=years.length>1?(y-years[0])/(years[years.length-1]-years[0]):1;return`hsl(${210-170*t},65%,48%)`}
 function colorOf(p){const c=state.colorby;if(c==="area")return PAL[AREAS.indexOf(p.ar)%PAL.length];if(c==="domain")return DCOL[p.p]||DCOL.unlabeled;if(c==="cluster")return PAL[p.c%PAL.length];if(c==="year")return yearColor(p.y);if(c==="scope")return SCOL[p.sc];if(c==="method")return PAL[METHS.indexOf(p.m[0]||"not stated")%PAL.length];return WCOL[p.wos]}
 P.forEach(p=>{p.px=p.x;p.py=p.y2;p.tx=p.x;p.ty=p.y2;p.pdom=p.p||"unlabeled"});
-// ---------- layouts (all in unit space 0..1)
+// Layouts work in unit space (0..1); toScreen() maps to pixels.
 let groupLabels=[];
 function groupLayout(keyFn,order){
   const groups=new Map();P.forEach(p=>{const k=keyFn(p);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p)});
@@ -99,10 +101,8 @@ let _tj=null;function topJournals(){if(_tj)return _tj;const c={};P.forEach(p=>c[
 let animT=1;function animate(){animT=Math.min(1,animT+.07);const e=1-Math.pow(1-animT,3);
   P.forEach(p=>{if(p.sx===undefined){p.sx=p.px;p.sy=p.py}p.cx=p.sx+(p.tx-p.sx)*e;p.cy=p.sy+(p.ty-p.sy)*e});
   draw();if(animT<1)requestAnimationFrame(animate);else P.forEach(p=>{p.sx=p.tx;p.sy=p.ty;p.px=p.tx;p.py=p.ty})}
-// ---------- filtering
 function visible(p){if(state.off.has(p.pdom)||state.scopeOff.has(p.sc))return false;if(!state.q)return true;
   const s=state.q;return (p.t+" "+p.q+" "+p.e5+" "+p.j+" "+p.a).toLowerCase().includes(s)}
-// ---------- drawing
 function toScreen(p){const m=36;return[(m+p.cx*(W-2*m))*view.k+view.tx,(m+p.cy*(H-2*m))*view.k+view.ty]}
 function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
   const r=Math.max(3.2,Math.min(8,Math.sqrt(W*H/P.length)/9))*Math.min(1.6,Math.sqrt(view.k));
@@ -119,7 +119,6 @@ function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
   window._r=r}
 function resize(){const b=cv.parentElement.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*DPR;cv.height=H*DPR;draw()}
 window.addEventListener("resize",resize);
-// ---------- interaction
 function pick(mx,my){let best=null,bd=1e9;const r=(window._r||5)+4;
   P.forEach(p=>{if(!visible(p))return;const[x,y]=toScreen(p),d=(x-mx)**2+(y-my)**2;if(d<bd&&d<r*r){bd=d;best=p.id}});return best}
 let drag=null;
@@ -145,13 +144,12 @@ function select(id,center){state.sel=id;const p=P[id];
   const doiUrl=p.doi&&p.doi.indexOf("10.")===0?"https://doi.org/"+p.doi:"";
   d.innerHTML=`<h2>${esc(head(p))}</h2>${state.head==="q"&&p.q?`<div class="meta" style="margin-bottom:4px">Original title: ${esc(p.t)}</div>`:""}<div class="meta">${esc(p.j)} · ${p.y||""}${p.wos==="manual"?'<span class="manual">manual journal · WoS unverified</span>':""}${p.new?'<span class="new">new</span>':""}</div>
   <div style="margin:6px 0">${chipHTML(p)}</div><div class="meta">Topic cluster: ${esc(CL[p.c])}</div><div class="meta" style="margin-top:3px">Scope: <b>${p.sc}</b>${p.at?" ("+esc(p.at)+")":""} · <span title="rule that decided it">${esc(p.why)}</span></div>${p.m.length?`<div class="meta" style="margin-top:3px">Method: ${esc(p.m.join(", "))}</div>`:""}${p.pop.length?`<div class="meta">Population: ${esc(p.pop.join(", "))}</div>`:""}
-  ${p.e5?`<div style="background:#fff8e6;border:1px solid #f0e2b8;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px"><b>Explain like I’m 5</b><br>${esc(p.e5)}<div class="meta" style="margin-top:4px">AI-written from the abstract only${p.ef?" · ⚠ auto-check flagged this one: read the abstract":""}. ${DATA.public?"Check the original article before relying on it.":"The abstract below is the source of truth."}</div></div>`:""}<p>${esc(p.a||(DATA.public?"Abstracts are not republished on this site. Use the links below to read the original.":"(no abstract available in OpenAlex)"))}</p>${doiUrl?`<a href="${doiUrl}" target="_blank" rel="noopener">Open article ↗</a>`:""}${p.oa?`<a href="${esc(p.oa)}" target="_blank" rel="noopener">Open-access copy ↗</a>`:""}`;
+  ${p.e5?`<div style="background:#fff8e6;border:1px solid #f0e2b8;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px"><b>Explain like I’m 5</b><br>${esc(p.e5)}<div class="meta" style="margin-top:4px">AI-written from the abstract only${p.ef?". The automatic check flagged this one, so read the original":""}. ${DATA.public?"Check the original article before relying on it.":"The abstract below is the source of truth."}</div></div>`:""}<p>${esc(p.a||(DATA.public?"Abstracts are not republished on this site. Use the links below to read the original.":"(no abstract available in OpenAlex)"))}</p>${doiUrl?`<a href="${doiUrl}" target="_blank" rel="noopener">Open article ↗</a>`:""}${p.oa?`<a href="${esc(p.oa)}" target="_blank" rel="noopener">Open-access copy ↗</a>`:""}`;
   renderList(true);draw()}
-// ---------- list, controls
 function renderList(keepScroll){const vis=P.filter(visible).sort((a,b)=>b.y-a.y||a.t.localeCompare(b.t));
   document.getElementById("count").innerHTML=`<span><b>${vis.length}</b> of ${P.length} papers shown</span><span>${P.filter(p=>p.new&&visible(p)).length} new</span>`;
   const sc=document.getElementById("list").scrollTop;
-  document.getElementById("list").innerHTML=vis.slice(0,400).map(p=>`<div class="item ${state.sel===p.id?"sel":""}" data-id="${p.id}"><div class="t">${esc(head(p))}${p.new?'<span class="new">new</span>':""}${p.wos==="manual"?'<span class="manual">manual</span>':""}</div><div class="m">${esc(p.j)} · ${p.y||""}</div><div style="margin-top:3px">${chipHTML(p)}</div></div>`).join("")+(vis.length>400?`<div class="item m">…and ${vis.length-400} more (refine the search)</div>`:"");
+  document.getElementById("list").innerHTML=vis.slice(0,400).map(p=>`<button type="button" class="item ${state.sel===p.id?"sel":""}" data-id="${p.id}"><span class="t">${esc(head(p))}${p.new?'<span class="new">new</span>':""}${p.wos==="manual"?'<span class="manual">manual</span>':""}</span><span class="m">${esc(p.j)} · ${p.y||""}</span><span class="tags">${chipHTML(p)}</span></button>`).join("")+(vis.length>400?`<div class="item m">…and ${vis.length-400} more (refine the search)</div>`:"");
   if(keepScroll)document.getElementById("list").scrollTop=sc}
 document.getElementById("list").addEventListener("click",e=>{const it=e.target.closest(".item[data-id]");if(it)select(+it.dataset.id,true)});
 document.getElementById("layout").onchange=e=>{state.layout=e.target.value;view={k:1,tx:0,ty:0};applyLayout()};
@@ -160,12 +158,12 @@ document.getElementById("colorby").onchange=e=>{state.colorby=e.target.value;dra
 document.getElementById("q").oninput=e=>{state.q=e.target.value.trim().toLowerCase();renderList();draw()};
 const chips=document.getElementById("chips");
 DOMS.forEach(d=>{if(d==="unlabeled"&&!P.some(p=>p.pdom==="unlabeled"))return;const n=P.filter(p=>p.pdom===d).length;
-  const c=document.createElement("span");c.className="chip";c.innerHTML=`<span class="dot" style="background:${DCOL[d]}"></span>${d} <span class="meta">${n}</span>`;
-  c.onclick=()=>{state.off.has(d)?state.off.delete(d):state.off.add(d);c.classList.toggle("off");renderList();draw()};chips.appendChild(c)});
+  const c=document.createElement("button");c.type="button";c.className="chip";c.setAttribute("aria-pressed","true");c.innerHTML=`<span class="dot" style="background:${DCOL[d]}"></span>${d} <span class="meta">${n}</span>`;
+  c.onclick=()=>{state.off.has(d)?state.off.delete(d):state.off.add(d);c.classList.toggle("off");c.setAttribute("aria-pressed",String(!state.off.has(d)));renderList();draw()};chips.appendChild(c)});
 const sch=document.getElementById("schips");
-SCOPES.forEach(s=>{const n=P.filter(p=>p.sc===s).length;const c=document.createElement("span");c.className="chip"+(state.scopeOff.has(s)?" off":"");c.title=SDESC[s];
+SCOPES.forEach(s=>{const n=P.filter(p=>p.sc===s).length;if(!n)return;const c=document.createElement("button");c.type="button";c.className="chip"+(state.scopeOff.has(s)?" off":"");c.title=SDESC[s];c.setAttribute("aria-pressed",String(!state.scopeOff.has(s)));
   c.innerHTML=`<span class="dot" style="background:${SCOL[s]};border-radius:2px"></span>${s} <span class="meta">${n}</span>`;
-  c.onclick=()=>{state.scopeOff.has(s)?state.scopeOff.delete(s):state.scopeOff.add(s);c.classList.toggle("off");renderList();draw()};sch.appendChild(c)});
+  c.onclick=()=>{state.scopeOff.has(s)?state.scopeOff.delete(s):state.scopeOff.add(s);c.classList.toggle("off");c.setAttribute("aria-pressed",String(!state.scopeOff.has(s)));renderList();draw()};sch.appendChild(c)});
 document.getElementById("csv").onclick=()=>{const rows=P.filter(visible);const q=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"';
   const out=["doi,title,journal,year,fields,scope,new"].concat(rows.map(p=>[q(p.doi),q(p.t),q(p.j),p.y,q(p.d.join("|")),p.sc,p.new?"Y":""].join(",")));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+out.join("\n")],{type:"text/csv"}));a.download="arabic_reading_list.csv";a.click()};
