@@ -1,0 +1,7 @@
+# Topic groups to remove. Format:  name: keyword, keyword, ...   (regex fragments allowed; '~' prefix = generic term, used only to recognise a TOPIC CLUSTER, not to judge a single paper)
+# A paper is removed if its own text hits the group strongly (title hit = 3, abstract hit = 1 each, total >= 4),
+# or it sits in a cluster whose label matches the group and it hits at least one non-generic term.
+politics: ~arab, palestin\w*, politic\w*, gaza, israel\w*, genocide, propaganda, geopolit\w*, war, conflict
+history: century(?! skills), islamic, histor\w*, medieval, ottoman, caliphate, andalus\w*, manuscripts?, premodern, papyr\w*
+health: health\w*, mental health, health ?care, patients?, clinical, nurs\w*, medical, therap\w*, hospital\w*, depress\w*
+literature: poetry, poetic\w*, poems?, literary(?! (arabic|language|variety|varieties|register|standard)), novels?(?! (approach|method|framework|model|technique|algorithm)), fiction, literature(?! review)

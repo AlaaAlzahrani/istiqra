@@ -1,0 +1,11 @@
+# One journal name or ISSN per line. Papers from these journals are removed from results, map, analysis and AI rewrite. Lines starting with # are ignored.
+Ijaz Arabi Journal of Arabic Learning
+2620-5912
+2620-5947
+Jurnal Ilmiah Peuradeun
+2338-8617
+2443-2067
+International Journal of Instruction
+1694-609X
+1308-1470
+3L Language Linguistics Literature The Southeast Asian Journal of English Language Studies
