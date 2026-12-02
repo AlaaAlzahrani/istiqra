@@ -1,5 +1,5 @@
 """Independent checks of the collection and the labels.
-Usage: python src/checks.py seeds | compliance | review <dois.txt> | labels <labels.csv> | scope <label_sample.csv>"""
+Usage: python src/checks.py seeds | compliance | branches | review <dois.txt> | labels <labels.csv> | scope <label_sample.csv>"""
 import sys
 
 import config
@@ -79,9 +79,28 @@ def scope(path):
     print("  (target: core precision >= 90%; also check core recall: papers you call core that the rules moved)")
 
 
+def branches(samples=8):
+    """Papers per branch of linguistics (kept papers only) and a few random titles from each, to judge the rules."""
+    import random
+    import corpus
+    rows = corpus.kept(corpus.load(verbose=False).rows)
+    random.seed(1)
+    print("%d kept papers. Columns: papers with this as first branch | papers with it as either branch" % len(rows))
+    for name in labeling.BRANCH_NAMES:
+        first = [r for r in rows if r["branch"] == name]
+        either = [r for r in rows if name in r["branches"]]
+        print("\n%-24s %5d | %5d" % (name, len(first), len(either)))
+        for r in random.sample(either, min(samples, len(either))):
+            print("   -", r["title"][:110], "  [" + " + ".join(r["branches"]) + "]")
+
+
 if __name__ == "__main__":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")      # Windows consoles default to cp1252
+    except Exception:
+        pass
     command = sys.argv[1]
-    if command in ("seeds", "compliance"):
+    if command in ("seeds", "compliance", "branches"):
         globals()[command]()
     elif command in ("review", "labels", "scope"):
         globals()[command](sys.argv[2])

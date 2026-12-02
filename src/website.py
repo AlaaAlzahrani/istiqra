@@ -1,9 +1,12 @@
 """The public website, as static files for GitHub Pages:  python run.py --site  ->  docs/
-index.html (the guide), explorer.html, map.html, papers.csv, questions.json. Abstracts are never republished."""
+index.html (the guide), new.html (what's new), explorer.html, map.html, papers.csv, questions.json.
+Abstracts are never republished."""
 import collections
 import datetime
 import html
 import os
+import re
+import shutil
 from urllib.parse import quote
 
 import explorer
@@ -11,9 +14,12 @@ import make_map
 import util
 
 SITE_DIR = "docs"
-CODE_REPO = "https://github.com/AlaaAlzahrani/arabic-research-monitor"
+SITE_URL = "https://alaaalzahrani.github.io/arabic-research-monitor/"   # GitHub Pages address, for share previews
+PAGES = ("index.html", "new.html", "explorer.html", "map.html", "404.html")
 AUTHOR = "Alaa Alzahrani"
-TOP_QUESTIONS = 6
+TOP_QUESTIONS = 4
+FIRST_SEEN = "data/first_seen.json"    # the date each paper first appeared on the site, for "Added recently"
+RECENT_DAYS = 183                       # "Added recently" lists only papers published in about the last six months
 
 # One plain sentence per research area. Keys match the start of the area names in labeling.AREAS.
 AREA_PLAIN = {
@@ -30,7 +36,7 @@ AREA_PLAIN = {
     "Clinical & speech-language": "Speech and language difficulties (for example stuttering) in Arabic speakers.",
 }
 
-PAPER_COLUMNS = ["doi", "title", "journal", "year", "area", "scope", "question", "summary", "problem", "method",
+PAPER_COLUMNS = ["doi", "title", "journal", "year", "area", "fields", "scope", "question", "summary", "problem", "method",
                  "results", "eli5", "keywords", "oa_link"]
 
 
@@ -45,7 +51,7 @@ def short(area):
 
 def write_data_files(site_dir, papers, questions):
     util.write_csv(os.path.join(site_dir, "papers.csv"),
-                   [{"doi": p["doi"], "title": p["t"], "journal": p["j"], "year": p["y"], "area": p["area"],
+                   [{"doi": p["doi"], "title": p["t"], "journal": p["j"], "year": p["y"], "area": p["area"], "fields": "; ".join(p["br"]),
                      "scope": p["sc"], "question": p["q"], "summary": p["s"], "problem": p["p"], "method": p["m"],
                      "results": p["r"], "eli5": p["e5"], "keywords": "; ".join(p["k"]), "oa_link": p["oa"]}
                     for p in papers], PAPER_COLUMNS)
@@ -69,17 +75,126 @@ def area_items(papers):
     counts = collections.Counter(p["area"] for p in papers).most_common()
     biggest = counts[0][1]
     return "".join(
-        '<li><div class=area-head><a href="explorer.html#area=%s">%s</a><span class=count>%d</span></div>'
-        '<p>%s</p><div class=bar aria-hidden=true><i style="width:%d%%"></i></div></li>'
+        '<li><a class=area-card href="explorer.html#area=%s"><span class=area-head><b>%s</b><span class=count>%d</span></span>'
+        '<span class=area-plain>%s</span><span class=bar aria-hidden=true><i style="width:%d%%"></i></span></a></li>'
         % (quote(area), html.escape(short(area)), n, html.escape(plain(area)), max(2, round(100 * n / biggest)))
         for area, n in counts)
 
 
+def month_name(pub_date):
+    try:
+        return datetime.date(int(pub_date[:4]), int(pub_date[5:7]), 1).strftime("%B %Y")
+    except ValueError:
+        return ""
+
+
+def latest_month(papers):
+    """(papers per month, the newest month with at least 10 papers): a month that has only begun is not "latest"."""
+    months = collections.Counter(p["pd"][:7] for p in papers if p["pd"])
+    return months, next((m for m in sorted(months, reverse=True) if months[m] >= 10), "")
+
+
+def letter_card(papers, map_papers):
+    """The hero's signature: every paper is a dot. The dots start where they sit on the topic map and gather
+    into the letter ض (Arabic is "the language of the ḍād"). The latest full month's papers are picked out."""
+    months, month = latest_month(papers)
+    by_doi = {p["doi"]: p for p in papers if p["doi"]}
+    dots = [(m, by_doi[m["doi"]]) for m in map_papers if m["doi"] in by_doi]
+    if not dots:
+        return ""
+    xs, ys = [m["x"] for m, _ in dots], [m["y2"] for m, _ in dots]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    areas = sorted({short(p["area"]) for _, p in dots})
+    data = {"areas": areas, "p": [
+        [round((m["x"] - x0) / ((x1 - x0) or 1), 3), round((m["y2"] - y0) / ((y1 - y0) or 1), 3),
+         p["doi"], (p["q"] or p["t"])[:140], areas.index(short(p["area"])), 1 if month and p["pd"].startswith(month) else 0]
+        for m, p in dots]}
+    count = ('<a class=pulse-line href="new.html#m=%s"><span class=key aria-hidden=true></span><b>%d</b> papers published in %s</a>'
+             % (month, months[month], month_name(month))) if month else ""
+    return ('<figure class=letter><div class=stage>'
+            '<span class=glyph lang=ar aria-hidden=true>\u0636</span>'
+            '<canvas id=dad role=img aria-label="The Arabic letter ḍād drawn with %d dots, one for each paper%s."></canvas>'
+            '<div id=dadtip></div></div>'
+            '<div class=letter-foot>%s<button type=button id=dadtoggle aria-pressed=false>Spread them by topic</button></div>'
+            '<script type="application/json" id=dad-data>%s</script></figure>'
+            % (len(dots), "; this month's papers are in orange" if month else "", count, util.json_for_html(data)))
+
+
+def latest_items(papers, k=3):
+    """The newest full month's first few papers that have a summary."""
+    months, month = latest_month(papers)
+    picks = [p for p in papers if p["pd"].startswith(month) and p["s"]][:k]
+    items = "".join(
+        '<li><a href="map.html#doi=%s">%s</a><span class=meta>%s · %s</span></li>'
+        % (quote(p["doi"]), html.escape(p["q"] or p["t"]), html.escape(p["j"]), html.escape(short(p["area"])))
+        for p in picks)
+    return ('<ul class=latest>%s</ul><p class=ui><a href="new.html#m=%s">All %d papers from %s, by area</a></p>'
+            % (items, month, months[month], month_name(month))) if month else ""
+
+
+def first_seen(papers, today):
+    """{doi: date the paper first appeared on the site}. The first build sets the baseline: its papers are not new."""
+    store = util.load_json(FIRST_SEEN, {})
+    if not store:
+        store = {"baseline": today.isoformat(), "papers": {}}
+    for p in papers:
+        store["papers"].setdefault(p["doi"], today.isoformat())
+    util.save_json(FIRST_SEEN, store, indent=0)
+    return store
+
+
+def write_new_page(site_dir, papers, questions, today):
+    seen = first_seen(papers, today)
+    question_of = {i: n for n, q in enumerate(questions) for i in q["papers"]}
+    rows = [{"t": p["t"], "q": p["q"], "s": p["s"], "j": p["j"], "pd": p["pd"], "area": short(p["area"]),
+             "br": p["br"], "doi": p["doi"], "oa": p["oa"], "add": seen["papers"].get(p["doi"], ""),
+             "qi": question_of.get(i, -1)} for i, p in enumerate(papers)]
+    data = {"papers": rows, "questions": [q["title"] for q in questions], "baseline": seen["baseline"],
+            "today": today.isoformat(), "recent": (today - datetime.timedelta(days=RECENT_DAYS)).isoformat()}
+    page = util.template("new.html").replace("__DATE__", today.strftime("%d %B %Y").lstrip("0"))
+    util.write_text(os.path.join(site_dir, "new.html"), page.replace("__DATA__", util.json_for_html(data)))
+
+
+def head_meta(page, text):
+    """Favicon and share-preview tags, built from the page's own title and description."""
+    title = re.search(r"<title>(.*?)</title>", text, re.S).group(1)
+    desc = re.search(r'<meta name="description" content="(.*?)">', text, re.S)
+    url = SITE_URL + ("" if page == "index.html" else page)
+    tags = ['<link rel="icon" href="favicon.svg" type="image/svg+xml">',
+            '<meta name="theme-color" content="#0f6b63">',
+            '<meta property="og:type" content="website">',
+            '<meta property="og:site_name" content="Arabic language research">',
+            '<meta property="og:title" content="%s">' % title,
+            '<meta property="og:image" content="%sshare.png">' % SITE_URL,
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+            '<meta name="twitter:card" content="summary_large_image">']
+    if desc:
+        tags.insert(5, '<meta property="og:description" content="%s">' % desc.group(1))
+    if page != "404.html":
+        tags[2:2] = ['<link rel="canonical" href="%s">' % url, '<meta property="og:url" content="%s">' % url]
+    return "\n".join(tags)
+
+
+def finish_pages(site_dir):
+    """The 404 page, the favicon and share image, and the head tags on every page."""
+    util.write_text(os.path.join(site_dir, "404.html"), util.template("404.html"))
+    for asset in ("favicon.svg", "share.png"):
+        shutil.copyfile(os.path.join(util.TEMPLATES, asset), os.path.join(site_dir, asset))
+    for page in PAGES:
+        path = os.path.join(site_dir, page)
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        util.write_text(path, text.replace("__HEADMETA__", head_meta(page, text), 1))
+
+
 def build(site_dir=SITE_DIR):
     os.makedirs(site_dir, exist_ok=True)
+    today = datetime.date.today()
     data = explorer.build(out_path=os.path.join(site_dir, "explorer.html"), public=True)
-    make_map.build(out_path=os.path.join(site_dir, "map.html"), public=True)
     papers, questions, meta = data["papers"], data["questions"], data["meta"]
+    map_papers = make_map.build(out_path=os.path.join(site_dir, "map.html"), public=True,
+                   questions=[{"t": q["title"], "st": q["status"], "dois": [papers[i]["doi"] for i in q["papers"]]}
+                              for q in questions])
     write_data_files(site_dir, papers, questions)
     open(os.path.join(site_dir, ".nojekyll"), "w").close()      # serve the files as they are, no Jekyll build
 
@@ -98,15 +213,18 @@ def build(site_dir=SITE_DIR):
         "EXTRACT_MODEL": html.escape(meta["models"]["extract"]),
         "WRITE_MODEL": html.escape(meta["models"]["write"]),
         "VERIFY_MODEL": html.escape(meta["models"]["verify"]),
-        "CODE": CODE_REPO,
         "AUTHOR": html.escape(AUTHOR),
-        "DATE": datetime.date.today().strftime("%d %B %Y").lstrip("0"),
+        "DATE": today.strftime("%d %B %Y").lstrip("0"),
+        "LATEST": latest_items(papers),
+        "PULSE": letter_card(papers, map_papers),
     }
     page = util.template("index.html")
     for name, value in values.items():
         page = page.replace("__%s__" % name, value)
     util.write_text(os.path.join(site_dir, "index.html"), page)
-    print("Site written to %s/  (index.html, explorer.html, map.html, papers.csv, questions.json)" % site_dir)
+    write_new_page(site_dir, papers, questions, today)
+    finish_pages(site_dir)
+    print("Site written to %s/  (index.html, new.html, explorer.html, map.html, 404.html, papers.csv, questions.json)" % site_dir)
 
 
 if __name__ == "__main__":

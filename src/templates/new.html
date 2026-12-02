@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's new in Arabic language research</title>
+__HEADMETA__
+<meta name="description" content="New papers on the Arabic language, by month and by area, each with its main question and a plain-language summary.">
+<style>
+:root{--ink:#1b1f24;--muted:#545e69;--line:#e3e0d8;--paper:#fbfaf7;--accent:#0f6b63;--accent-dark:#0b4f49;--accent-mid:#6fa79f;--accent-soft:#dcebe8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+.ui,nav,h1,h2,h3,.meta,.count,button,footer,.tag{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent-dark)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
+
+header.top{border-bottom:1px solid var(--line);background:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-top:6px;padding-bottom:6px}
+.brand{display:inline-flex;gap:10px;min-height:44px;align-items:center;color:var(--ink);text-decoration:none;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif}
+.brand [lang=ar]{font:400 20px "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;color:var(--accent)}
+nav ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;padding:0;list-style:none}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--accent);text-decoration:underline}
+nav a[aria-current]{color:var(--accent);font-weight:600}
+
+h1{font-size:34px;line-height:1.15;margin:40px 0 10px}
+.lead{font-size:19px;margin:0 0 8px;max-width:36em}
+section{padding:28px 0;border-top:1px solid var(--line);margin-top:20px}
+#added{border-top:0;margin-top:8px}
+h2{font-size:23px;margin:0 0 6px}
+.intro{color:var(--muted);margin:0 0 16px;font-size:16px}
+.meta{color:var(--muted);font-size:13.5px}
+
+.chart{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid #c9c5bb;margin:18px 0 0}
+.chart button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.chart .v{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:3px}
+.chart i{display:block;width:100%;max-width:46px;background:var(--accent-mid);border-radius:4px 4px 0 0}
+.chart button:hover i{background:var(--accent)}
+.chart button[aria-pressed=true] i{background:var(--accent-dark)}
+.chart button[aria-pressed=true] .v{color:var(--ink);font-weight:700}
+.axis{display:flex;gap:2px;font:12px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+.axis span{flex:1;text-align:center}
+.axis .sel{color:var(--ink);font-weight:700}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 6px}
+.filters button{font-size:13.5px;border:1px solid #c9c5bb;background:#fff;border-radius:16px;padding:5px 12px;min-height:32px;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+h3{font-size:16px;margin:26px 0 4px;padding-bottom:5px;border-bottom:2px solid var(--accent-soft);display:flex;justify-content:space-between;gap:12px}
+h3 .count{font-weight:400;color:var(--muted)}
+.paper{padding:12px 0;border-bottom:1px solid var(--line)}
+.paper:last-child{border-bottom:0}
+.paper .h{font-size:17.5px;font-weight:600;line-height:1.35;margin:0}
+.paper .orig{font-size:14px;color:var(--muted);margin:2px 0 0}
+.paper p.s{margin:6px 0 4px;font-size:16px}
+.links{font:13.5px system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
+.tag{display:inline-block;font-size:11.5px;background:#eef1f0;border-radius:9px;padding:0 7px;margin-left:6px;color:var(--ink)}
+.update{margin:0 0 8px}
+.empty{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 18px;color:var(--muted);font-size:16px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 44px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+@media (max-width:600px){h1{font-size:28px}.chart{height:140px}}
+.filters button{min-height:44px}
+@media (pointer:coarse){.filters button{min-height:44px}footer a{display:inline-block;padding:10px 0}}
+@media (max-width:600px){nav li.wide{display:none}nav ul{gap:0 16px}}
+
+/* the header stays in reach; on phones it tucks away while you scroll down and returns when you scroll up */
+header.top{position:sticky;top:0;z-index:20;background:#fff;transition:transform .22s ease}
+header.top.tuck{transform:translateY(-100%)}
+header.top:focus-within{transform:none}
+[id]{scroll-margin-top:76px}
+@media (max-width:600px){[id]{scroll-margin-top:24px}}
+@media (prefers-reduced-motion:reduce){header.top{transition:none}}
+/* back to top: appears once you are a screen down; a plain link, so it works without the script too */
+html{scroll-behavior:smooth}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:15;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 14px rgba(20,25,30,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.totop:hover{color:#fff;background:var(--accent-dark);transform:translateY(-2px)}.totop:active{transform:translateY(1px)}
+.totop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.totop,.totop.on{transition:none;transform:none}}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;font-weight:600}.skip:focus{top:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Arabic language research <span lang="ar" dir="rtl">العربية</span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="new.html" aria-current="page">What's new</a></li>
+      <li><a href="explorer.html">Questions</a></li>
+      <li><a href="map.html">Map</a></li>
+      <li class="wide"><a href="index.html#method">How it was made</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="content" tabindex="-1" class="wrap">
+  <h1>What's new</h1>
+  <p class="lead">New papers on the Arabic language, grouped by area. Each one leads with the question it asks. Updated __DATE__.</p>
+
+  <section id="added" aria-labelledby="added-h">
+    <h2 id="added-h">Added in recent updates</h2>
+    <div id="updates"></div>
+  </section>
+
+  <section id="months" aria-labelledby="months-h">
+    <h2 id="months-h">Published by month</h2>
+    <div class="chart" id="chart" role="group" aria-label="Papers per month"></div>
+    <div class="axis" id="axis" aria-hidden="true"></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by area"></div>
+    <div id="list" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><a href="index.html">Home</a> · <a href="index.html#method">How it was made</a> · <a href="papers.csv">papers.csv</a> · AI summaries come from abstracts only: read the article before you cite it.</div></footer>
+
+<script>
+const D=__DATA__,P=D.papers,Q=D.questions;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const FULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const monthLabel=m=>FULL[+m.slice(5,7)-1]+" "+m.slice(0,4);
+const dayLabel=d=>(+d.slice(8,10))+" "+FULL[+d.slice(5,7)-1]+" "+d.slice(0,4);
+
+function card(p,showMonth){
+  const doi=p.doi&&p.doi.indexOf("10.")===0?"https://doi.org/"+p.doi:"";
+  return `<article class="paper"><p class="h">${esc(p.q||p.t)}</p>${p.q?`<p class="orig">${esc(p.t)}</p>`:""}
+  <div class="meta">${esc(p.j)}${showMonth&&p.pd?" · "+monthLabel(p.pd.slice(0,7)):""}${p.br.map(b=>`<span class="tag">${esc(b)}</span>`).join("")}</div>
+  ${p.s?`<p class="s">${esc(p.s)}</p>`:""}
+  <div class="links">${doi?`<a href="${doi}" target="_blank" rel="noopener">Open article ↗</a>`:""}<a href="map.html#doi=${encodeURIComponent(p.doi)}">Show on map</a>${p.qi>=0?`<a href="explorer.html#q=${encodeURIComponent(Q[p.qi])}">Shared question: ${esc(Q[p.qi])}</a>`:""}</div></article>`}
+
+function byArea(list,showMonth){
+  const g={};list.forEach(p=>(g[p.area]=g[p.area]||[]).push(p));
+  return Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b))
+    .map(a=>`<h3>${esc(a)} <span class="count">${g[a].length}</span></h3>`+g[a].map(p=>card(p,showMonth)).join("")).join("")}
+
+// Added in recent updates: papers first seen after the baseline build, published in about the last six months.
+(function(){
+  const fresh=P.filter(p=>p.add>D.baseline);
+  const recent=fresh.filter(p=>p.pd>=D.recent);
+  if(!recent.length){
+    $("updates").innerHTML=`<div class="empty">Tracking started on ${dayLabel(D.baseline)}. Papers found by later updates will appear here, newest update first.${fresh.length?` The updates so far added ${fresh.length} older papers to the archive; they are on the map and in the monthly view.`:""}</div>`;return}
+  const dates=[...new Set(recent.map(p=>p.add))].sort().reverse().slice(0,6);
+  $("updates").innerHTML=dates.map((d,i)=>{const l=recent.filter(p=>p.add===d);
+    return `<details class="update"${i===0?" open":""}><summary class="ui"><b>${dayLabel(d)}</b> · ${l.length} new paper${l.length===1?"":"s"}</summary>${byArea(l,true)}</details>`}).join("")
+    +(fresh.length>recent.length?`<p class="meta">These updates also added ${fresh.length-recent.length} papers published before ${dayLabel(D.recent)}.</p>`:"")})();
+
+// Published by month: the last 12 months that have papers.
+const counts={};P.forEach(p=>{if(p.pd)counts[p.pd.slice(0,7)]=(counts[p.pd.slice(0,7)]||0)+1});
+const allMonths=Object.keys(counts).sort(),phone=matchMedia("(max-width:600px)");
+let months=[],max=1;
+function windowMonths(){months=allMonths.slice(phone.matches?-6:-12);max=Math.max(...months.map(m=>counts[m]))}
+windowMonths();phone.addEventListener("change",()=>{windowMonths();draw()});
+const thisMonth=D.today.slice(0,7);
+let month=months.slice().reverse().find(m=>counts[m]>=10)||months[months.length-1],area="";
+
+function draw(){
+  $("chart").innerHTML=months.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===month}" aria-label="${monthLabel(m)}: ${counts[m]} papers${m===thisMonth?" so far":""}" title="${monthLabel(m)}: ${counts[m]} papers${m===thisMonth?" so far":""}"><span class="v">${counts[m]}</span><i style="height:${Math.max(3,Math.round(100*counts[m]/max))}%"></i></button>`).join("");
+  $("axis").innerHTML=months.map(m=>`<span class="${m===month?"sel":""}">${MON[+m.slice(5,7)-1]}${m.slice(5,7)==="01"||m===months[0]?" "+m.slice(2,4):""}</span>`).join("");
+  const inMonth=P.filter(p=>p.pd.startsWith(month));
+  const areas={};inMonth.forEach(p=>areas[p.area]=(areas[p.area]||0)+1);
+  if(area&&!areas[area])area="";
+  $("filters").innerHTML=`<button type="button" data-a="" aria-pressed="${!area}">All areas ${inMonth.length}</button>`+
+    Object.keys(areas).sort((a,b)=>areas[b]-areas[a]).map(a=>`<button type="button" data-a="${esc(a)}" aria-pressed="${a===area}">${esc(a)} ${areas[a]}</button>`).join("");
+  const list=inMonth.filter(p=>!area||p.area===area);
+  $("list").innerHTML=`<p class="meta">${monthLabel(month)}${month===thisMonth?" so far":""}: ${list.length} paper${list.length===1?"":"s"}${area?" in "+esc(area):""}.</p>`+byArea(list,false)}
+
+$("chart").onclick=e=>{const b=e.target.closest("button");if(!b)return;month=b.dataset.m;history.replaceState(null,"","#m="+month);draw()};
+$("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;area=b.dataset.a;draw()};
+const h=new URLSearchParams(location.hash.slice(1)).get("m");if(h&&counts[h])month=h;
+draw();
+</script>
+<script>
+(function(){
+  var h=document.querySelector("header.top"),phone=matchMedia("(max-width:600px)"),last=scrollY;
+  addEventListener("scroll",function(){var y=scrollY;h.classList.toggle("tuck",phone.matches&&y>last&&y>140);last=y},{passive:true});
+})();
+</script>
+<a class="totop" href="#content" aria-label="Back to top"><span aria-hidden="true">↑</span> Top</a>
+<script>
+(function(){var b=document.querySelector(".totop");if(!b)return;function t(){b.classList.toggle("on",scrollY>innerHeight)}addEventListener("scroll",t,{passive:true});t();b.addEventListener("click",function(){setTimeout(function(){var m=document.getElementById("content");if(m)m.focus({preventScroll:true})},0)})})();
+</script>
+</body>
+</html>

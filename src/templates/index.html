@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What are researchers asking about the Arabic language?</title>
-<meta name="description" content="A plain-language guide to __N__ papers on the Arabic language (__FIRST_YEAR__ to __LAST_YEAR__) from Web of Science journals: shared questions with checked answers, summaries, and a map.">
+__HEADMETA__
+<meta name="description" content="A plain-language guide to __N__ papers on the Arabic language (__FIRST_YEAR__ to __LAST_YEAR__) from Web of Science and Scopus journals: shared questions with checked answers, summaries, and a map.">
 <style>
 :root{--ink:#1b1f24;--muted:#545e69;--line:#e3e0d8;--paper:#fbfaf7;--accent:#0f6b63;--accent-dark:#0b4f49;--accent-soft:#dcebe8;--code:#f0ede6}
 *{box-sizing:border-box}
+.wrap{margin:0 auto;padding:0 20px}
+ul.areas{list-style:none;margin:0;padding:0}
+.area-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
 .ui,nav,h1,h2,.meta,.count,.button,footer,code,pre{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:780px;margin:0 auto;padding:0 20px}
 a{color:var(--accent);text-underline-offset:3px;cursor:pointer}
 a:hover{color:var(--accent-dark);text-decoration-thickness:2px}
 a:focus-visible,.button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
@@ -42,14 +45,12 @@ ol.questions{margin:0 0 16px;padding-left:1.4em}
 ol.questions li{margin:0 0 16px;padding-left:4px}
 ol.questions a{color:var(--ink);font-size:19px;text-decoration-color:var(--accent)}
 ol.questions a:hover{color:var(--accent)}
+ul.latest{list-style:none;margin:0 0 14px;padding:0}
+ul.latest li{padding:10px 0 10px 14px;border-left:3px solid var(--accent-soft);margin:0 0 8px}
+ul.latest a{color:var(--ink);font-size:18px;text-decoration-color:var(--accent)}
+ul.latest a:hover{color:var(--accent)}
 
-ul.areas{list-style:none;margin:0;padding:0}
-ul.areas li{padding:14px 0;border-bottom:1px solid var(--line)}
-ul.areas li:last-child{border-bottom:0}
-.area-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.area-head a{font:600 17px system-ui,-apple-system,"Segoe UI",sans-serif}
 .count{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
-ul.areas p{margin:2px 0 8px;font-size:16px;color:var(--muted)}
 .bar{height:6px;background:var(--accent-soft);border-radius:3px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
 
@@ -66,7 +67,6 @@ ol.steps li{margin:0 0 14px;padding-left:4px}
 .caution p{margin:0 0 10px}
 .caution p:last-child{margin:0}
 
-pre{background:var(--code);border-radius:6px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.55}
 code{font-size:.9em}
 p code{background:var(--code);padding:1px 5px;border-radius:3px}
 
@@ -80,35 +80,132 @@ footer a{color:var(--muted)}
   .hero{padding-top:36px;padding-bottom:30px}
   section{padding:28px 0}
 }
+@media (max-width:600px){nav li.wide{display:none}nav ul{gap:0 16px}}
+
+/* one content column for every section; running text keeps a readable measure */
+.wrap{max-width:1040px}
+section p,.intro{max-width:44em}
+
+/* first screen: headline beside the letter of papers */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 56px;align-items:center;min-height:min(calc(100svh - 58px),720px);padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:46px}
+/* the signature: every paper is a dot, gathered into the letter ض */
+.letter{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px 10px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.stage{position:relative;aspect-ratio:6/5;width:100%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.stage canvas.hit{cursor:pointer}
+.glyph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 300px/1 "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;color:var(--accent-soft);transition:opacity .8s ease}
+.stage.ready .glyph{opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+#dadtoggle:not(.on){visibility:hidden}
+#dadtip{position:absolute;z-index:3;width:max-content;max-width:min(270px,80%);background:var(--ink);color:#fff;font-size:14px;line-height:1.4;padding:9px 12px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s}
+#dadtip.on{opacity:1}#dadtip.touch{pointer-events:auto}
+#dadtip small{display:block;color:#c9d1d9;margin-top:4px;font-size:12.5px}
+#dadtip a{color:#a8e3da}
+.letter-foot{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-size:15px}
+.pulse-line{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);text-decoration:none}
+.pulse-line b{font:600 22px Georgia,"Times New Roman",serif;color:var(--ink)}
+.pulse-line:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.key{width:10px;height:10px;border-radius:50%;background:#c2410c;flex:none}
+#dadtoggle{min-height:44px;font:inherit;font-size:14.5px;background:none;border:1px solid var(--line);border-radius:6px;padding:0 14px;color:var(--ink);cursor:pointer;transition:border-color .15s,color .15s}
+#dadtoggle:hover{border-color:var(--accent);color:var(--accent)}
+#dadtoggle:active{transform:translateY(1px)}
+#dadtoggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* the hero enters once; nothing moves for readers who turn motion off */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+[data-enter]>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+[data-enter]>*:nth-child(2){animation-delay:.12s}
+[data-enter]>.letter{animation:none}   /* the dots gathering is its entrance */
+@media (prefers-reduced-motion:reduce){[data-enter]>*{animation:none}.glyph,.area-card,.button,#dadtoggle{transition:none}}
+
+/* hover layer: buttons step and press, list links draw their underline, linked cards lift */
+.button{transition:transform .15s ease,background .15s ease}
+.button:hover{transform:translateY(-1px)}
+.button:active{transform:translateY(1px)}
+ol.questions a,ul.latest a{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat,linear-gradient(#cdd6d4,#cdd6d4) 0 100%/100% 1px no-repeat;transition:background-size .25s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+ol.questions a:hover,ul.latest a:hover{background-size:100% 2px,100% 1px}
+
+/* areas: whole-card links, two columns when there is room */
+ul.areas{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){ul.areas{grid-template-columns:1fr 1fr}}
+ul.areas li{padding:0;border:0}
+.area-card{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px 16px;color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.area-card:hover{color:var(--ink);transform:translateY(-2px);border-color:#c9d9d6}
+.area-card b{font:600 17px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.area-plain{display:block;margin:4px 0 10px;font-size:15.5px;color:var(--muted)}
+.area-card .bar{display:block}
+
+@media (max-width:860px){.hero{grid-template-columns:1fr;min-height:0;padding-top:32px}.letter{max-width:480px}.hero h1{font-size:38px}}
+@media (max-width:600px){.hero h1{font-size:31px}.glyph{font-size:220px}}
+
+/* the header stays in reach; on phones it tucks away while you scroll down and returns when you scroll up */
+header.top{position:sticky;top:0;z-index:20;background:var(--paper);transition:transform .22s ease}
+header.top.tuck{transform:translateY(-100%)}
+header.top:focus-within{transform:none}
+[id]{scroll-margin-top:76px}
+@media (max-width:600px){[id]{scroll-margin-top:24px}}
+@media (prefers-reduced-motion:reduce){header.top{transition:none}}
+
+/* calmer reading: headline links in ink, underline only on hover; no boxes or stripes round the lists */
+ol.questions a,ul.latest a{color:var(--ink);background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat}
+ol.questions a:hover,ul.latest a:hover{color:var(--accent-dark);background-size:100% 2px}
+ul.latest li{border-left:0;padding:0;margin:0 0 8px}
+ul.latest a{display:inline-block;padding:11px 0;background-origin:content-box;background-clip:content-box}
+ul.latest .meta{margin-top:-6px}
+ul.latest{margin-top:16px}
+.hero{min-height:calc(100svh - 58px);align-content:center}
+ol.questions li{margin:0 0 20px}
+ol.questions li::marker{color:var(--muted);font-size:16px}
+.meta{margin-top:4px}
+section{padding:44px 0}
+#latest{border-top:0;padding-top:8px}
+.area-card{background:none;border:0;border-radius:0;border-top:1px solid var(--line);padding:14px 0 16px}
+.area-card:hover{transform:none}
+.area-card:hover b{text-decoration:underline;text-underline-offset:3px}
+ul.areas{gap:0 40px}
+.area-plain{font-size:15px}
+.bar{height:4px}
+.lead{max-width:30em}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#1b1f24;color:#fff;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;font-weight:600}.skip:focus{top:8px}
 </style>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html">Arabic language research <span lang="ar" dir="rtl">العربية</span></a>
     <nav aria-label="Main">
       <ul>
+        <li><a href="new.html">What's new</a></li>
         <li><a href="explorer.html">Questions</a></li>
         <li><a href="map.html">Map</a></li>
-        <li><a href="#areas">Areas</a></li>
-        <li><a href="#method">How it was made</a></li>
-        <li><a href="__CODE__">Code</a></li>
+        <li class="wide"><a href="#areas">Areas</a></li>
+        <li class="wide"><a href="#method">How it was made</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="hero wrap">
+<main id="content" tabindex="-1">
+  <div class="hero wrap" data-enter>
+    <div>
     <h1>What are researchers asking about the Arabic language?</h1>
-    <p class="lead">__N__ papers on Arabic, published __FIRST_YEAR__ to __LAST_YEAR__ in __J__ Web of Science journals. Each paper has a plain-language summary. Papers that ask the same thing are grouped into one question with a short answer drawn from them.</p>
-    <p class="actions"><a class="button" href="explorer.html">Read the __Q__ questions</a><a href="map.html">See all __N__ papers on the map</a></p>
+    <p class="lead">__N__ papers on the Arabic language from __J__ journals, __FIRST_YEAR__ to __LAST_YEAR__, each with its question in plain words. Papers that ask the same thing share one short answer.</p>
+    <p class="actions"><a class="button" href="new.html">See what's new</a><a href="explorer.html">Read the __Q__ questions</a></p>
+    </div>
+    __PULSE__
   </div>
+
+  <section id="latest">
+    <div class="wrap">
+      <h2>Latest papers</h2>
+      __LATEST__
+    </div>
+  </section>
 
   <section id="questions">
     <div class="wrap">
       <h2>Asked most often</h2>
-      <p class="intro">Each question brings together three or more papers. The label says how the answer held up when a second AI model checked every claim against the papers: verified, partly verified, or no consensus.</p>
       <ol class="questions">__QUESTIONS__</ol>
       <p class="ui"><a href="explorer.html">All __Q__ questions, __VER__ of them fully verified</a></p>
     </div>
@@ -117,7 +214,6 @@ footer a{color:var(--muted)}
   <section id="areas">
     <div class="wrap">
       <h2>Start from an area</h2>
-      <p class="intro">Keyword rules put each paper in one of __N_AREAS__ areas, so a few papers sit in the wrong one. The number is how many papers each area holds.</p>
       <ul class="areas">__AREAS__</ul>
     </div>
   </section>
@@ -126,12 +222,12 @@ footer a{color:var(--muted)}
     <div class="wrap pair">
       <div>
         <h2>The map</h2>
-        <p>Every paper is a dot, and papers about similar things sit close together. Colour the dots by area, year or method, search for a word, and click a dot to read its summary and open the article.</p>
+        <p>Every paper is a dot, placed near papers on similar topics. Click a dot to read its summary.</p>
         <p class="ui"><a href="map.html">Open the map</a></p>
       </div>
       <div>
         <h2>The data</h2>
-        <p><code>papers.csv</code> has one row per paper with its summary and links. <code>questions.json</code> has every answer with the check of each claim. Both are free to reuse.</p>
+        <p>Every paper with its summary and links, and every answer with its claim check. Free to reuse.</p>
         <p class="ui"><a href="papers.csv">papers.csv</a> · <a href="questions.json">questions.json</a></p>
       </div>
     </div>
@@ -141,8 +237,8 @@ footer a{color:var(--muted)}
     <div class="wrap">
       <h2>How it was made</h2>
       <ol class="steps">
-        <li>Search <a href="https://openalex.org">OpenAlex</a>, an open index of scholarly papers, for articles and reviews from 2024 onward that mention Arabic in the title or abstract.</li>
-        <li>Keep a paper only if its journal is on Clarivate's Master Journal List of Web of Science journals, matched by ISSN. The journal list was then reviewed by hand and journals that did not fit were removed.</li>
+        <li>Search <a href="https://openalex.org">OpenAlex</a>, an open index of scholarly papers, for articles and reviews from __FIRST_YEAR__ onward that mention Arabic in the title or abstract.</li>
+        <li>Keep a paper only if its journal is on Clarivate's Master Journal List of Web of Science journals, or on a hand-built list: the SCImago (Scopus) Linguistics and Language category and Google Scholar's top venues. Journals are matched by ISSN. The list was then reviewed by hand and journals that did not fit were removed.</li>
         <li>Keyword rules decide whether a paper studies Arabic as a language and which area it belongs to. Papers about literature, politics, history or health are left out.</li>
         <li>__EXTRACT_MODEL__ reads each title and abstract and writes the paper's main question, method, findings, a two-sentence summary and a version for a five-year-old (__AI__ papers so far).</li>
         <li>Papers whose questions are worded alike are grouped. __WRITE_MODEL__ writes an answer from the grouped papers' findings, and a different model, __VERIFY_MODEL__, checks each claim against them.</li>
@@ -154,35 +250,135 @@ footer a{color:var(--muted)}
     <div class="wrap">
       <div class="caution">
         <h2>Before you rely on it</h2>
-        <p>AI wrote the summaries and answers from abstracts only, never from the full papers, so they can be wrong or too simple. "Verified" means a second model found every claim in the papers; no person checked it.</p>
-        <p>Journals are judged as a whole. The Master Journal List does not say which Web of Science index a journal is in, so a few may be indexed only in the Emerging Sources Citation Index. The area and scope rules have not been tested against human coders.</p>
+        <p>AI wrote the summaries and answers from the abstracts alone, so they can be wrong or too simple. "Verified" means a second model found every claim in the papers; no person checked it.</p>
+        <p>Journals are judged as a whole. The Master Journal List does not say which Web of Science index a journal is in, so a few may be indexed only in the Emerging Sources Citation Index. Journals from the hand-built list are marked on the map; they are not checked against Web of Science. Keyword rules assign the areas and have not been tested against human coders, so a few papers sit in the wrong area.</p>
         <p>Every entry links to the original article. Read it before you cite anything, and cite the paper, not this site.</p>
       </div>
     </div>
   </section>
 
-  <section id="rebuild">
-    <div class="wrap">
-      <h2>Rebuild it yourself</h2>
-      <p>One small Python project produces everything here. You need Python 3.7 or later, a free <a href="https://openalex.org">OpenAlex</a> API key, the Master Journal List as a CSV file (a free download from Clarivate, not included in the code), and an Anthropic API key for the AI steps. The AI results behind this site are cached in the repository, so a rebuild only pays for new papers.</p>
-<pre><code>git clone __CODE__.git
-cd arabic-research-monitor
-pip install -r requirements.txt
-# put OPENALEX_API_KEY=... and ANTHROPIC_API_KEY=... in a file named .env
-# save the Master Journal List as data/mjl.csv
-
-python run.py --test        # 2-minute check
-python run.py               # collect (about an hour; Ctrl+C is safe, run again to resume)
-python run.py --enrich      # AI summaries
-python run.py --questions   # group into questions, write and check answers
-python run.py --site        # build this website into docs/</code></pre>
-      <p>Paper records come from OpenAlex (CC0). Abstracts are not republished here.</p>
-    </div>
-  </section>
 </main>
 
 <footer>
-  <div class="wrap">__AUTHOR__ · updated __DATE__ · <a href="__CODE__">code on GitHub</a> · <a href="papers.csv">papers.csv</a> · <a href="questions.json">questions.json</a></div>
+  <div class="wrap">__AUTHOR__ · updated __DATE__ · <a href="#areas">Areas</a> · <a href="#method">How it was made</a> · <a href="papers.csv">papers.csv</a> · <a href="questions.json">questions.json</a></div>
 </footer>
+<script>
+/* The letter of papers. Each dot is one paper. It starts at its place on the topic map, then the dots gather
+   into ض. Hover or tap a dot for its question; click to open it on the map. */
+(function(){
+  var src=document.getElementById("dad-data"),cv=document.getElementById("dad");
+  if(!src||!cv||!cv.getContext)return;
+  var D=JSON.parse(src.textContent),P=D.p,N=P.length,stage=cv.parentNode,ctx=cv.getContext("2d");
+  var tip=document.getElementById("dadtip"),btn=document.getElementById("dadtoggle");
+  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var BASE="#5f9a92",NEW="#c2410c",RING="#1b1f24";
+  var shape=null,W=0,H=0,R=2,home=[],letter=[],cur=[],from=[],delay=[],mode="map",t0=0,raf=0,hover=-1,pinned=-1;
+
+  function sample(){            /* points on a hexagonal grid inside the glyph, as many as there are papers */
+    var S=300,c=document.createElement("canvas");c.width=c.height=S;var g=c.getContext("2d");
+    g.fillStyle="#000";g.textAlign="center";g.textBaseline="middle";
+    g.font='700 '+Math.round(S*.8)+'px "Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Segoe UI",serif';
+    g.fillText("\u0636",S/2,S/2);
+    var px=g.getImageData(0,0,S,S).data,inside=function(x,y){x|=0;y|=0;return x>=0&&y>=0&&x<S&&y<S&&px[(y*S+x)*4+3]>110};
+    var area=0;for(var i=3;i<px.length;i+=4)if(px[i]>110)area++;
+    if(area<N)return null;
+    var step=Math.sqrt(area/N*0.866),pts=[];
+    for(var k=0;k<14;k++){
+      pts=[];
+      for(var row=0,y=0;y<S;y+=step*0.866,row++)for(var x=(row%2)*step/2;x<S;x+=step)if(inside(x,y))pts.push([x,y]);
+      if(pts.length>=N&&pts.length<N*1.08)break;
+      step*=Math.sqrt(pts.length/N)*(pts.length<N?0.985:1.0);
+    }
+    if(pts.length<N)return null;
+    var seed=7,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
+    while(pts.length>N)pts.splice(Math.floor(rnd()*pts.length),1);
+    var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+    var sc=Math.max(x1-x0,y1-y0);
+    return {pts:pts.map(function(p){return[(p[0]-(x0+x1)/2)/sc,(p[1]-(y0+y1)/2)/sc]}),dot:step/sc,w:(x1-x0)/sc,h:(y1-y0)/sc};
+  }
+  function layout(){
+    var b=stage.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+    W=b.width;H=b.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    var pad=W*0.06,size=Math.min(W*0.88/shape.w,H*0.86/shape.h);
+    R=Math.max(1.2,Math.min(3,shape.dot*size*0.3));
+    home=P.map(function(p){return[pad+p[0]*(W-2*pad),pad+p[1]*(H-2*pad)]});
+    /* pair dots and letter points left to right, so the gathering sweeps across */
+    var byX=P.map(function(_,i){return i}).sort(function(a,b){return P[a][0]-P[b][0]});
+    var tx=shape.pts.map(function(_,i){return i}).sort(function(a,b){return shape.pts[a][0]-shape.pts[b][0]});
+    letter=new Array(N);delay=new Array(N);
+    byX.forEach(function(i,k){var q=shape.pts[tx[k]];letter[i]=[W/2+q[0]*size,H/2+q[1]*size];delay[i]=k/N*520});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=BASE;ctx.beginPath();
+    for(var i=0;i<N;i++)if(!P[i][5]){ctx.moveTo(cur[i][0]+R,cur[i][1]);ctx.arc(cur[i][0],cur[i][1],R,0,6.2832)}
+    ctx.fill();
+    ctx.fillStyle=NEW;ctx.beginPath();
+    for(i=0;i<N;i++)if(P[i][5]){ctx.moveTo(cur[i][0]+R*1.5,cur[i][1]);ctx.arc(cur[i][0],cur[i][1],R*1.5,0,6.2832)}
+    ctx.fill();
+    var h=pinned>=0?pinned:hover;
+    if(h>=0){ctx.beginPath();ctx.arc(cur[h][0],cur[h][1],R*2.6,0,6.2832);ctx.fillStyle=P[h][5]?NEW:BASE;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=RING;ctx.stroke()}
+  }
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function go(next){
+    mode=next;var to=next==="letter"?letter:home;
+    btn.textContent=next==="letter"?"Spread them by topic":"Gather them into \u0636";
+    btn.setAttribute("aria-pressed",String(next==="map"));
+    hideTip();
+    if(still){cur=to.map(function(p){return p.slice()});draw();return}
+    from=cur.map(function(p){return p.slice()});t0=performance.now();cancelAnimationFrame(raf);
+    (function frame(now){
+      var done=true;
+      for(var i=0;i<N;i++){var t=Math.min(1,Math.max(0,(now-t0-delay[i])/1100));if(t<1)done=false;var e=ease(t);
+        cur[i][0]=from[i][0]+(to[i][0]-from[i][0])*e;cur[i][1]=from[i][1]+(to[i][1]-from[i][1])*e}
+      draw();if(!done)raf=requestAnimationFrame(frame);
+    })(t0);
+  }
+  function nearest(ev){
+    var b=cv.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top,best=-1,bd=(ev.pointerType==="touch"?16:10);bd*=bd;
+    for(var i=0;i<N;i++){var dx=cur[i][0]-x,dy=cur[i][1]-y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}
+    return best;
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function showTip(i,touch){
+    var p=P[i],link="map.html#doi="+encodeURIComponent(p[2]);
+    tip.innerHTML=esc(p[3])+"<small>"+esc(D.areas[p[4]])+(p[5]?" · this month":"")+(touch?' · <a href="'+link+'">Open on the map</a>':" · click to open it on the map")+"</small>";
+    tip.classList.add("on");tip.classList.toggle("touch",!!touch);
+    var x=cur[i][0],y=cur[i][1],tw=tip.offsetWidth,th=tip.offsetHeight;
+    tip.style.left=Math.max(0,Math.min(W-tw,x-tw/2))+"px";tip.style.top=(y-th-14>0?y-th-14:y+14)+"px";
+  }
+  function hideTip(){hover=-1;pinned=-1;tip.classList.remove("on","touch");cv.classList.remove("hit")}
+  var lastType="mouse";
+  cv.addEventListener("pointerdown",function(ev){lastType=ev.pointerType});
+  cv.addEventListener("pointermove",function(ev){
+    if(ev.pointerType==="touch"||!cur.length)return;var i=nearest(ev);if(i===hover)return;
+    hover=i;cv.classList.toggle("hit",i>=0);if(i>=0)showTip(i,false);else tip.classList.remove("on");draw();
+  });
+  cv.addEventListener("pointerleave",function(ev){if(ev.pointerType!=="touch"&&cur.length){hideTip();draw()}});
+  cv.addEventListener("click",function(ev){
+    if(!cur.length)return;var i=nearest({clientX:ev.clientX,clientY:ev.clientY,pointerType:lastType});
+    if(lastType==="touch"){if(i<0)hideTip();else{pinned=i;showTip(i,true)}draw();return}
+    if(i>=0)location.href="map.html#doi="+encodeURIComponent(P[i][2]);
+  });
+  btn.addEventListener("click",function(){go(mode==="letter"?"map":"letter")});
+  var resizeT;addEventListener("resize",function(){clearTimeout(resizeT);resizeT=setTimeout(function(){
+    if(!W||Math.abs(stage.getBoundingClientRect().width-W)<1)return;layout();cancelAnimationFrame(raf);
+    cur=(mode==="letter"?letter:home).map(function(p){return p.slice()});hideTip();draw()},120)});
+  function start(){
+    shape=sample();if(!shape)return;   /* no Arabic font: the plain letter stays */
+    layout();btn.classList.add("on");stage.classList.add("ready");
+    if(still){mode="letter";cur=letter.map(function(p){return p.slice()});btn.textContent="Spread them by topic";draw();return}
+    cur=home.map(function(p){return p.slice()});draw();
+    setTimeout(function(){go("letter")},650);
+  }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
+})();
+</script>
+<script>
+(function(){
+  var h=document.querySelector("header.top"),phone=matchMedia("(max-width:600px)"),last=scrollY;
+  addEventListener("scroll",function(){var y=scrollY;h.classList.toggle("tuck",phone.matches&&y>last&&y>140);last=y},{passive:true});
+})();
+</script>
 </body>
 </html>

@@ -4,7 +4,7 @@ Collects recent papers about the Arabic language from Web of Science journals, s
 
 Website: https://alaaalzahrani.github.io/arabic-research-monitor/
 
-The site has three pages: a guide (`index.html`), an explorer of the shared questions and their checked answers (`explorer.html`), and a map where every paper is a dot placed near papers on similar topics (`map.html`). It also offers `papers.csv` and `questions.json` for download.
+The site has four pages: a guide (`index.html`), what's new (`new.html`: papers added by each update, and papers by month of publication, grouped by area), an explorer of the shared questions and their checked answers (`explorer.html`), and a map where every paper is a dot placed near papers on similar topics (`map.html`). It also offers `papers.csv` and `questions.json` for download.
 
 ## Setup
 
@@ -28,7 +28,7 @@ Every step goes through `run.py`. Long steps can be stopped with Ctrl+C and resu
 | Command | What it does |
 |---|---|
 | `python run.py --test` | 2-minute live check: looks up the seed papers and scans 100 results |
-| `python run.py` | collects from OpenAlex, keeps WoS journals, applies the relevance rule, writes `output/results.csv` |
+| `python run.py` | collects from OpenAlex, keeps journals on the WoS list or in `data/manual_journals.csv`, applies the relevance rule, writes `output/results.csv` |
 | `python run.py --journals` | writes `output/journals_review.html`, where you mark journals Keep or Exclude |
 | `python run.py --apply-exclusions` | removes the excluded journals from `results.csv` |
 | `python run.py --enrich --limit 50` | AI summary for 50 papers (a cheap trial); drop `--limit` for all |
@@ -39,6 +39,8 @@ Every step goes through `run.py`. Long steps can be stopped with Ctrl+C and resu
 Other options: `--add-fields 28` adds an OpenAlex field without rescanning, `--fresh` ignores the checkpoint, `--strict on` keeps only SCIE/SSCI/AHCI journals (needs `data/mjl_premium*.csv`). See `python run.py --help`.
 
 The AI results are cached in `data/enrich_cache.json` and `data/questions_cache.json`, so a rerun only pays for papers that are new.
+
+To update the site each week: `python run.py`, `--enrich`, `--questions`, `--site`, then commit and push. `data/first_seen.json` records the date each paper first appeared on the site; commit it, because the "Added in recent updates" list on `new.html` is built from it.
 
 ## Publishing the website
 
@@ -52,7 +54,7 @@ Plain-text files in `data/`:
 - `excluded_areas.txt`: research areas to drop
 - `excluded_topics.txt`: keyword groups to drop, such as politics or health (the file explains its format)
 - `seeds.json`: papers the collection must find
-- `manual_journals.csv`: journals you trust that are missing from the Master Journal List
+- `manual_journals.csv`: journals you trust that are missing from the Master Journal List (now the SCImago Linguistics and Language category and Google Scholar's top venues)
 
 The keyword rules for scope, areas, methods and populations are in `src/labeling.py`.
 
